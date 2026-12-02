@@ -3,231 +3,568 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0c">
-  <title>Gil — AI Commercial Director &amp; Video Producer</title>
-  <meta name="description" content="Gil directs cinema-grade AI brand commercials, realistic AI UGC ads, animated explainers and short-form content. 70K+ total views, 70+ AI brand &amp; product ads and 165+ videos shipped since September 2026.">
-  <meta property="og:title" content="Gil — AI Commercial Director &amp; Video Producer">
-  <meta property="og:description" content="Cinema-grade AI spec commercials, realistic AI UGC with locked presenters &amp; backgrounds, and a daily AI video production pipeline.">
+  <meta name="theme-color" content="#070709">
+  <title>GIL.STUDIO — AI Commercial Director &amp; Ad Producer</title>
+  <meta name="description" content="Cinema-grade AI brand commercials, realistic AI UGC with locked presenters &amp; backgrounds, and 4-layer broadcast sound design. Started September 2026 — 70K+ views, 70+ AI ads &amp; 165+ videos shipped.">
+  <meta property="og:title" content="GIL.STUDIO — AI Commercial Director &amp; Ad Producer">
+  <meta property="og:description" content="Cinema-grade AI brand commercials, realistic AI UGC with locked presenters &amp; backgrounds, and a repeatable AI production system.">
   <meta property="og:image" content="https://jghyuunh.github.io/gil/assets/v2/og.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top">
-    <a class="mark" href="#top" aria-label="Gil, back to top">GIL<span>.</span></a>
-    <nav aria-label="Sections">
-      <a href="#growth">Milestones</a>
-      <a href="#work">Work</a>
-      <a href="#pipeline">Pipeline</a>
-      <a href="#hire">Hire</a>
-    </nav>
-    <a class="status" href="#hire"><i aria-hidden="true"></i>Open to work</a>
+  <!-- Subtle 35mm organic film grain & dynamic dark-room pointer spotlight -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+
+  <!-- FLOATING CINEMA VIEWFINDER HUD -->
+  <header class="hud-wrap">
+    <div class="hud">
+      <a class="brand" href="#top" aria-label="GIL.STUDIO home">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span class="brand-name">GIL<span>.STUDIO</span></span>
+      </a>
+      <span class="tc-pill" aria-label="Live Manila studio timecode">
+        <span class="tc-tag">MNL · 24FPS</span>
+        <b id="live-tc">00:00:00:00</b>
+      </span>
+      <nav aria-label="Primary navigation">
+        <a href="#journey">Journey</a>
+        <a href="#work">Screening Room</a>
+        <a href="#pipeline">System</a>
+        <a href="#hire">Book</a>
+      </nav>
+      <a class="avail-btn" href="#hire">
+        <i aria-hidden="true"></i>
+        <span>Available</span>
+      </a>
+    </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
+    <!-- HERO: DIRECTOR'S STAGE + LIVE VIEWFINDER MONITOR -->
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="kicker">AI commercial director &amp; video producer · Philippines · GMT+8</p>
-        <h1>I run a one-person <em>AI ad &amp; video studio.</em></h1>
-        <p class="lede">I direct cinema-grade AI brand commercials, realistic English &amp; Taglish AI UGC with locked presenters and specific backgrounds, and daily short-form pipelines — finished with custom multi-layer Foley, expressive AI voices and broadcast sound design.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="#work">Watch the work</a>
-          <a class="btn" href="mailto:gilsonbautista7@gmail.com?subject=Project%20inquiry">gilsonbautista7@gmail.com</a>
+        <div class="hero-eyebrow">
+          <span class="pill-spark"></span>
+          <span>Sep 2026 — Start of the AI filmmaking journey</span>
+        </div>
+        <h1>
+          <span class="line-a">Cinema-grade</span>
+          <span class="line-b"><em>AI commercials,</em></span>
+          <span class="line-c">directed by hand.</span>
+        </h1>
+        <p class="lede">What began in September 2026 as our first step into AI filmmaking has grown into a one-person commercial studio — directing locked-world brand spots, natural English &amp; Taglish AI UGC, and 4-layer broadcast sound design engineered to convert.</p>
+
+        <div class="hero-actions">
+          <a class="btn-cinema primary" href="#work">
+            <span class="btn-play" aria-hidden="true">▶</span>
+            <span>Enter Screening Room</span>
+          </a>
+          <button class="btn-cinema ghost" type="button" id="copy-email-hero" data-email="gilsonbautista7@gmail.com">
+            <span>gilsonbautista7@gmail.com</span>
+            <span class="copy-tag" id="copy-hero-tag">Copy</span>
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <span><b>GMT+8</b> · Philippines</span>
+          <span><b>16:9 &amp; 9:16</b> · Dual Masters</span>
+          <span><b>-14 LUFS</b> · 4-Layer Audio</span>
         </div>
       </div>
-      <figure class="hero-reel">
-        <video src="assets/v2/hero-reel.mp4" poster="assets/v2/hero-reel.jpg" autoplay muted loop playsinline aria-label="Muted montage of recent work"></video>
-        <figcaption>Recent commercial reel · Dec 2026</figcaption>
-      </figure>
+
+      <!-- CINEMA VIEWFINDER MONITOR -->
+      <div class="monitor-stage" id="monitor-stage">
+        <div class="monitor-glow" aria-hidden="true"></div>
+        <figure class="monitor-bezel" id="monitor-bezel">
+          <div class="vf-corners" aria-hidden="true">
+            <span class="c tl"></span><span class="c tr"></span>
+            <span class="c bl"></span><span class="c br"></span>
+          </div>
+          <div class="vf-top" aria-hidden="true">
+            <span class="vf-rec"><i></i>REC · REEL 03</span>
+            <span>24.00 FPS · REC.709</span>
+          </div>
+          <video src="assets/v2/hero-reel.mp4" poster="assets/v2/hero-reel.jpg" autoplay muted loop playsinline aria-label="Showreel montage featuring Sony WH-1000XM5, Nike 5:00 AM, and KOTO Matcha AI UGC"></video>
+          <div class="vf-bottom">
+            <div class="vf-caption">
+              <small>NOW SCREENING</small>
+              <strong>Sony · Nike · KOTO Matcha</strong>
+            </div>
+            <div class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <a class="monitor-open" href="#work" aria-label="Jump to full Screening Room with sound">
+            <span>Watch full cuts with sound ↗</span>
+          </a>
+        </figure>
+      </div>
     </section>
 
-    <!-- NUMBERS -->
-    <section class="numbers" aria-label="Studio output since September 2026">
-      <div><b data-count="70000">70,000+</b><span>total views<br>across active channels</span></div>
-      <div><b data-count="165">165+</b><span>videos shipped<br>since September 2026</span></div>
-      <div><b data-count="70">70+</b><span>AI brand &amp; product<br>ads produced</span></div>
-      <div><b data-count="13">13</b><span>4K animated explainer<br>episodes completed</span></div>
+    <!-- FILMSTRIP CREDITS MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>SONY WH-1000XM5 SPEC</span><i>✦</i>
+        <span>NIKE 5:00 AM SPEC</span><i>✦</i>
+        <span>KOTO MATCHA AI UGC</span><i>✦</i>
+        <span>SUGAR DOLLS LIP TINT</span><i>✦</i>
+        <span>SILENT NIGHT SHORT FILM</span><i>✦</i>
+        <span>BEHIND THE VERSE 4K</span><i>✦</i>
+        <span>CHOICEBLOX 3D</span><i>✦</i>
+        <span>4-LAYER -14 LUFS SOUND DESIGN</span><i>✦</i>
+        <span>SONY WH-1000XM5 SPEC</span><i>✦</i>
+        <span>NIKE 5:00 AM SPEC</span><i>✦</i>
+        <span>KOTO MATCHA AI UGC</span><i>✦</i>
+        <span>SUGAR DOLLS LIP TINT</span><i>✦</i>
+        <span>SILENT NIGHT SHORT FILM</span><i>✦</i>
+        <span>BEHIND THE VERSE 4K</span><i>✦</i>
+        <span>CHOICEBLOX 3D</span><i>✦</i>
+        <span>4-LAYER -14 LUFS SOUND DESIGN</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- STUDIO NUMBERS (Clean 4-stat high-impact bento strip) -->
+    <section class="stats-band" aria-label="Studio output since September 2026">
+      <article class="stat-tile">
+        <span class="stat-idx">01</span>
+        <b class="count" data-target="70000" data-suffix="+">70,000+</b>
+        <p>Total views across active channels</p>
+      </article>
+      <article class="stat-tile">
+        <span class="stat-idx">02</span>
+        <b class="count" data-target="165" data-suffix="+">165+</b>
+        <p>Videos shipped since September 2026</p>
+      </article>
+      <article class="stat-tile">
+        <span class="stat-idx">03</span>
+        <b class="count" data-target="70" data-suffix="+">70+</b>
+        <p>AI brand &amp; product ads produced</p>
+      </article>
+      <article class="stat-tile">
+        <span class="stat-idx">04</span>
+        <b class="count" data-target="13" data-suffix="">13</b>
+        <p>4K animated explainer episodes</p>
+      </article>
     </section>
 
-    <!-- MILESTONES & STUDIO ACTIVITY -->
-    <section class="growth" id="growth">
+    <!-- 01 — THE AI JOURNEY & GITHUB-STYLE SHIPPING ACTIVITY -->
+    <section class="journey" id="journey">
       <div class="section-head">
-        <p class="kicker">01 — Studio milestones &amp; cadence</p>
-        <h2>Launched in September. <em>Shipping every week.</em></h2>
-        <p>Clients hire reliability, not lucky one-offs. Below is my real daily production activity across renders, ad batches and scripts — backed by a repeatable pipeline built to hit deadlines.</p>
+        <p class="kicker">01 — The AI journey</p>
+        <h2>September 2026: <em>Where the AI journey began.</em></h2>
+        <p>Starting our AI journey this September meant building for real commercial standards from day one — consistent talent, authentic backgrounds, broadcast sound, and a daily shipping engine clients can count on.</p>
       </div>
 
-      <!-- GitHub-style Production Activity Heatmap -->
-      <div class="activity-card" aria-label="Daily studio production activity from September to December 2026">
-        <div class="activity-head">
-          <div>
-            <h3>Production activity · Sep – Dec 2026</h3>
-            <p class="activity-sub">Verified daily studio shipping across commercials, AI UGC batches and renders</p>
-          </div>
+      <!-- GitHub-style Production Activity Matrix -->
+      <div class="activity-console" aria-label="Daily studio shipping activity from September to December 2026">
+        <div class="console-bar">
+          <div class="console-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="console-title">STUDIO_CADENCE.LOG · SEP – DEC 2026</span>
           <div class="activity-legend" aria-hidden="true">
             <span>Less</span>
             <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>
             <span>More</span>
           </div>
         </div>
+
         <div class="activity-main">
           <div class="activity-wrap">
             <div class="activity-months" id="activity-months"></div>
             <div class="activity-body">
               <div class="activity-days" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
-              <div class="activity-grid" id="activity-grid" role="grid" aria-label="Production contribution calendar"></div>
+              <div class="activity-grid" id="activity-grid" role="grid" aria-label="Daily studio shipping calendar"></div>
             </div>
           </div>
+
           <div class="activity-stats">
-            <div><b>66</b><span>active studio days</span></div>
-            <div><b>25 days</b><span>current shipping streak</span></div>
-            <div><b>24–48h</b><span>first-draft turnaround</span></div>
+            <div>
+              <b>66</b>
+              <span>Active studio days</span>
+            </div>
+            <div>
+              <b>25 days</b>
+              <span>Current shipping streak</span>
+            </div>
+            <div>
+              <b>24–48h</b>
+              <span>First-draft turnaround</span>
+            </div>
           </div>
         </div>
-        <p class="activity-tip" id="activity-tip">Hover or tap any square to inspect studio output.</p>
+
+        <div class="console-foot">
+          <span class="pulse-mini" aria-hidden="true"></span>
+          <p class="activity-tip" id="activity-tip">Hover or tap any emerald square to inspect studio milestones.</p>
+        </div>
       </div>
 
-      <ol class="log">
-        <li><time>Sep 2026</time><div><h3>Commercial &amp; UGC ad launch</h3><p>Started short-form ad production with clean, product-first beauty and DTC creatives like <b>Sugar Dolls Lip Tint</b> — focusing on natural window lighting, hook pacing and real-feel framing.</p></div></li>
-        <li><time>Oct 2026</time><div><h3>Repeatable render &amp; audio stack</h3><p>Built dedicated Python, FFmpeg and Whisper tooling for word-synced captions, broadcast loudness checks and fast multi-hook variations without manual timeline bottlenecks.</p></div></li>
-        <li><time>Early Nov</time><div><h3>Claude-run production pipeline</h3><p>Turned the studio into a daily shipping system: Claude directs briefs, shot lists, character bibles and prompts while automated QA gates check frame smoothness, pacing and visual continuity.</p></div></li>
-        <li><time>Mid–Late Nov</time><div><h3>70+ product ads, 3D worlds &amp; 70K+ views</h3><p>Delivered high-volume AI product ads with locked recurring presenters, directed the 2-minute AI short film <b>SILENT NIGHT</b>, produced 13 4K explainers (<b>Behind the Verse</b>) and Blender 3D stories (<b>ChoiceBlox</b>), passing <b>70,000+ total views</b> across active channels.</p></div></li>
-        <li><time>Dec 2026</time><div><h3>Flagship brand commercials &amp; English AI UGC</h3><p>Launched cinema-grade spec commercials (<b>Sony WH-1000XM5</b>, <b>Nike 5:00 AM</b>) and sunlit global DTC AI UGC (<b>KOTO Matcha</b>), combining locked Muse 24 fps hero shots, Google AI Studio expressive voices and 4-layer <b>-14 LUFS</b> sound design.</p></div></li>
-      </ol>
+      <!-- 5 Chapter Bento Milestones -->
+      <div class="chapters">
+        <article class="chapter">
+          <div class="ch-head"><span>CH. 01</span><time>Sep 2026</time></div>
+          <h3>Day one of the AI journey</h3>
+          <p>Stepped into AI-assisted commercial creation starting with clean, product-first beauty ads like <b>Sugar Dolls Lip Tint</b> — locking natural window lighting, tactile framing and tight 15-second pacing.</p>
+        </article>
+        <article class="chapter">
+          <div class="ch-head"><span>CH. 02</span><time>Oct 2026</time></div>
+          <h3>Automated render &amp; caption stack</h3>
+          <p>Engineered repeatable Python, FFmpeg and Whisper pipelines for word-synced captions, broadcast audio leveling and rapid multi-hook testing without manual timeline drag.</p>
+        </article>
+        <article class="chapter">
+          <div class="ch-head"><span>CH. 03</span><time>Early Nov</time></div>
+          <h3>Claude-directed studio pipeline</h3>
+          <p>Turned the workflow into a daily shipping engine: Claude structures briefs, shot lists, character bibles and prompts while automated QA gates verify frame motion, sync and continuity.</p>
+        </article>
+        <article class="chapter">
+          <div class="ch-head"><span>CH. 04</span><time>Mid–Late Nov</time></div>
+          <h3>70+ ads, 3D worlds &amp; 70K+ views</h3>
+          <p>Scaled high-volume product ads with locked recurring presenters, directed the 2-minute AI short film <b>SILENT NIGHT</b>, shipped 13 4K explainers (<b>Behind the Verse</b>) and Blender 3D stories (<b>ChoiceBlox</b>), crossing <b>70,000+ total views</b>.</p>
+        </article>
+        <article class="chapter featured">
+          <div class="ch-head"><span>CH. 05 · NOW</span><time>Dec 2026</time></div>
+          <h3>Flagship brand commercials &amp; English AI UGC</h3>
+          <p>Directing cinema-grade spec commercials (<b>Sony WH-1000XM5</b>, <b>Nike 5:00 AM</b>) and sunlit English DTC AI UGC (<b>KOTO Matcha</b>) with Muse 24 fps hero shots, Google AI Studio expressive voices and 4-layer <b>-14 LUFS</b> sound design.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- WORK -->
+    <!-- 02 — THE SCREENING ROOM (Interactive Hover-Preview Grid + Full-Screen Theatre Lightbox) -->
     <section class="work" id="work">
-      <div class="section-head">
-        <p class="kicker">02 — Selected work</p>
-        <h2>Brand ads, AI UGC and stories <em>built to convert.</em></h2>
-        <p>Tap any video to play with sound. Every card notes the exact format: spec commercial, AI UGC, affiliate ad or original series.</p>
+      <div class="section-head split-head">
+        <div>
+          <p class="kicker">02 — The Screening Room</p>
+          <h2>Brand spots, AI UGC &amp; films <em>built to stop the scroll.</em></h2>
+        </div>
+        <p class="head-note">Hover any frame for a live preview — click to open the full-screen Theatre Player with broadcast sound and production breakdown.</p>
       </div>
 
-      <div class="filters" role="group" aria-label="Filter work">
-        <button class="on" data-filter="all">All</button>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="on" data-filter="all">All reels</button>
         <button data-filter="ads">Brand ads &amp; AI UGC</button>
         <button data-filter="story">Animation &amp; story</button>
         <button data-filter="clips">Clips</button>
       </div>
 
-      <div class="grid">
-        <!-- Row 1: 2 wide cinema commercials (2 + 2 = 4 cols) -->
-        <article class="card wide" data-cat="ads">
-          <div class="media land"><video src="assets/v2/ad-sony-xm5.mp4" poster="assets/v2/ad-sony-xm5.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">Spec commercial · 0:42 · 16:9 &amp; 9:16 · English</p>
-          <h3>SONY WH-1000XM5 — For The Music.</h3>
-          <p>Unofficial cinema spec commercial built around one product truth: overwhelming urban noise collapsing into pure acoustic silence. Features a custom psychoacoustic ANC frequency-collapse sweep (16 kHz → 200 Hz) locked to the exact earcup-seal frame, Kodak Vision3 highlight halation and a 24 fps macro studio orbit.</p>
-          <p class="tools">Muse 24fps hero shots · psychoacoustic DSP &amp; studio Foley (-14 LUFS) · Python + OpenCV/FFmpeg cinema grade</p>
+      <div class="screening-grid">
+        <!-- ROW 1: 2 WIDE CINEMA SPEC COMMERCIALS (2 + 2 = 4 cols) -->
+        <article class="reel-card wide" data-cat="ads"
+          data-src="assets/v2/ad-sony-xm5.mp4"
+          data-poster="assets/v2/ad-sony-xm5.jpg"
+          data-aspect="16:9"
+          data-tag="Spec commercial · 0:42 · 16:9 &amp; 9:16 · English"
+          data-title="SONY WH-1000XM5 — For The Music."
+          data-desc="Unofficial cinema spec commercial built around one product truth: overwhelming urban noise collapsing into pure acoustic silence. Features a custom psychoacoustic ANC frequency-collapse sweep (16 kHz → 200 Hz) locked to the exact earcup-seal frame, Kodak Vision3 highlight halation and a 24 fps macro studio orbit."
+          data-tools="Muse 24fps hero shots · psychoacoustic DSP &amp; studio Foley (-14 LUFS) · Python + OpenCV/FFmpeg cinema grade">
+          <div class="reel-frame land">
+            <img src="assets/v2/ad-sony-xm5.jpg" alt="SONY WH-1000XM5 spec commercial poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-sony-xm5.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">0:42 · 16:9</span>
+              <span class="play-badge"><span>▶</span> Watch with sound</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">Spec commercial · 16:9 &amp; 9:16 · English</p>
+            <h3>SONY WH-1000XM5 — For The Music.</h3>
+            <p>Urban chaos collapsing into pure acoustic silence via a frame-locked 16 kHz → 200 Hz ANC audio sweep, Vision3 halation and a 24 fps studio product orbit.</p>
+            <p class="tools">Muse 24fps · Psychoacoustic DSP (-14 LUFS) · OpenCV/FFmpeg</p>
+          </div>
         </article>
 
-        <article class="card wide" data-cat="ads">
-          <div class="media land"><video src="assets/v2/ad-nike-5am.mp4" poster="assets/v2/ad-nike-5am.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">Spec commercial · 0:35 · 16:9 &amp; 9:16 · English</p>
-          <h3>NIKE — 5:00 AM.</h3>
-          <p>Unofficial performance spec commercial following one locked runner from a cold predawn apartment through a rain-slicked downtown sprint and slow-motion puddle strike to a golden sunrise bridge. Built with 4-layer sound design: Muse native wet-asphalt Foley, Google AI Studio expressive voice/breath cues, studio SFX and a beat-locked orchestral build.</p>
-          <p class="tools">Still-first reference lock → Muse 24fps · AI Studio (Gemini 3.8 Flash TTS) · 4-layer broadcast mix</p>
+        <article class="reel-card wide" data-cat="ads"
+          data-src="assets/v2/ad-nike-5am.mp4"
+          data-poster="assets/v2/ad-nike-5am.jpg"
+          data-aspect="16:9"
+          data-tag="Spec commercial · 0:35 · 16:9 &amp; 9:16 · English"
+          data-title="NIKE — 5:00 AM."
+          data-desc="Unofficial performance spec commercial following one locked runner from a cold predawn apartment through a rain-slicked downtown sprint and slow-motion puddle strike to a golden sunrise bridge. Built with 4-layer sound design: Muse native wet-asphalt Foley, Google AI Studio expressive voice/breath cues, studio SFX and a beat-locked orchestral build."
+          data-tools="Still-first reference lock → Muse 24fps · AI Studio (Gemini 3.8 Flash TTS) · 4-layer broadcast mix">
+          <div class="reel-frame land">
+            <img src="assets/v2/ad-nike-5am.jpg" alt="NIKE 5:00 AM spec commercial poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-nike-5am.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">0:35 · 16:9</span>
+              <span class="play-badge"><span>▶</span> Watch with sound</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">Spec commercial · 16:9 &amp; 9:16 · English</p>
+            <h3>NIKE — 5:00 AM.</h3>
+            <p>One locked runner from cold predawn laces through a wet downtown sprint and slow-motion puddle strike to golden bridge sunrise — built with 4-layer sound design.</p>
+            <p class="tools">Still-first lock → Muse 24fps · AI Studio (Bodi) · 4-layer mix</p>
+          </div>
         </article>
 
-        <!-- Row 2: 4 vertical flagship AI UGC & ads (1 + 1 + 1 + 1 = 4 cols) -->
-        <article class="card" data-cat="ads">
-          <div class="media"><video src="assets/v2/ad-koto-matcha.mp4" poster="assets/v2/ad-koto-matcha.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">AI UGC concept ad · 0:34 · 9:16 · English</p>
-          <h3>KOTO — Ceremonial Uji Matcha</h3>
-          <p>Direct-response English AI UGC set in a locked sunlit Japandi kitchen: natural late-20s presenter, tactile ASMR bamboo whisking and iced oat-milk pour, and candid AI Studio voice direction (natural sigh &amp; chuckle) with Whisper-timed safe-zone captions.</p>
-          <p class="tools">Character &amp; product sheets → Muse 9:16 + native ASMR Foley · AI Studio (Lumi) · Whisper captions</p>
+        <!-- ROW 2: 4 FLAGSHIP VERTICAL AI UGC & BRAND ADS (1 + 1 + 1 + 1 = 4 cols) -->
+        <article class="reel-card" data-cat="ads"
+          data-src="assets/v2/ad-koto-matcha.mp4"
+          data-poster="assets/v2/ad-koto-matcha.jpg"
+          data-aspect="9:16"
+          data-tag="AI UGC concept ad · 0:34 · 9:16 · English"
+          data-title="KOTO — Ceremonial Uji Matcha"
+          data-desc="Direct-response English AI UGC set in a locked sunlit Japandi kitchen: natural late-20s presenter, tactile ASMR bamboo whisking and iced oat-milk pour, and candid AI Studio voice direction (natural sigh &amp; chuckle) with Whisper-timed safe-zone captions."
+          data-tools="Character &amp; product sheets → Muse 9:16 + native ASMR Foley · AI Studio (Lumi) · Whisper captions">
+          <div class="reel-frame">
+            <img src="assets/v2/ad-koto-matcha.jpg" alt="KOTO Ceremonial Uji Matcha AI UGC poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-koto-matcha.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">0:34 · 9:16</span>
+              <span class="play-badge"><span>▶</span> Play</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">AI UGC concept · English</p>
+            <h3>KOTO — Ceremonial Uji Matcha</h3>
+            <p>Sunlit Japandi kitchen AI UGC with natural presenter continuity, tactile bamboo-whisk &amp; pour ASMR Foley, candid AI Studio voice and Whisper captions.</p>
+            <p class="tools">Muse 9:16 + native Foley · AI Studio (Lumi) · Whisper</p>
+          </div>
         </article>
 
-        <article class="card" data-cat="ads">
-          <div class="media"><video src="assets/sugar-dolls/sugar-dolls-lip-tint.mp4" poster="assets/sugar-dolls/poster.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">Beauty UGC ad · 0:15 · 9:16 · English</p>
-          <h3>Sugar Dolls Lip Tint</h3>
-          <p>Natural morning-vanity beauty creative built around authentic window lighting, subtle candid movement and crisp product-accurate bottle placement for fast-scroll TikTok beauty feeds.</p>
-          <p class="tools">Still-first beauty lighting · product-accurate framing · tight 15 s cut</p>
+        <article class="reel-card" data-cat="ads"
+          data-src="assets/sugar-dolls/sugar-dolls-lip-tint.mp4"
+          data-poster="assets/sugar-dolls/poster.jpg"
+          data-aspect="9:16"
+          data-tag="Beauty UGC ad · 0:15 · 9:16 · English"
+          data-title="Sugar Dolls Lip Tint"
+          data-desc="Natural morning-vanity beauty creative built around authentic window lighting, subtle candid movement and crisp product-accurate bottle placement for fast-scroll TikTok beauty feeds."
+          data-tools="Still-first beauty lighting · product-accurate framing · tight 15 s cut">
+          <div class="reel-frame">
+            <img src="assets/sugar-dolls/poster.jpg" alt="Sugar Dolls Lip Tint beauty ad poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/sugar-dolls/sugar-dolls-lip-tint.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">0:15 · 9:16</span>
+              <span class="play-badge"><span>▶</span> Play</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">Beauty UGC ad · English</p>
+            <h3>Sugar Dolls Lip Tint</h3>
+            <p>Morning-vanity beauty spot built around authentic window light, candid movement and exact bottle placement for fast-scroll feeds.</p>
+            <p class="tools">Still-first lighting · product accuracy · 15 s cut</p>
+          </div>
         </article>
 
-        <article class="card" data-cat="ads">
-          <div class="media"><video src="assets/v2/ad-mingming.mp4" poster="assets/v2/ad-mingming.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">AI story ad · 0:27 · Taglish</p>
-          <h3>Mingming, 3 AM</h3>
-          <p>Opens like a short film (Mingming is up again at 3 AM), then cuts hard to the sell. Same cat, same room in every shot, built still-first.</p>
-          <p class="tools">Google Flow (Omni) · Nano Banana stills · AI voice · word-by-word captions</p>
+        <article class="reel-card" data-cat="ads"
+          data-src="assets/v2/ad-mingming.mp4"
+          data-poster="assets/v2/ad-mingming.jpg"
+          data-aspect="9:16"
+          data-tag="AI story ad · 0:27 · 9:16 · Taglish"
+          data-title="Mingming, 3 AM"
+          data-desc="Opens like a short film (Mingming is up again at 3 AM), then cuts hard to the sell. Same cat, same room in every shot, built still-first."
+          data-tools="Google Flow (Omni) · Nano Banana stills · AI voice · word-by-word captions">
+          <div class="reel-frame">
+            <img src="assets/v2/ad-mingming.jpg" alt="Mingming 3 AM story ad poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-mingming.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">0:27 · 9:16</span>
+              <span class="play-badge"><span>▶</span> Play</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">AI story ad · Taglish</p>
+            <h3>Mingming, 3 AM</h3>
+            <p>Opens like a short film, then cuts sharp into the product reveal — same cat and bedroom locked across every frame.</p>
+            <p class="tools">Flow (Omni) · Nano Banana · Whisper captions</p>
+          </div>
         </article>
 
-        <article class="card" data-cat="ads">
-          <div class="media"><video src="assets/v2/ad-tumbler.mp4" poster="assets/v2/ad-tumbler.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">AI presenter ad · 0:22 · Taglish</p>
-          <h3>Ate Bea and the tumbler</h3>
-          <p>One AI presenter kept consistent across a 10-ad series: same face, same home, different products — built to scale DTC creative testing.</p>
-          <p class="tools">Character sheet → stills → image-to-video · Whisper-timed captions</p>
+        <article class="reel-card" data-cat="ads"
+          data-src="assets/v2/ad-tumbler.mp4"
+          data-poster="assets/v2/ad-tumbler.jpg"
+          data-aspect="9:16"
+          data-tag="AI presenter ad · 0:22 · 9:16 · Taglish"
+          data-title="Ate Bea and the tumbler"
+          data-desc="One AI presenter kept consistent across a 10-ad series: same face, same home, different products — built to scale DTC creative testing."
+          data-tools="Character sheet → stills → image-to-video · Whisper-timed captions">
+          <div class="reel-frame">
+            <img src="assets/v2/ad-tumbler.jpg" alt="Ate Bea AI presenter ad poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-tumbler.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">0:22 · 9:16</span>
+              <span class="play-badge"><span>▶</span> Play</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">AI presenter · Taglish</p>
+            <h3>Ate Bea and the tumbler</h3>
+            <p>One locked AI presenter running cleanly across a 10-ad batch: identical face and apartment across different SKUs.</p>
+            <p class="tools">Character sheet → Flow (Omni) · Whisper</p>
+          </div>
         </article>
 
-        <!-- Row 3: 2 vertical ads + 1 wide AI short film (1 + 1 + 2 = 4 cols) -->
-        <article class="card" data-cat="ads">
-          <div class="media"><video src="assets/v2/ad-laundry.mp4" poster="assets/v2/ad-laundry.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">AI product ad · 0:21 · Taglish</p>
-          <h3>Laundry scent that lasts</h3>
-          <p>Problem-first hook, product macro packshots and a clean conversion close built for TikTok Shop checkout.</p>
-          <p class="tools">Flow (Omni) · product-accurate packshots · FFmpeg render</p>
+        <!-- ROW 3: 2 VERTICAL ADS + 1 WIDE AI SHORT FILM (1 + 1 + 2 = 4 cols) -->
+        <article class="reel-card" data-cat="ads"
+          data-src="assets/v2/ad-laundry.mp4"
+          data-poster="assets/v2/ad-laundry.jpg"
+          data-aspect="9:16"
+          data-tag="AI product ad · 0:21 · 9:16 · Taglish"
+          data-title="Laundry scent that lasts"
+          data-desc="Problem-first hook, product macro packshots and a clean conversion close built for TikTok Shop checkout."
+          data-tools="Flow (Omni) · product-accurate packshots · FFmpeg render">
+          <div class="reel-frame">
+            <img src="assets/v2/ad-laundry.jpg" alt="Laundry product ad poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-laundry.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">0:21 · 9:16</span>
+              <span class="play-badge"><span>▶</span> Play</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">AI product ad · Taglish</p>
+            <h3>Laundry scent that lasts</h3>
+            <p>Problem-first visual hook, crisp macro packshots and a tight conversion close built for TikTok Shop.</p>
+            <p class="tools">Flow (Omni) · Packshots · FFmpeg</p>
+          </div>
         </article>
 
-        <article class="card" data-cat="ads">
-          <div class="media"><video src="assets/v2/ad-earbuds.mp4" poster="assets/v2/ad-earbuds.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">Seasonal product ad · 0:20 · Taglish</p>
-          <h3>Gift under ₱500</h3>
-          <p>Built for TikTok's Holiday Kickoff Fest: gift-exchange angle across commute and party backgrounds.</p>
-          <p class="tools">Flow (Omni) · AI voice · captions &amp; mix</p>
+        <article class="reel-card" data-cat="ads"
+          data-src="assets/v2/ad-earbuds.mp4"
+          data-poster="assets/v2/ad-earbuds.jpg"
+          data-aspect="9:16"
+          data-tag="Seasonal product ad · 0:20 · 9:16 · Taglish"
+          data-title="Gift under ₱500"
+          data-desc="Built for TikTok's Holiday Kickoff Fest: gift-exchange angle across commute and party backgrounds."
+          data-tools="Flow (Omni) · AI voice · captions &amp; mix">
+          <div class="reel-frame">
+            <img src="assets/v2/ad-earbuds.jpg" alt="Seasonal earbuds gift ad poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-earbuds.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">0:20 · 9:16</span>
+              <span class="play-badge"><span>▶</span> Play</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">Seasonal ad · Taglish</p>
+            <h3>Gift under ₱500</h3>
+            <p>Holiday Kickoff Fest campaign cut matching festive gift-exchange hooks with commute and party backgrounds.</p>
+            <p class="tools">Flow (Omni) · AI voice · Sound mix</p>
+          </div>
         </article>
 
-        <article class="card wide" data-cat="story">
-          <div class="media land"><video src="assets/v2/silent-night.mp4" poster="assets/v2/silent-night.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">AI short film · 2:05 · contest entry</p>
-          <h3>SILENT NIGHT</h3>
-          <p>Christmas Eve. The family is at Simbang Gabi, Mingming the street cat goes for the Noche Buena ham, and a tiny gecko got there first. Slapstick, no dialogue. A story bible locks every character and room so nothing drifts between shots.</p>
-          <p class="tools">Story bible · Nano Banana plates · Flow (Omni) · Google Vids · edit &amp; sound effects</p>
+        <article class="reel-card wide" data-cat="story"
+          data-src="assets/v2/silent-night.mp4"
+          data-poster="assets/v2/silent-night.jpg"
+          data-aspect="16:9"
+          data-tag="AI short film · 2:05 · 16:9 · Contest entry"
+          data-title="SILENT NIGHT"
+          data-desc="Christmas Eve. The family is at Simbang Gabi, Mingming the street cat goes for the Noche Buena ham, and a tiny gecko got there first. Slapstick, no dialogue. A story bible locks every character and room so nothing drifts between shots."
+          data-tools="Story bible · Nano Banana plates · Flow (Omni) · Google Vids · edit &amp; sound effects">
+          <div class="reel-frame land">
+            <img src="assets/v2/silent-night.jpg" alt="SILENT NIGHT AI short film poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/silent-night.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">2:05 · 16:9</span>
+              <span class="play-badge"><span>▶</span> Watch short film</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">AI short film · 2:05 · Contest entry</p>
+            <h3>SILENT NIGHT</h3>
+            <p>Dialogue-free Christmas Eve slapstick short: Mingming vs. a tiny gecko over the Noche Buena ham — locked character &amp; room continuity across 2 full minutes.</p>
+            <ul class="film-specs" aria-label="Short film production specs">
+              <li><b>Runtime</b><span>2 min 05 sec</span></li>
+              <li><b>Continuity</b><span>Locked cast &amp; room bible</span></li>
+              <li><b>Audio</b><span>100% Foley &amp; music cues</span></li>
+            </ul>
+            <p class="tools">Story bible · Nano Banana · Flow (Omni) · Sound design</p>
+          </div>
         </article>
 
-        <!-- Row 4: 4 vertical animation/story/clip pieces (1 + 1 + 1 + 1 = 4 cols) -->
-        <article class="card" data-cat="story">
-          <div class="media"><video src="assets/v2/btv-psalm23.mp4" poster="assets/v2/btv-psalm23.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">Animated explainer · 0:43 · 4K · English</p>
-          <h3>Psalm 23 Isn't a Poem</h3>
-          <p>Read as a real shepherd's elevation route: spring, canyon, high table. Hand-drawn 2D look, map cards and bold captions.</p>
-          <p class="tools">Made in Cutroom · 4K master · series template</p>
+        <!-- ROW 4: 4 ANIMATION, 3D & CLIP SHOWCASES (1 + 1 + 1 + 1 = 4 cols) -->
+        <article class="reel-card" data-cat="story"
+          data-src="assets/v2/btv-psalm23.mp4"
+          data-poster="assets/v2/btv-psalm23.jpg"
+          data-aspect="9:16"
+          data-tag="Animated explainer · 0:43 · 4K · English"
+          data-title="Psalm 23 Isn't a Poem"
+          data-desc="Read as a real shepherd's elevation route: spring, canyon, high table. Hand-drawn 2D look, map cards and bold captions."
+          data-tools="Made in Cutroom · 4K master · series template">
+          <div class="reel-frame">
+            <img src="assets/v2/btv-psalm23.jpg" alt="Psalm 23 4K animated explainer poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/btv-psalm23.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">0:43 · 4K</span>
+              <span class="play-badge"><span>▶</span> Play</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">4K explainer · English</p>
+            <h3>Psalm 23 Isn't a Poem</h3>
+            <p>Hand-drawn 2D elevation map explainer reframing Psalm 23 as a real shepherd's desert route.</p>
+            <p class="tools">Cutroom · 4K master · Custom maps</p>
+          </div>
         </article>
 
-        <article class="card" data-cat="story">
-          <div class="media"><video src="assets/v2/btv-peter.mp4" poster="assets/v2/btv-peter.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">Animated explainer · 1:11 · 4K · Taglish</p>
-          <h3>Peter's Two Fires</h3>
-          <p>Two charcoal fires in John's Gospel linked by one Greek word. Location cards, word-clue reveal and tight visual storytelling.</p>
-          <p class="tools">Behind the Verse · Facebook Reels · 4K</p>
+        <article class="reel-card" data-cat="story"
+          data-src="assets/v2/btv-peter.mp4"
+          data-poster="assets/v2/btv-peter.jpg"
+          data-aspect="9:16"
+          data-tag="Animated explainer · 1:11 · 4K · Taglish"
+          data-title="Peter's Two Fires"
+          data-desc="Two charcoal fires in John's Gospel linked by one Greek word. Location cards, word-clue reveal and tight visual storytelling."
+          data-tools="Behind the Verse · Facebook Reels · 4K">
+          <div class="reel-frame">
+            <img src="assets/v2/btv-peter.jpg" alt="Peter's Two Fires 4K explainer poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/btv-peter.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">1:11 · 4K</span>
+              <span class="play-badge"><span>▶</span> Play</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">4K explainer · Taglish</p>
+            <h3>Peter's Two Fires</h3>
+            <p>Visual mystery explainer connecting two charcoal fires through one Greek clue with location cards.</p>
+            <p class="tools">Behind the Verse · 4K Reels</p>
+          </div>
         </article>
 
-        <article class="card" data-cat="story">
-          <div class="media"><video src="assets/v2/choiceblox-ep010.mp4" poster="assets/v2/choiceblox-ep010.jpg" preload="none" playsinline controls></video></div>
-          <p class="tag">3D story Short · 1:23 · English</p>
-          <h3>Your Username Comes True</h3>
-          <p>A Roblox-style server where your username becomes real. Built in Blender with custom HUD graphics, chat bubbles and distinct character voices.</p>
-          <p class="tools">Blender (scripted scenes) · AI voices · Python timeline &amp; compositing</p>
+        <article class="reel-card" data-cat="story"
+          data-src="assets/v2/choiceblox-ep010.mp4"
+          data-poster="assets/v2/choiceblox-ep010.jpg"
+          data-aspect="9:16"
+          data-tag="3D story Short · 1:23 · 9:16 · English"
+          data-title="Your Username Comes True"
+          data-desc="A Roblox-style server where your username becomes real. Built in Blender with custom HUD graphics, chat bubbles and distinct character voices."
+          data-tools="Blender (scripted scenes) · AI voices · Python timeline &amp; compositing">
+          <div class="reel-frame">
+            <img src="assets/v2/choiceblox-ep010.jpg" alt="ChoiceBlox Blender 3D story poster" loading="lazy">
+            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/choiceblox-ep010.mp4"></video>
+            <div class="frame-hud">
+              <span class="dur-badge">1:23 · 3D</span>
+              <span class="play-badge"><span>▶</span> Play</span>
+            </div>
+          </div>
+          <div class="reel-meta">
+            <p class="tag">Blender 3D · English</p>
+            <h3>Your Username Comes True</h3>
+            <p>Scripted Blender 3D story with custom game HUD overlays, chat bubbles and distinct AI character voices.</p>
+            <p class="tools">Blender · AI voices · Python composite</p>
+          </div>
         </article>
 
-        <article class="card" data-cat="clips">
-          <a class="media link" href="https://www.youtube.com/shorts/J8pTQhrdwSY" target="_blank" rel="noopener" aria-label="Watch the Trevor radio clip on YouTube">
-            <img src="assets/v2/clip-puro-vicio.jpg" alt="" loading="lazy">
-            <span class="yt">Watch on YouTube ↗</span>
+        <article class="reel-card is-ext" data-cat="clips">
+          <a class="reel-frame ext-link" href="https://www.youtube.com/shorts/J8pTQhrdwSY" target="_blank" rel="noopener" aria-label="Watch the Trevor GTA 6 radio clip on YouTube">
+            <img src="assets/v2/clip-puro-vicio.jpg" alt="Trevor on the GTA 6 radio clip poster" loading="lazy">
+            <div class="frame-hud">
+              <span class="dur-badge">0:30 · 5.1K</span>
+              <span class="play-badge">YouTube ↗</span>
+            </div>
           </a>
-          <p class="tag">Stream clip · 0:30 · Spanish</p>
-          <h3>Trevor on the GTA 6 radio</h3>
-          <p>Pulled the sharpest moment from a long stream, cut vertical and framed around one unmistakable reaction. <b>5.1K views</b> on a fresh channel.</p>
-          <p class="tools">Clip finder · vertical stack layout · streamer credited on screen</p>
+          <div class="reel-meta">
+            <p class="tag">Stream clip · Spanish</p>
+            <h3>Trevor on the GTA 6 radio</h3>
+            <p>Pulled the sharpest moment from a long stream, cut vertical and framed around one unmistakable reaction. <b>5.1K views</b> on a fresh channel.</p>
+            <p class="tools">Clip finder · Vertical stack · Streamer credited</p>
+          </div>
         </article>
       </div>
 
@@ -236,79 +573,160 @@
       </div>
     </section>
 
-    <!-- PIPELINE -->
+    <!-- 03 — NLE TIMELINE PIPELINE & 4-LAYER SOUND RACK -->
     <section class="pipeline" id="pipeline">
       <div class="section-head">
-        <p class="kicker">03 — How the studio ships</p>
-        <h2>Not "I use AI tools." <em>A system that delivers.</em></h2>
-        <p>Custom Claude workflows, written production rules and automated quality gates mean every first draft already fits your brand — while I direct the taste, sound design and final cut.</p>
+        <p class="kicker">03 — The studio engine</p>
+        <h2>Engineered like a <em>post-production suite.</em></h2>
+        <p>Custom Claude workflows, still-first reference locks and automated render gates mean every deliverable matches your brand brief — on ad 1 and ad 100.</p>
       </div>
 
-      <ol class="flow">
-        <li><span>01</span><h3>Brief</h3><p>Brand angle, hook, target background, audience and format locked on one page.</p></li>
-        <li><span>02</span><h3>Direct &amp; Script</h3><p>Script, shot list, character &amp; product sheets, and frame-exact prompts for each scene.</p></li>
-        <li><span>03</span><h3>Generate</h3><p>Still-first: lock the presenter, product and background, then animate in Muse (24 fps), Google Flow (Omni), Nano Banana or Blender.</p></li>
-        <li><span>04</span><h3>Voice &amp; sound</h3><p>Google AI Studio expressive voices (breaths, sighs, pauses), synced native Foley, studio SFX and Python/SciPy DSP mastered to -14 LUFS.</p></li>
-        <li><span>05</span><h3>Render</h3><p>Custom Python, OpenCV and FFmpeg pipelines assemble every edit to broadcast spec: identical polish on ad 1 and ad 100.</p></li>
-        <li><span>06</span><h3>Quality gate</h3><p>Automated checks for frozen frames, caption sync, safe zones, audio loudness and visual continuity — then a manual watch-through.</p></li>
-        <li><span>07</span><h3>Deliver</h3><p>16:9 cinema masters, 9:16 paid-social cuts, hook variants and clean thumbnails delivered ready to run.</p></li>
+      <!-- Visual NLE Multi-Track Console -->
+      <div class="nle-deck">
+        <div class="nle-inner">
+          <div class="nle-ruler" aria-hidden="true">
+            <span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span><span>00:30</span><span>00:35</span>
+          </div>
+          <div class="nle-tracks">
+            <div class="nle-playhead" aria-hidden="true"></div>
+            <div class="track-row">
+              <span class="t-label">V2 · GRADE</span>
+              <div class="t-lane">
+                <div class="clip-block amber" style="left:0%;width:100%">Kodak Vision3 Halation · 24fps Cinema LUT · Safe-Zone Whisper Captions</div>
+              </div>
+            </div>
+            <div class="track-row">
+              <span class="t-label">V1 · HERO</span>
+              <div class="t-lane">
+                <div class="clip-block slate" style="left:0%;width:24%">01 Hook Lock</div>
+                <div class="clip-block slate" style="left:25%;width:26%">02 Muse 24fps Hero</div>
+                <div class="clip-block slate" style="left:52%;width:26%">03 Macro Product</div>
+                <div class="clip-block ember" style="left:79%;width:21%">04 End Lockup</div>
+              </div>
+            </div>
+            <div class="track-row">
+              <span class="t-label">A1 · VOICE</span>
+              <div class="t-lane">
+                <div class="clip-block mint" style="left:2%;width:92%">Google AI Studio (Gemini 3.8 Flash TTS) · Natural Breaths, Sighs &amp; Pauses</div>
+              </div>
+            </div>
+            <div class="track-row">
+              <span class="t-label">A2 · FOLEY</span>
+              <div class="t-lane">
+                <div class="clip-block teal" style="left:0%;width:48%">Muse Native Synced Foley (Steps / Whisk / Pour)</div>
+                <div class="clip-block teal" style="left:49%;width:51%">Studio Mixkit Impacts + Python/SciPy DSP (-14 LUFS)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="steps-grid">
+        <li><span>01</span><h3>Brief &amp; Hook</h3><p>Brand angle, target background, audience and 3–4 hook variations locked on one page.</p></li>
+        <li><span>02</span><h3>Still-First Lock</h3><p>Character &amp; packaging sheets lock exact faces, labels and lighting before animating.</p></li>
+        <li><span>03</span><h3>24fps Animate</h3><p>Bespoke clips directed in Muse, Google Flow (Omni), Nano Banana or Blender 3D.</p></li>
+        <li><span>04</span><h3>4-Layer Sound</h3><p>AI Studio expressive voices, synced native Foley, studio SFX and SciPy DSP sweeps.</p></li>
+        <li><span>05</span><h3>Code Render</h3><p>Custom Python, OpenCV &amp; FFmpeg pipelines assemble 16:9 and 9:16 masters cleanly.</p></li>
+        <li><span>06</span><h3>QA &amp; Ship</h3><p>Automated checks for frozen frames, loudness (-14 LUFS) and safe zones — then manual watch.</p></li>
       </ol>
-
-      <div class="skills">
-        <h3>Custom production systems I built</h3>
-        <ul>
-          <li><b>cinema-ad-engine</b>: 24 fps commercial grading, Kodak Vision3 halation, psychoacoustic audio DSP and dual 16:9 / 9:16 mastering.</li>
-          <li><b>video-director</b>: shot language, still-first reference locks and anti-slop character &amp; packaging continuity rules.</li>
-          <li><b>studio-bridge</b>: browser automation driving Muse, Google Flow, AI Studio voice direction and batch downloads cleanly from Python.</li>
-          <li><b>behind-the-verse-reel</b>: reusable 4K animated explainer pipeline with locked visual identity, maps and word-synced captions.</li>
-        </ul>
-      </div>
     </section>
 
-    <!-- BUILT TO CONVERT (replaces old low-stats section) -->
-    <section class="learned">
+    <!-- 04 — WHY BRANDS HIRE THIS STUDIO -->
+    <section class="pillars">
       <div class="section-head">
-        <p class="kicker">04 — Why brands hire this studio</p>
+        <p class="kicker">04 — Commercial edge</p>
         <h2>Cinema craft meets <em>direct-response speed.</em></h2>
       </div>
-      <div class="lessons">
-        <article><b>Zero drift</b><h3>Locked presenters &amp; worlds</h3><p>Still-first character and packaging sheets keep the exact same presenter, product label and real-world background consistent across every shot — no melting hands or AI-slop artifacts.</p></article>
-        <article><b>-14 LUFS</b><h3>4-layer broadcast sound design</h3><p>Synced native Foley, Google AI Studio expressive human voices (natural sighs, breaths and pauses), real studio SFX and custom DSP sweeps make ads feel physically real on phone speakers.</p></article>
-        <article><b>24–48 hrs</b><h3>Built for paid-social testing</h3><p>Fast first drafts with 16:9 + 9:16 deliverables, Whisper word-timed safe-zone captions and 3–4 hook variations per script so your media buyers can test immediately.</p></article>
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">ZERO DRIFT</span>
+          <h3>Locked presenters &amp; real worlds</h3>
+          <p>Character and product sheets keep the exact presenter, packaging and sunlit or urban background consistent across every shot — rejecting any take with AI-slop artifacts.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">-14 LUFS</span>
+          <h3>4-layer broadcast sound design</h3>
+          <p>Frame-synced native Foley, expressive Google AI Studio voices (breaths, sighs, chuckles), real studio SFX and custom psychoacoustic DSP make ads hit like TV spots on phone speakers.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">24–48 HRS</span>
+          <h3>Built for paid-social scale</h3>
+          <p>Fast first drafts delivered in both 16:9 and 9:16 with Whisper word-timed safe-zone captions and 3–4 hook variations per script so your team can test winners immediately.</p>
+        </article>
       </div>
     </section>
 
-    <!-- HIRE -->
+    <!-- 05 — INTERACTIVE BOOKING CONSOLE -->
     <section class="hire" id="hire">
-      <div class="section-head">
-        <p class="kicker">05 — Work with me</p>
-        <h2>What I can make <em>for your brand.</em></h2>
-      </div>
-      <div class="offer">
-        <ul class="services">
-          <li><h3>Brand commercials &amp; AI UGC</h3><p>Cinema-grade brand spots (16:9 &amp; 9:16) and realistic English/Taglish AI UGC with locked presenters, specific backgrounds, custom Foley and 3–4 hook variations.</p></li>
-          <li><h3>Short-form paid social</h3><p>Reels, TikTok and Shorts edited for thumb-stop hooks, Whisper word-by-word captions, broadcast sound design and on-brand graphics.</p></li>
-          <li><h3>Animated explainers</h3><p>Hand-drawn 2D style or Blender 3D, with consistent characters across a multi-episode series.</p></li>
-          <li><h3>Channel &amp; batch production</h3><p>End-to-end script, voice, edit, thumbnail and delivery — run on a schedule your team can rely on.</p></li>
-        </ul>
-        <div class="terms">
-          <dl>
+      <div class="hire-shell">
+        <div class="hire-left">
+          <p class="kicker">05 — Book the studio</p>
+          <h2>Let's direct your next <em>winning ad.</em></h2>
+          <p class="hire-lede">Select what you need below to pre-fill an inquiry — or email me directly. Part-time retainers and per-project commercial sprints available.</p>
+
+          <div class="scope-picker" role="group" aria-label="Select project scope">
+            <button type="button" class="scope-chip on" data-scope="Brand Spec / Hero Commercial">Brand Commercial (16:9 + 9:16)</button>
+            <button type="button" class="scope-chip" data-scope="English / Taglish AI UGC Batch">AI UGC Ad Batch</button>
+            <button type="button" class="scope-chip" data-scope="Short-Form Paid Social Editing">Paid-Social Editing</button>
+            <button type="button" class="scope-chip" data-scope="4K Animated Explainer / Blender 3D">4K Explainer / 3D</button>
+          </div>
+
+          <div class="hire-actions">
+            <a class="btn-cinema primary big" id="hire-mailto" href="mailto:gilsonbautista7@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Brand%20Spec%20%2F%20Hero%20Commercial">
+              <span>Start Project Inquiry ↗</span>
+            </a>
+            <button class="btn-cinema ghost big" type="button" id="copy-email-hire" data-email="gilsonbautista7@gmail.com">
+              <span>Copy Email</span>
+              <span class="copy-tag" id="copy-hire-tag">gilsonbautista7@gmail.com</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hire-right">
+          <dl class="spec-sheet">
             <div><dt>First draft</dt><dd>24–48 hours</dd></div>
-            <div><dt>Revisions</dt><dd>Two rounds included</dd></div>
-            <div><dt>Availability</dt><dd>Part-time retainer or per project</dd></div>
-            <div><dt>Time zone</dt><dd>GMT+8 · Overlaps Australian business hours, European mornings and US async sprints</dd></div>
-            <div><dt>Tools</dt><dd>Muse, Google Flow (Omni), Google AI Studio (Gemini 3.8 Flash TTS), Nano Banana, Claude, Blender, Cutroom, Python + OpenCV/FFmpeg/SciPy, Whisper</dd></div>
+            <div><dt>Revisions</dt><dd>Two structured rounds included</dd></div>
+            <div><dt>Engagement</dt><dd>Part-time retainer or per project</dd></div>
+            <div><dt>Time zone</dt><dd>GMT+8 · Overlaps AU business hours, EU mornings &amp; US async</dd></div>
+            <div><dt>Production stack</dt><dd>Muse 24fps, Google Flow (Omni), Google AI Studio (Gemini 3.8 Flash TTS), Nano Banana, Claude, Blender, Cutroom, Python + OpenCV/FFmpeg/SciPy, Whisper</dd></div>
           </dl>
-          <a class="btn primary big" href="mailto:gilsonbautista7@gmail.com?subject=Project%20inquiry">Email Gil</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>Gil · AI commercial director &amp; video producer · Philippines</p>
+    <p>GIL.STUDIO · AI commercial director &amp; video producer · Philippines</p>
     <p><a href="mailto:gilsonbautista7@gmail.com">gilsonbautista7@gmail.com</a> · <a href="#top">Back to top ↑</a></p>
   </footer>
+
+  <!-- FULL-SCREEN CINEMA THEATRE LIGHTBOX MODAL -->
+  <div class="theatre" id="theatre" hidden role="dialog" aria-modal="true" aria-labelledby="th-title">
+    <div class="theatre-backdrop" id="th-close-bg"></div>
+    <div class="theatre-box">
+      <div class="theatre-top">
+        <div class="theatre-id">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span id="th-tag">SPEC COMMERCIAL</span>
+        </div>
+        <div class="theatre-nav">
+          <button type="button" class="th-btn" id="th-prev" aria-label="Previous video">← Prev</button>
+          <button type="button" class="th-btn" id="th-next" aria-label="Next video">Next →</button>
+          <button type="button" class="th-btn close" id="th-close" aria-label="Close theatre player">✕ Close</button>
+        </div>
+      </div>
+      <div class="theatre-stage" id="th-stage">
+        <video id="th-video" controls playsinline></video>
+      </div>
+      <div class="theatre-info">
+        <div>
+          <h3 id="th-title"></h3>
+          <p id="th-desc"></p>
+        </div>
+        <p class="th-tools" id="th-tools"></p>
+      </div>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>
