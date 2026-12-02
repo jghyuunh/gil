@@ -65,16 +65,22 @@
       <nav aria-label="Primary navigation">
         <a href="#journey" data-nav="journey">Journey</a>
         <a href="#work" data-nav="work">Screening Room</a>
+        <a href="#lock-lab" data-nav="lock-lab">Lock Lab</a>
         <a href="#pipeline" data-nav="pipeline">Audio Lab</a>
         <a href="#hire" data-nav="hire">Book</a>
       </nav>
 
-      <!-- Live Color Grade / LUT Switcher -->
+      <!-- Live Color Grade / LUT Switcher + Hardware SFX Toggle -->
       <div class="lut-dock" role="group" aria-label="Switch studio color grade LUT">
         <button type="button" class="lut-btn on" data-lut-pick="vision3" title="Kodak Vision3 Tungsten Grade" aria-label="Vision3 warm cinema grade"><i class="sw-v3"></i><span>V3</span></button>
         <button type="button" class="lut-btn" data-lut-pick="cyan" title="Sony S-Log3 Anamorphic Midnight Grade" aria-label="Cyan anamorphic grade"><i class="sw-cy"></i><span>SL3</span></button>
         <button type="button" class="lut-btn" data-lut-pick="daylight" title="Sunlit Editorial Daylight Grade" aria-label="Daylight editorial grade"><i class="sw-dl"></i><span>709</span></button>
       </div>
+
+      <button type="button" class="sfx-toggle" id="sfx-toggle" aria-pressed="false" title="Toggle tactile studio hardware click SFX">
+        <span class="sfx-led" aria-hidden="true"></span>
+        <span>SFX</span>
+      </button>
 
       <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open Director Command Palette (Ctrl+K)" title="Quick Jump (Ctrl+K)">
         <span>⌘K</span>
@@ -358,6 +364,7 @@
         <!-- ROW 1: 2 WIDE CINEMA SPEC COMMERCIALS (2 + 2 = 4 cols) -->
         <article class="reel-card wide sheen-card" data-cat="ads" data-cursor="▶ SCREEN"
           data-scope="Brand Spec / Hero Commercial"
+          data-beats="0|Subway Chaos|High-density Tokyo rush hour &amp; rumble builds tension.|13|ANC Seal Sweep|Frame-locked 16 kHz → 200 Hz psychoacoustic frequency collapse.|24|Vision3 Silence|Pure acoustic stillness with Kodak highlight halation.|33|Studio Orbit|24 fps macro matte-black product orbit &amp; end lockup."
           data-src="assets/v2/ad-sony-xm5.mp4"
           data-poster="assets/v2/ad-sony-xm5.jpg"
           data-aspect="16:9"
@@ -383,6 +390,7 @@
 
         <article class="reel-card wide sheen-card" data-cat="ads" data-cursor="▶ SCREEN"
           data-scope="Brand Spec / Hero Commercial"
+          data-beats="0|5:00 AM Laces|Cold predawn room lock — exact runner, jacket &amp; volt shoes.|10|Rain Sprint|Wet downtown street push with native Muse breathing &amp; footsteps.|18|Puddle Slow-Mo|High-contrast puddle strike synced to sub-bass impact.|27|Sunrise Bridge|Golden hour bridge horizon &amp; crisp brand lockup."
           data-src="assets/v2/ad-nike-5am.mp4"
           data-poster="assets/v2/ad-nike-5am.jpg"
           data-aspect="16:9"
@@ -409,6 +417,7 @@
         <!-- ROW 2: 4 FLAGSHIP VERTICAL AI UGC & BRAND ADS (1 + 1 + 1 + 1 = 4 cols) -->
         <article class="reel-card sheen-card" data-cat="ads" data-cursor="▶ SCREEN"
           data-scope="English / Taglish AI UGC Batch"
+          data-beats="0|Sunlit Hook|Locked late-20s presenter in natural Japandi morning light.|7|Whisk ASMR L-Cut|Zero dead air — bamboo whisking audio enters 120ms before cut.|16|Iced Oat Pour|Tactile ceremonial matcha swirl &amp; glass clink Foley.|27|KOTO Tin CTA|Exact sage KOTO tin packshot framed inside safe zones."
           data-src="assets/v2/ad-koto-matcha.mp4"
           data-poster="assets/v2/ad-koto-matcha.jpg"
           data-aspect="9:16"
@@ -434,6 +443,7 @@
 
         <article class="reel-card sheen-card" data-cat="ads" data-cursor="▶ SCREEN"
           data-scope="English / Taglish AI UGC Batch"
+          data-beats="0|Vanity Hook|Candid window-lit morning prep — immediate scroll stop.|6|Texture Proof|Natural movement &amp; lip-tint shade payoff.|11|Product Close|Exact bottle placement framed clean for TikTok beauty checkout."
           data-src="assets/sugar-dolls/sugar-dolls-lip-tint.mp4"
           data-poster="assets/sugar-dolls/poster.jpg"
           data-aspect="9:16"
@@ -686,6 +696,123 @@
       </div>
     </section>
 
+    <!-- 02B — THE STILL-FIRST LOCK LAB (LIVE DRAGGABLE STILL → 24 FPS VIDEO SPLIT CURTAIN) -->
+    <section class="lock-lab" id="lock-lab">
+      <div class="section-head split-head">
+        <div>
+          <p class="kicker">02B — Proof of craft · Still-First Lock Lab</p>
+          <h2>Drag across to see how <em>zero drift</em> happens.</h2>
+        </div>
+        <p class="head-note">Every spot starts as an approved reference lock plate before a single frame moves. Drag the wipe curtain between the <b>locked still plate (left)</b> and the <b>live 24 fps final cut (right)</b>.</p>
+      </div>
+
+      <div class="lab-shell sheen-card">
+        <div class="lab-stage-wrap">
+          <div class="lab-stage is-land" id="lab-stage" data-cursor="↔ DRAG WIPE">
+            <!-- RIGHT LAYER: LIVE PLAYING 24 FPS COMMERCIAL VIDEO -->
+            <video class="lab-vid" id="lab-vid" src="assets/v2/ad-nike-5am.mp4" poster="assets/v2/ad-nike-5am.jpg" autoplay muted loop playsinline aria-label="Live 24fps final commercial video"></video>
+
+            <!-- LEFT LAYER: CLIPPED STILL-FIRST REFERENCE LOCK PLATE -->
+            <div class="lab-before" id="lab-before">
+              <img id="lab-ref-img" src="assets/v2/ref-nike.jpg" alt="Still-first reference lock plate">
+              <div class="lock-reticles" aria-hidden="true">
+                <span class="lr-pin p1"><i></i><b id="lr-pin-1">RUNNER FACE LOCKED</b></span>
+                <span class="lr-pin p2"><i></i><b id="lr-pin-2">WARDROBE &amp; VOLT SHOE</b></span>
+              </div>
+            </div>
+
+            <!-- DRAGGABLE SPLIT HANDLE -->
+            <div class="lab-divider" id="lab-divider" role="slider" tabindex="0" aria-label="Compare still-first lock plate and live 24fps final video" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+              <span class="lab-knob" aria-hidden="true">◂ ▸</span>
+            </div>
+
+            <span class="lab-pill left">01 · STILL LOCK</span>
+            <span class="lab-pill right">02 · 24 FPS LIVE</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR: CASE STUDY SWITCHER + LOCK TELEMETRY -->
+        <div class="lab-panel">
+          <div class="lab-tabs" role="tablist" aria-label="Choose still-first lock case study">
+            <button type="button" class="lab-tab on" role="tab" aria-selected="true"
+              data-case="nike"
+              data-aspect="land"
+              data-ref="assets/v2/ref-nike.jpg"
+              data-vid="assets/v2/ad-nike-5am.mp4"
+              data-poster="assets/v2/ad-nike-5am.jpg"
+              data-pin1="RUNNER FACE LOCKED"
+              data-pin2="WARDROBE &amp; VOLT SHOE"
+              data-title="NIKE — 5:00 AM. (World &amp; Athlete Lock)"
+              data-copy="One master reference plate locks the athlete's exact build, matte-black rain shell, volt-accented shoes, and wet downtown predawn reflections — carrying continuity through sprint, slow-mo puddle strike, and golden sunrise."
+              data-stat1="16:9 + 9:16"
+              data-stat2="0 AI drift across 4 cuts"
+              data-theatre-idx="1">Nike 5AM</button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false"
+              data-case="sony"
+              data-aspect="land"
+              data-ref="assets/v2/ref-sony.jpg"
+              data-vid="assets/v2/ad-sony-xm5.mp4"
+              data-poster="assets/v2/ad-sony-xm5.jpg"
+              data-pin1="MATTE HARDWARE GEOMETRY"
+              data-pin2="EARCUP SILHOUETTE LOCK"
+              data-title="SONY WH-1000XM5 (Product Hardware Lock)"
+              data-copy="Exact matte-black headband curve, stepless slider, and earcup geometry locked on a clean dark-studio plate before directing the 24 fps orbit and psychoacoustic 16 kHz → 200 Hz ANC sweep."
+              data-stat1="16:9 Cinema"
+              data-stat2="-14.0 LUFS ANC Sweep"
+              data-theatre-idx="0">Sony XM5</button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false"
+              data-case="koto"
+              data-aspect="port"
+              data-ref="assets/v2/ref-koto-creator.jpg"
+              data-vid="assets/v2/ad-koto-matcha.mp4"
+              data-poster="assets/v2/ad-koto-matcha.jpg"
+              data-pin1="PRESENTER + JAPANDI ROOM"
+              data-pin2="EXACT KOTO SAGE TIN"
+              data-title="KOTO Matcha (Dual Creator + Packaging Lock)"
+              data-copy="Two paired reference sheets lock both the sunlit late-20s presenter in her travertine kitchen AND the exact brushed-sage KOTO ceremonial tin so the unboxing, whisking ASMR, and pour never morph."
+              data-stat1="9:16 Vertical"
+              data-stat2="0 frozen frames · ASMR"
+              data-theatre-idx="2">KOTO UGC</button>
+          </div>
+
+          <div class="lab-copy">
+            <h3 id="lab-title">NIKE — 5:00 AM. (World &amp; Athlete Lock)</h3>
+            <p id="lab-desc">One master reference plate locks the athlete's exact build, matte-black rain shell, volt-accented shoes, and wet downtown predawn reflections — carrying continuity through sprint, slow-mo puddle strike, and golden sunrise.</p>
+          </div>
+
+          <!-- Dual-Sheet Mini Reference Strip (highlights KOTO tin + all 4 real plates) -->
+          <div class="lab-thumbs" aria-label="Verified still-first reference sheets">
+            <div class="lab-thumb-item">
+              <img src="assets/v2/ref-nike.jpg" alt="Nike still lock thumbnail" loading="lazy">
+              <span>Nike Plate</span>
+            </div>
+            <div class="lab-thumb-item">
+              <img src="assets/v2/ref-sony.jpg" alt="Sony still lock thumbnail" loading="lazy">
+              <span>Sony Plate</span>
+            </div>
+            <div class="lab-thumb-item">
+              <img src="assets/v2/ref-koto-creator.jpg" alt="KOTO creator still lock thumbnail" loading="lazy">
+              <span>KOTO Talent</span>
+            </div>
+            <div class="lab-thumb-item">
+              <img src="assets/v2/ref-koto-product.jpg" alt="KOTO tin still lock thumbnail" loading="lazy">
+              <span>KOTO Tin</span>
+            </div>
+          </div>
+
+          <div class="lab-metrics">
+            <div><small>MASTER RATIO</small><b id="lab-stat1">16:9 + 9:16</b></div>
+            <div><small>QC RESULT</small><b id="lab-stat2">0 AI drift across 4 cuts</b></div>
+          </div>
+
+          <div class="lab-actions">
+            <button type="button" class="lab-btn sweep" id="lab-sweep">↻ Auto-Sweep Wipe</button>
+            <button type="button" class="lab-btn open" id="lab-open-theatre">▶ Watch with Sound ↗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 03 — INTERACTIVE NLE STUDIO PIPELINE & LIVE WEB AUDIO FFT MIX LAB -->
     <section class="pipeline" id="pipeline">
       <div class="section-head split-head">
@@ -869,6 +996,12 @@
           <h2>Let's direct your next <em>winning ad.</em></h2>
           <p class="hire-lede">Configure your deliverables below to generate a live production call sheet — or email me directly. Part-time retainers and per-project commercial sprints available.</p>
 
+          <div class="picker-label">00 · YOUR BRAND OR PRODUCT (LIVE TREATMENT PREVIEW)</div>
+          <div class="brand-input-wrap">
+            <input type="text" id="brand-input" class="brand-input" maxlength="42" placeholder="Type your brand name (e.g. Aesop, Gymshark, Oatly)…" aria-label="Your brand or product name">
+            <span class="brand-input-hint">LIVE</span>
+          </div>
+
           <div class="picker-label">01 · DELIVERABLE SCOPE</div>
           <div class="scope-picker" role="group" aria-label="Select project scope">
             <button type="button" class="scope-chip on" data-scope="Brand Spec / Hero Commercial">Brand Commercial</button>
@@ -903,15 +1036,16 @@
         <div class="hire-right">
           <div class="callsheet">
             <div class="cs-head">
-              <span>CALL_SHEET · LIVE PREVIEW</span>
-              <span class="cs-badge">● OPEN FOR BOOKING</span>
+              <span id="cs-title">CALL_SHEET · LIVE PREVIEW</span>
+              <span class="cs-badge" id="cs-studio-status">● OPEN FOR BOOKING</span>
             </div>
             <dl class="spec-sheet">
+              <div class="cs-pitch-row" id="cs-pitch-row" hidden><dt>Director's pitch</dt><dd id="cs-pitch"></dd></div>
               <div><dt>Selected scope</dt><dd id="cs-scope">Brand Spec / Hero Commercial</dd></div>
               <div><dt>Master format</dt><dd id="cs-format">Dual Master (16:9 + 9:16)</dd></div>
               <div><dt>Audio spec</dt><dd>4-Layer Broadcast Mix (-14 LUFS) + Whisper Safe-Zone Captions</dd></div>
               <div><dt>First draft</dt><dd>24–48 hours · 2 structured revision rounds</dd></div>
-              <div><dt>Time zone</dt><dd>GMT+8 · Overlaps AU hours, EU mornings &amp; US async</dd></div>
+              <div><dt>Manila studio</dt><dd id="cs-tz-live">GMT+8 · Overlaps AU hours, EU mornings &amp; US async</dd></div>
               <div><dt>Studio stack</dt><dd>Muse 24fps, Google Flow (Omni), Google AI Studio (Gemini 3.8 Flash TTS), Nano Banana, Claude, Blender, Cutroom, Python + OpenCV/FFmpeg/SciPy</dd></div>
             </dl>
           </div>
@@ -937,13 +1071,36 @@
         </div>
         <div class="theatre-nav">
           <span class="th-tc" id="th-tc">00:00 / 00:00</span>
+          <button type="button" class="th-btn tool" id="th-safe-btn" aria-pressed="false" title="Overlay TikTok &amp; Reels UI safe zones">Safe Zones</button>
+          <button type="button" class="th-btn tool" id="th-scope-btn" aria-pressed="false" title="Toggle 2.39:1 anamorphic cinema scope bars">2.39:1</button>
           <button type="button" class="th-btn" id="th-prev" aria-label="Previous video">← Prev</button>
           <button type="button" class="th-btn" id="th-next" aria-label="Next video">Next →</button>
           <button type="button" class="th-btn close" id="th-close" aria-label="Close theatre player">✕ Close</button>
         </div>
       </div>
       <div class="theatre-stage" id="th-stage">
-        <video id="th-video" controls playsinline></video>
+        <div class="th-video-wrap" id="th-video-wrap">
+          <video id="th-video" controls playsinline></video>
+          <!-- 2.39:1 Anamorphic Cinema Matte Bars -->
+          <div class="th-scope-bars" aria-hidden="true"><span></span><span></span></div>
+          <!-- Authentic TikTok / IG Reels Safe-Zone Verification Overlay -->
+          <div class="th-safe-overlay" aria-hidden="true">
+            <div class="sz-top">SAFE ZONE · TOP STATUS / FOLLOWING BAR</div>
+            <div class="sz-rail">
+              <span>♡</span><span>💬</span><span>↗</span><span>♫</span>
+            </div>
+            <div class="sz-bot">
+              <div class="sz-line w1"></div>
+              <div class="sz-line w2"></div>
+              <small>TIKTOK / REELS UI OVERLAY BOUNDARY — CAPTIONS &amp; PRODUCT STAY CLEAR</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Director's Clickable Beat Markers (shown for flagship spots) -->
+      <div class="th-beats-bar" id="th-beats-bar" hidden>
+        <div class="th-beats" id="th-beats"></div>
+        <p class="th-beat-note" id="th-beat-note"></p>
       </div>
       <div class="theatre-info">
         <div class="th-copy">

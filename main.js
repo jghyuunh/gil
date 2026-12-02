@@ -3,6 +3,76 @@
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ========================================================================
+     0. WEB AUDIO HARDWARE SFX ENGINE (TACTILE CLICKS & 35MM SLATE CLACK)
+     ======================================================================== */
+  var sfxEnabled = false;
+  var sfxCtx = null;
+  var sfxBtn = document.getElementById('sfx-toggle');
+
+  function getSfxCtx() {
+    if (sfxCtx) return sfxCtx;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) sfxCtx = new AC();
+    } catch (e) {}
+    return sfxCtx;
+  }
+
+  function sfxClick(pitch) {
+    if (!sfxEnabled) return;
+    var ctx = getSfxCtx();
+    if (!ctx) return;
+    try {
+      if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+      var t = ctx.currentTime;
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(pitch || 920, t);
+      osc.frequency.exponentialRampToValueAtTime(240, t + 0.028);
+      g.gain.setValueAtTime(0.08, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.035);
+    } catch (e) {}
+  }
+
+  function sfxClap() {
+    if (!sfxEnabled) return;
+    var ctx = getSfxCtx();
+    if (!ctx) return;
+    try {
+      if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+      var t = ctx.currentTime;
+      // Short filtered white-noise transient (wooden clapperboard snap)
+      var len = Math.floor(ctx.sampleRate * 0.07);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var ch = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.014));
+      }
+      var noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      var bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = 1650; bp.Q.value = 1.4;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.32, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.068);
+      noise.connect(bp); bp.connect(g); g.connect(ctx.destination);
+      noise.start(t);
+    } catch (e) {}
+  }
+
+  if (sfxBtn) {
+    sfxBtn.addEventListener('click', function () {
+      sfxEnabled = !sfxEnabled;
+      sfxBtn.classList.toggle('on', sfxEnabled);
+      sfxBtn.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
+      if (sfxEnabled) sfxClick(1180);
+    });
+  }
+
+  /* ========================================================================
      1. LIVE MANILA (GMT+8) 24FPS TIMECODE HUD + SLATE INTRO
      ======================================================================== */
   var tcEl = document.getElementById('live-tc');
@@ -39,7 +109,7 @@
       return;
     }
     slate.classList.remove('is-hidden', 'is-done', 'is-clapped');
-    setTimeout(function () { slate.classList.add('is-clapped'); }, 220);
+    setTimeout(function () { slate.classList.add('is-clapped'); if (force) sfxClap(); }, 220);
     setTimeout(function () { slate.classList.add('is-done'); }, 740);
     setTimeout(function () { slate.classList.add('is-hidden'); }, 1180);
     try { sessionStorage.setItem('gil_slate_seen', '1'); } catch (e) {}
@@ -77,7 +147,7 @@
     if (savedLut && LUT_META[savedLut]) applyLut(savedLut);
   } catch (e) {}
   lutBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () { applyLut(btn.getAttribute('data-lut-pick')); });
+    btn.addEventListener('click', function () { sfxClick(980); applyLut(btn.getAttribute('data-lut-pick')); });
   });
 
   /* ========================================================================
@@ -135,7 +205,7 @@
      ======================================================================== */
   var prog = document.getElementById('scroll-progress');
   var navLinks = document.querySelectorAll('.hud nav a[data-nav]');
-  var spySections = ['journey', 'work', 'pipeline', 'hire'].map(function (id) {
+  var spySections = ['journey', 'work', 'lock-lab', 'pipeline', 'hire'].map(function (id) {
     return document.getElementById(id);
   }).filter(Boolean);
 
@@ -259,6 +329,7 @@
 
   chBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
+      sfxClick(860);
       chBtns.forEach(function (b) {
         var on = b === btn;
         b.classList.toggle('on', on);
@@ -445,7 +516,14 @@
 
   var theatre = document.getElementById('theatre');
   var thVideo = document.getElementById('th-video');
+  var thVideoWrap = document.getElementById('th-video-wrap');
+  var thSafeBtn = document.getElementById('th-safe-btn');
+  var thScopeBtn = document.getElementById('th-scope-btn');
+  var thBeatsBar = document.getElementById('th-beats-bar');
+  var thBeats = document.getElementById('th-beats');
+  var thBeatNote = document.getElementById('th-beat-note');
   var thAmbilight = document.getElementById('th-ambilight');
+  var activeBeats = [];
   var thTag = document.getElementById('th-tag');
   var thTitle = document.getElementById('th-title');
   var thDesc = document.getElementById('th-desc');
@@ -492,6 +570,50 @@
     return playableCards.filter(function (c) { return !c.classList.contains('hide'); });
   }
 
+  function renderTheatreBeats(card) {
+    activeBeats = [];
+    if (!thBeatsBar || !thBeats) return;
+    var raw = card.getAttribute('data-beats');
+    if (!raw) {
+      thBeatsBar.hidden = true;
+      thBeats.innerHTML = '';
+      return;
+    }
+    var parts = raw.split('|');
+    for (var i = 0; i + 2 < parts.length; i += 3) {
+      activeBeats.push({ sec: parseFloat(parts[i]) || 0, label: parts[i + 1], note: parts[i + 2] });
+    }
+    thBeats.innerHTML = '';
+    activeBeats.forEach(function (b, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'beat-chip' + (idx === 0 ? ' on' : '');
+      btn.innerHTML = '<b>' + fmtSec(b.sec) + '</b>' + b.label;
+      btn.addEventListener('click', function () {
+        sfxClick(940);
+        if (thVideo) {
+          thVideo.currentTime = b.sec;
+          if (thVideo.paused) thVideo.play().catch(function () {});
+        }
+        syncActiveBeat(b.sec + 0.05);
+      });
+      thBeats.appendChild(btn);
+    });
+    if (thBeatNote && activeBeats[0]) thBeatNote.textContent = activeBeats[0].note;
+    thBeatsBar.hidden = false;
+  }
+
+  function syncActiveBeat(sec) {
+    if (!activeBeats.length || !thBeats) return;
+    var cur = 0;
+    for (var i = 0; i < activeBeats.length; i++) {
+      if (sec >= activeBeats[i].sec) cur = i;
+    }
+    var chips = thBeats.querySelectorAll('.beat-chip');
+    chips.forEach(function (c, idx) { c.classList.toggle('on', idx === cur); });
+    if (thBeatNote && activeBeats[cur]) thBeatNote.textContent = activeBeats[cur].note;
+  }
+
   function loadTheatreItem(card) {
     if (!card) return;
     activeScope = card.getAttribute('data-scope') || 'Brand Spec / Hero Commercial';
@@ -500,6 +622,7 @@
     thDesc.textContent = card.getAttribute('data-desc') || '';
     thTools.textContent = card.getAttribute('data-tools') || '';
     if (thTc) thTc.textContent = '00:00 / 00:00';
+    renderTheatreBeats(card);
     thVideo.pause();
     thVideo.setAttribute('poster', card.getAttribute('data-poster') || '');
     thVideo.setAttribute('src', card.getAttribute('data-src') || '');
@@ -546,6 +669,133 @@
   if (thVideo && thTc) {
     thVideo.addEventListener('timeupdate', function () {
       thTc.textContent = fmtSec(thVideo.currentTime) + ' / ' + fmtSec(thVideo.duration);
+      syncActiveBeat(thVideo.currentTime);
+    });
+  }
+  if (thSafeBtn && thVideoWrap) {
+    thSafeBtn.addEventListener('click', function () {
+      sfxClick(1040);
+      var on = thVideoWrap.classList.toggle('is-safe');
+      thSafeBtn.classList.toggle('on', on);
+      thSafeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  if (thScopeBtn && thVideoWrap) {
+    thScopeBtn.addEventListener('click', function () {
+      sfxClick(880);
+      var on = thVideoWrap.classList.toggle('is-scope');
+      thScopeBtn.classList.toggle('on', on);
+      thScopeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* ========================================================================
+     8B. STILL-FIRST LOCK LAB (LIVE DRAGGABLE STILL -> 24 FPS VIDEO WIPE)
+     ======================================================================== */
+  var labStage = document.getElementById('lab-stage');
+  var labDivider = document.getElementById('lab-divider');
+  var labVid = document.getElementById('lab-vid');
+  var labRefImg = document.getElementById('lab-ref-img');
+  var labPin1 = document.getElementById('lr-pin-1');
+  var labPin2 = document.getElementById('lr-pin-2');
+  var labTitle = document.getElementById('lab-title');
+  var labDesc = document.getElementById('lab-desc');
+  var labStat1 = document.getElementById('lab-stat1');
+  var labStat2 = document.getElementById('lab-stat2');
+  var labTabs = document.querySelectorAll('.lab-tab');
+  var labSweepBtn = document.getElementById('lab-sweep');
+  var labOpenTheatre = document.getElementById('lab-open-theatre');
+  var labSplit = 50;
+  var labDragging = false;
+  var labSweepRaf = null;
+  var labTheatreIdx = 1;
+
+  function setLabSplit(pct) {
+    labSplit = Math.max(5, Math.min(95, pct));
+    if (labStage) labStage.style.setProperty('--split', labSplit.toFixed(1) + '%');
+    if (labDivider) labDivider.setAttribute('aria-valuenow', String(Math.round(labSplit)));
+  }
+
+  if (labStage) {
+    function updateFromClientX(cx) {
+      var r = labStage.getBoundingClientRect();
+      if (r.width <= 0) return;
+      setLabSplit(((cx - r.left) / r.width) * 100);
+    }
+    labStage.addEventListener('pointerdown', function (e) {
+      if (labSweepRaf) { cancelAnimationFrame(labSweepRaf); labSweepRaf = null; }
+      labDragging = true;
+      if (labStage.setPointerCapture) {
+        try { labStage.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      updateFromClientX(e.clientX);
+    });
+    labStage.addEventListener('pointermove', function (e) {
+      if (!labDragging) return;
+      updateFromClientX(e.clientX);
+    });
+    window.addEventListener('pointerup', function () { labDragging = false; });
+    if (labDivider) {
+      labDivider.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setLabSplit(labSplit - 5); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); setLabSplit(labSplit + 5); }
+      });
+    }
+  }
+
+  labTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      sfxClick(920);
+      if (labSweepRaf) { cancelAnimationFrame(labSweepRaf); labSweepRaf = null; }
+      labTabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var asp = tab.getAttribute('data-aspect');
+      if (labStage) {
+        labStage.classList.toggle('is-land', asp === 'land');
+        labStage.classList.toggle('is-port', asp === 'port');
+      }
+      if (labRefImg) labRefImg.setAttribute('src', tab.getAttribute('data-ref'));
+      if (labVid) {
+        labVid.setAttribute('poster', tab.getAttribute('data-poster'));
+        labVid.setAttribute('src', tab.getAttribute('data-vid'));
+        labVid.currentTime = 0;
+        labVid.play().catch(function () {});
+      }
+      if (labPin1) labPin1.textContent = tab.getAttribute('data-pin1');
+      if (labPin2) labPin2.textContent = tab.getAttribute('data-pin2');
+      if (labTitle) labTitle.textContent = tab.getAttribute('data-title');
+      if (labDesc) labDesc.textContent = tab.getAttribute('data-copy');
+      if (labStat1) labStat1.textContent = tab.getAttribute('data-stat1');
+      if (labStat2) labStat2.textContent = tab.getAttribute('data-stat2');
+      labTheatreIdx = parseInt(tab.getAttribute('data-theatre-idx') || '0', 10);
+      setLabSplit(50);
+    });
+  });
+
+  if (labSweepBtn) {
+    labSweepBtn.addEventListener('click', function () {
+      sfxClick(1080);
+      if (labSweepRaf) cancelAnimationFrame(labSweepRaf);
+      var t0 = performance.now();
+      var dur = 2400;
+      function step(now) {
+        var p = Math.min(1, (now - t0) / dur);
+        // Smooth sweep: 50 -> 14 -> 86 -> 50
+        var val = 50 - 36 * Math.sin(p * Math.PI * 2);
+        setLabSplit(val);
+        if (p < 1) labSweepRaf = requestAnimationFrame(step);
+        else { setLabSplit(50); labSweepRaf = null; }
+      }
+      labSweepRaf = requestAnimationFrame(step);
+    });
+  }
+  if (labOpenTheatre) {
+    labOpenTheatre.addEventListener('click', function () {
+      var target = playableCards[labTheatreIdx] || playableCards[0];
+      if (target) openTheatre(target);
     });
   }
 
@@ -716,6 +966,7 @@
 
   clipBlocks.forEach(function (block) {
     block.addEventListener('click', function () {
+      sfxClick(880);
       clipBlocks.forEach(function (b) { b.classList.remove('is-selected'); });
       block.classList.add('is-selected');
       if (inspTitle) inspTitle.textContent = block.getAttribute('data-clip-title') || '';
@@ -725,6 +976,7 @@
 
   muteBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
+      sfxClick(700);
       var tr = btn.getAttribute('data-mute');
       mutedTracks[tr] = !mutedTracks[tr];
       btn.classList.toggle('on', mutedTracks[tr]);
@@ -781,8 +1033,14 @@
   }
 
   /* ========================================================================
-     10. INTERACTIVE CALL-SHEET & BOOKING BUILDER
+     10. INTERACTIVE BRANDED CALL-SHEET & BOOKING BUILDER
      ======================================================================== */
+  var brandInput = document.getElementById('brand-input');
+  var csTitle = document.getElementById('cs-title');
+  var csPitchRow = document.getElementById('cs-pitch-row');
+  var csPitch = document.getElementById('cs-pitch');
+  var csStudioStatus = document.getElementById('cs-studio-status');
+  var csTzLive = document.getElementById('cs-tz-live');
   var scopeChips = document.querySelectorAll('.scope-chip');
   var fmtChips = document.querySelectorAll('.fmt-chip');
   var hireMailto = document.getElementById('hire-mailto');
@@ -791,6 +1049,24 @@
   var copyBriefBtn = document.getElementById('copy-brief-btn');
   var copyBriefTag = document.getElementById('copy-brief-tag');
   var currentCallSheetText = '';
+
+  function updateManilaStatus() {
+    var now = new Date();
+    var mnl = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 8 * 3600000);
+    var hr = mnl.getHours();
+    var h12 = hr % 12 || 12;
+    var ampm = hr >= 12 ? 'PM' : 'AM';
+    var mm = String(mnl.getMinutes()).padStart(2, '0');
+    var inBay = hr >= 9 && hr < 23;
+    if (csStudioStatus) {
+      csStudioStatus.textContent = inBay ? '● IN EDITING BAY NOW' : '● OPEN · ASYNC REPLY < 8H';
+    }
+    if (csTzLive) {
+      csTzLive.textContent = 'Local time ' + h12 + ':' + mm + ' ' + ampm + ' GMT+8 · Overlaps AU hours, EU mornings & US async';
+    }
+  }
+  updateManilaStatus();
+  setInterval(updateManilaStatus, 30000);
 
   function selectBookingScopeOnly(scopeName) {
     var matched = false;
@@ -804,6 +1080,7 @@
   }
 
   function updateCallSheet() {
+    var brand = brandInput ? brandInput.value.trim() : '';
     var picked = [];
     scopeChips.forEach(function (ch) {
       if (ch.classList.contains('on')) picked.push(ch.getAttribute('data-scope'));
@@ -814,17 +1091,28 @@
       if (fc.classList.contains('on')) fmt = fc.getAttribute('data-fmt');
     });
 
+    if (csTitle) {
+      csTitle.textContent = brand ? ('CALL_SHEET · ' + brand.toUpperCase() + ' × GIL.STUDIO') : 'CALL_SHEET · LIVE PREVIEW';
+    }
+    if (csPitchRow && csPitch) {
+      if (brand) {
+        csPitchRow.hidden = false;
+        csPitch.textContent = 'Locked-world campaign for ' + brand + ' — still-first product & presenter lock, 24 fps hero motion, expressive AI Studio voice + synced Foley mastered to -14 LUFS.';
+      } else {
+        csPitchRow.hidden = true;
+      }
+    }
     if (csScope) csScope.textContent = picked.join(' · ');
     if (csFormat) csFormat.textContent = fmt;
 
-    var subj = 'Project Inquiry — ' + picked.join(' + ');
+    var subj = (brand ? (brand + ' × GIL.STUDIO — ') : 'Project Inquiry — ') + picked.join(' + ');
     currentCallSheetText =
       'Hi Gil,\n\n' +
-      'I reviewed GIL.STUDIO and would like to book:\n' +
+      'I reviewed GIL.STUDIO and would like to book' + (brand ? (' a production for ' + brand) : '') + ':\n' +
+      '• Brand / Product: ' + (brand || '[Your brand]') + '\n' +
       '• Scope: ' + picked.join(', ') + '\n' +
       '• Master Format: ' + fmt + '\n' +
       '• Audio Spec: 4-Layer Broadcast Mix (-14 LUFS)\n\n' +
-      'Brand / Product:\n' +
       'Target Launch Date:\n' +
       'Reference Links / Notes:\n';
 
@@ -836,14 +1124,17 @@
     }
   }
 
+  if (brandInput) brandInput.addEventListener('input', updateCallSheet);
   scopeChips.forEach(function (ch) {
     ch.addEventListener('click', function () {
+      sfxClick(940);
       ch.classList.toggle('on');
       updateCallSheet();
     });
   });
   fmtChips.forEach(function (fc) {
     fc.addEventListener('click', function () {
+      sfxClick(880);
       fmtChips.forEach(function (f) { f.classList.toggle('on', f === fc); });
       updateCallSheet();
     });
@@ -909,7 +1200,9 @@
     });
   });
   cmdItems.push(
+    { label: 'Open Still-First Lock Lab (Before / After Split Wipe)', meta: 'Proof Lab', search: 'lock still before after split compare wipe nike sony koto', run: function () { document.getElementById('lock-lab').scrollIntoView({ behavior: 'smooth' }); } },
     { label: 'Audition Live 4-Layer Audio Mix Lab', meta: 'Audio Lab', search: 'audio sound mix lufs fft spectrum pipeline', run: function () { document.getElementById('pipeline').scrollIntoView({ behavior: 'smooth' }); setTimeout(playAudioLab, 450); } },
+    { label: 'Toggle Studio Hardware Click SFX', meta: 'Audio FX', search: 'sfx click sound effects hardware toggle', run: function () { if (sfxBtn) sfxBtn.click(); } },
     { label: 'Switch Grade → Kodak Vision3 (Warm Cinema)', meta: 'LUT Grade', search: 'lut vision3 warm dark theme grade', run: function () { applyLut('vision3'); } },
     { label: 'Switch Grade → Sony S-Log3 (Midnight Cyan)', meta: 'LUT Grade', search: 'lut cyan blue sony slog3 theme grade', run: function () { applyLut('cyan'); } },
     { label: 'Switch Grade → Rec.709 Daylight (Editorial)', meta: 'LUT Grade', search: 'lut light daylight ivory matcha editorial theme grade', run: function () { applyLut('daylight'); } },
@@ -1023,7 +1316,7 @@
   /* ========================================================================
      12. SCROLL REVEAL & SMOOTH STAT COUNT-UP
      ======================================================================== */
-  var revealEls = document.querySelectorAll('.section-head, .stat-tile, .activity-console, .chapter, .reel-card, .nle-console, .steps-grid li, .pillar-card, .hire-shell');
+  var revealEls = document.querySelectorAll('.section-head, .stat-tile, .activity-console, .chapter, .reel-card, .lab-shell, .nle-console, .steps-grid li, .pillar-card, .hire-shell');
   if ('IntersectionObserver' in window && !reduced) {
     revealEls.forEach(function (el) { el.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {
