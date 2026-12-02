@@ -397,26 +397,26 @@
       '2026-11-17': 3, '2026-11-18': 3, '2026-11-19': 4, '2026-11-20': 3, '2026-11-21': 2,
       '2026-11-22': 3, '2026-11-23': 4, '2026-11-24': 4, '2026-11-25': 4, '2026-11-26': 4,
       '2026-11-27': 4, '2026-11-28': 3, '2026-11-29': 4, '2026-11-30': 3,
-      '2026-12-01': 4, '2026-12-02': 4
+      '2026-12-01': 4, '2026-12-02': 4, '2026-12-03': 4
     };
     var notes = {
       '2026-09-01': 'Start of the AI filmmaking journey — day one of building the studio',
       '2026-09-05': 'Sugar Dolls Lip Tint beauty creative shipped',
       '2026-11-09': 'Claude-directed production pipeline launched',
       '2026-11-13': 'High-volume AI product ad sprint',
-      '2026-11-18': 'SILENT NIGHT 2-minute AI short film finished',
       '2026-11-23': 'ChoiceBlox 3D story series launched',
       '2026-11-25': '26-episode dual-platform ad batch delivered',
       '2026-11-30': 'Behind the Verse 4K explainer batch',
       '2026-12-01': 'Scripted Blender 3D episode mastered',
-      '2026-12-02': 'Sony WH-1000XM5, Nike 5:00 AM & KOTO Matcha AI UGC released'
+      '2026-12-02': 'Sony WH-1000XM5, Nike 5:00 AM & KOTO Matcha AI UGC released',
+      '2026-12-03': 'STILL ON — 1:36 cinematic AI short film released'
     };
     var labels = ['Rest / planning day', 'Prep & scripting', 'Active production day', 'Heavy render & edit sprint', 'Full batch / flagship release'];
     var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     var start = new Date(2026, 7, 31);
     var rangeMin = new Date(2026, 8, 1);
-    var rangeMax = new Date(2026, 11, 2);
+    var rangeMax = new Date(2026, 11, 3);
     var seenMonth = {};
 
     function highlightDate(iso, syncChips) {
@@ -472,7 +472,7 @@
         highlightDate(chip.getAttribute('data-date'), true);
       });
     });
-    highlightDate('2026-12-02', true);
+    highlightDate('2026-12-03', true);
   }
 
   /* ========================================================================
