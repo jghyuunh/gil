@@ -409,7 +409,7 @@
       '2026-11-30': 'Behind the Verse 4K explainer batch',
       '2026-12-01': 'Scripted Blender 3D episode mastered',
       '2026-12-02': 'Sony WH-1000XM5, Nike 5:00 AM & KOTO Matcha AI UGC released',
-      '2026-12-03': 'STILL ON — 1:36 cinematic AI short film released'
+      '2026-12-03': 'STILL ON short film, LEICA M spec & SOLIS AI UGC released'
     };
     var labels = ['Rest / planning day', 'Prep & scripting', 'Active production day', 'Heavy render & edit sprint', 'Full batch / flagship release'];
     var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1200,7 +1200,7 @@
     });
   });
   cmdItems.push(
-    { label: 'Open Still-First Lock Lab (Before / After Split Wipe)', meta: 'Proof Lab', search: 'lock still before after split compare wipe nike sony koto', run: function () { document.getElementById('lock-lab').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Open Still-First Lock Lab (Before / After Split Wipe)', meta: 'Proof Lab', search: 'lock still before after split compare wipe nike sony leica solis koto', run: function () { document.getElementById('lock-lab').scrollIntoView({ behavior: 'smooth' }); } },
     { label: 'Audition Live 4-Layer Audio Mix Lab', meta: 'Audio Lab', search: 'audio sound mix lufs fft spectrum pipeline', run: function () { document.getElementById('pipeline').scrollIntoView({ behavior: 'smooth' }); setTimeout(playAudioLab, 450); } },
     { label: 'Toggle Studio Hardware Click SFX', meta: 'Audio FX', search: 'sfx click sound effects hardware toggle', run: function () { if (sfxBtn) sfxBtn.click(); } },
     { label: 'Switch Grade → Kodak Vision3 (Warm Cinema)', meta: 'LUT Grade', search: 'lut vision3 warm dark theme grade', run: function () { applyLut('vision3'); } },
