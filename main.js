@@ -1,29 +1,173 @@
 (function () {
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // 1. Live Manila (GMT+8) 24fps Cinema Timecode HUD
+  /* ========================================================================
+     1. LIVE MANILA (GMT+8) 24FPS TIMECODE HUD + SLATE INTRO
+     ======================================================================== */
   var tcEl = document.getElementById('live-tc');
-  if (tcEl) {
-    function updateTC() {
-      var now = new Date();
-      // Convert to UTC+8 (Manila)
-      var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
-      var mnl = new Date(utcMs + 8 * 3600000);
-      var hh = String(mnl.getHours()).padStart(2, '0');
-      var mm = String(mnl.getMinutes()).padStart(2, '0');
-      var ss = String(mnl.getSeconds()).padStart(2, '0');
-      var ff = String(Math.floor((mnl.getMilliseconds() / 1000) * 24)).padStart(2, '0');
-      tcEl.textContent = hh + ':' + mm + ':' + ss + ':' + ff;
+  var slateTc = document.getElementById('slate-tc');
+  function formatManilaTC() {
+    var now = new Date();
+    var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    var mnl = new Date(utcMs + 8 * 3600000);
+    var hh = String(mnl.getHours()).padStart(2, '0');
+    var mm = String(mnl.getMinutes()).padStart(2, '0');
+    var ss = String(mnl.getSeconds()).padStart(2, '0');
+    var ff = String(Math.floor((mnl.getMilliseconds() / 1000) * 24)).padStart(2, '0');
+    return hh + ':' + mm + ':' + ss + ':' + ff;
+  }
+  function updateTC() {
+    var val = formatManilaTC();
+    if (tcEl) tcEl.textContent = val;
+    if (slateTc) slateTc.textContent = val;
+  }
+  updateTC();
+  if (!reduced) setInterval(updateTC, 84);
+
+  var slate = document.getElementById('slate-intro');
+  function runSlate(force) {
+    if (!slate) return;
+    if (reduced) {
+      slate.classList.add('is-hidden');
+      return;
     }
-    updateTC();
-    if (!reduced) setInterval(updateTC, 84);
+    var seen = false;
+    try { seen = sessionStorage.getItem('gil_slate_seen') === '1'; } catch (e) {}
+    if (seen && !force) {
+      slate.classList.add('is-hidden');
+      return;
+    }
+    slate.classList.remove('is-hidden', 'is-done', 'is-clapped');
+    setTimeout(function () { slate.classList.add('is-clapped'); }, 220);
+    setTimeout(function () { slate.classList.add('is-done'); }, 740);
+    setTimeout(function () { slate.classList.add('is-hidden'); }, 1180);
+    try { sessionStorage.setItem('gil_slate_seen', '1'); } catch (e) {}
+  }
+  runSlate(false);
+  var replayBtn = document.getElementById('replay-slate');
+  if (replayBtn) replayBtn.addEventListener('click', function () { runSlate(true); });
+
+  /* ========================================================================
+     2. 3-LUT LIVE COLOR GRADE SWITCHER (VISION3 / S-LOG3 CYAN / REC.709 DAYLIGHT)
+     ======================================================================== */
+  var LUT_META = {
+    vision3: { label: 'LUT: KODAK_2383', theme: '#070709', rgb: '255, 107, 44' },
+    cyan: { label: 'LUT: SONY_S-LOG3', theme: '#05080f', rgb: '56, 189, 248' },
+    daylight: { label: 'LUT: REC_709_DAY', theme: '#f5f1e8', rgb: '217, 79, 28' }
+  };
+  var currentLut = 'vision3';
+  var lutBtns = document.querySelectorAll('[data-lut-pick]');
+  var eyebrowLut = document.getElementById('eyebrow-lut');
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  function applyLut(name) {
+    if (!LUT_META[name]) name = 'vision3';
+    currentLut = name;
+    document.documentElement.setAttribute('data-lut', name);
+    lutBtns.forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lut-pick') === name);
+    });
+    if (eyebrowLut) eyebrowLut.textContent = LUT_META[name].label;
+    if (metaTheme) metaTheme.setAttribute('content', LUT_META[name].theme);
+    try { localStorage.setItem('gil_studio_lut', name); } catch (e) {}
+  }
+  try {
+    var savedLut = localStorage.getItem('gil_studio_lut');
+    if (savedLut && LUT_META[savedLut]) applyLut(savedLut);
+  } catch (e) {}
+  lutBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLut(btn.getAttribute('data-lut-pick')); });
+  });
+
+  /* ========================================================================
+     3. AMBIENT 60FPS CINEMA BOKEH CANVAS
+     ======================================================================== */
+  var bokehCanvas = document.getElementById('bokeh-canvas');
+  if (bokehCanvas && !reduced) {
+    var bCtx = bokehCanvas.getContext('2d');
+    var orbs = [];
+    var bw = 0, bh = 0;
+    function resizeBokeh() {
+      bw = bokehCanvas.width = window.innerWidth;
+      bh = bokehCanvas.height = window.innerHeight;
+    }
+    resizeBokeh();
+    window.addEventListener('resize', resizeBokeh, { passive: true });
+    for (var i = 0; i < 16; i++) {
+      orbs.push({
+        x: Math.random() * bw,
+        y: Math.random() * bh,
+        r: 40 + Math.random() * 110,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.08 - Math.random() * 0.16,
+        a: 0.03 + Math.random() * 0.055,
+        alt: i % 4 === 0
+      });
+    }
+    function drawBokeh() {
+      if (!document.hidden && bCtx) {
+        bCtx.clearRect(0, 0, bw, bh);
+        var rgb = LUT_META[currentLut].rgb;
+        for (var j = 0; j < orbs.length; j++) {
+          var o = orbs[j];
+          o.x += o.vx; o.y += o.vy;
+          if (o.y < -o.r) { o.y = bh + o.r; o.x = Math.random() * bw; }
+          if (o.x < -o.r) o.x = bw + o.r;
+          if (o.x > bw + o.r) o.x = -o.r;
+          var g = bCtx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+          var c = o.alt ? '57, 211, 83' : rgb;
+          g.addColorStop(0, 'rgba(' + c + ',' + o.a + ')');
+          g.addColorStop(1, 'rgba(' + c + ',0)');
+          bCtx.fillStyle = g;
+          bCtx.beginPath();
+          bCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          bCtx.fill();
+        }
+      }
+      requestAnimationFrame(drawBokeh);
+    }
+    requestAnimationFrame(drawBokeh);
   }
 
-  // 2. Dark-Room Ambient Spotlight + 3D Hero Monitor Tilt
+  /* ========================================================================
+     4. SCROLL PROGRESS BAR + ACTIVE NAV SPY
+     ======================================================================== */
+  var prog = document.getElementById('scroll-progress');
+  var navLinks = document.querySelectorAll('.hud nav a[data-nav]');
+  var spySections = ['journey', 'work', 'pipeline', 'hire'].map(function (id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  function onScroll() {
+    var st = window.scrollY || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (prog && max > 0) {
+      prog.style.width = Math.min(100, (st / max) * 100).toFixed(2) + '%';
+    }
+    var cur = '';
+    for (var s = 0; s < spySections.length; s++) {
+      if (spySections[s].getBoundingClientRect().top <= 190) cur = spySections[s].id;
+    }
+    navLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-nav') === cur);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ========================================================================
+     5. POINTER EFFECTS: SPOTLIGHT, 3D MONITOR, CARD SHEEN, MAGNETIC & RETICLE
+     ======================================================================== */
   var glow = document.getElementById('ambient-glow');
   var bezel = document.getElementById('monitor-bezel');
-  if (!reduced) {
+  var reticle = document.getElementById('director-reticle');
+  var reticleLabel = document.getElementById('reticle-label');
+  var rx = -100, ry = -100, tx = -100, ty = -100;
+
+  if (!reduced && finePointer) {
     window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
       if (glow) {
         glow.style.setProperty('--mx', e.clientX + 'px');
         glow.style.setProperty('--my', e.clientY + 'px');
@@ -31,8 +175,8 @@
       if (bezel) {
         var r = bezel.getBoundingClientRect();
         if (e.clientX >= r.left - 120 && e.clientX <= r.right + 120 && e.clientY >= r.top - 120 && e.clientY <= r.bottom + 120) {
-          var nx = ((e.clientX - r.left) / r.width - 0.5) * 10;
-          var ny = ((e.clientY - r.top) / r.height - 0.5) * -10;
+          var nx = ((e.clientX - r.left) / r.width - 0.5) * 9;
+          var ny = ((e.clientY - r.top) / r.height - 0.5) * -9;
           bezel.style.setProperty('--ry', nx.toFixed(2) + 'deg');
           bezel.style.setProperty('--rx', ny.toFixed(2) + 'deg');
         } else {
@@ -40,13 +184,132 @@
           bezel.style.setProperty('--rx', '0deg');
         }
       }
+      if (reticle) {
+        reticle.classList.add('visible');
+        var target = e.target && e.target.closest ? e.target.closest('[data-cursor]') : null;
+        if (target && !e.target.closest('button')) {
+          reticle.classList.add('is-labeled');
+          reticleLabel.textContent = target.getAttribute('data-cursor');
+        } else {
+          reticle.classList.remove('is-labeled');
+          reticleLabel.textContent = '';
+        }
+      }
     }, { passive: true });
+
+    document.addEventListener('mouseleave', function () {
+      if (reticle) reticle.classList.remove('visible');
+    });
+
+    function animReticle() {
+      rx += (tx - rx) * 0.22;
+      ry += (ty - ry) * 0.22;
+      if (reticle) reticle.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      requestAnimationFrame(animReticle);
+    }
+    requestAnimationFrame(animReticle);
+
+    // Metallic border sheen on cards
+    document.querySelectorAll('.sheen-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--cx', (e.clientX - r.left).toFixed(0) + 'px');
+        card.style.setProperty('--cy', (e.clientY - r.top).toFixed(0) + 'px');
+      }, { passive: true });
+    });
+
+    // Subtle magnetic pull on primary buttons
+    document.querySelectorAll('.magnetic').forEach(function (btn) {
+      btn.addEventListener('pointermove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        var dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+        btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + (dy - 2).toFixed(1) + 'px,0)';
+      }, { passive: true });
+      btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
+    });
   }
 
-  // 3. GitHub-Style Production Activity Matrix (Real Sep–Dec 2026 Studio Dates)
+  /* ========================================================================
+     6. INTERACTIVE 4-CHANNEL HERO REFERENCE MONITOR
+     ======================================================================== */
+  var heroVid = document.getElementById('hero-video');
+  var monCode = document.getElementById('mon-ch-code');
+  var monSpec = document.getElementById('mon-spec');
+  var monKicker = document.getElementById('mon-kicker');
+  var monTitle = document.getElementById('mon-title');
+  var monMuteBtn = document.getElementById('mon-mute');
+  var monMuteIcon = document.getElementById('mon-mute-icon');
+  var monMuteTxt = document.getElementById('mon-mute-txt');
+  var monTheatreBtn = document.getElementById('mon-theatre');
+  var chBtns = document.querySelectorAll('.ch-btn');
+  var activeTheatreIdx = 0;
+
+  function syncMuteUI() {
+    if (!heroVid || !monMuteBtn) return;
+    var unmuted = !heroVid.muted;
+    monMuteBtn.classList.toggle('is-unmuted', unmuted);
+    monMuteIcon.textContent = unmuted ? '🔊' : '🔇';
+    monMuteTxt.textContent = unmuted ? 'Sound On' : 'Sound Off';
+  }
+
+  function stopHeroSound() {
+    if (heroVid) { heroVid.muted = true; syncMuteUI(); }
+  }
+
+  chBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chBtns.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (monCode) monCode.textContent = btn.getAttribute('data-code');
+      if (monSpec) monSpec.textContent = btn.getAttribute('data-spec');
+      if (monKicker) monKicker.textContent = btn.getAttribute('data-kicker');
+      if (monTitle) monTitle.textContent = btn.getAttribute('data-title');
+      activeTheatreIdx = parseInt(btn.getAttribute('data-theatre-idx') || '0', 10);
+      if (heroVid) {
+        var src = btn.getAttribute('data-src');
+        var poster = btn.getAttribute('data-poster');
+        if (heroVid.getAttribute('src') !== src) {
+          heroVid.setAttribute('poster', poster);
+          heroVid.setAttribute('src', src);
+          heroVid.currentTime = 0;
+          var p = heroVid.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      }
+    });
+  });
+
+  if (monMuteBtn && heroVid) {
+    monMuteBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      // If on silent montage reel (CH.01), switch to Sony XM5 automatically so user hears real sound!
+      if (heroVid.muted && heroVid.getAttribute('src').indexOf('hero-reel.mp4') !== -1) {
+        var sonyBtn = document.querySelector('.ch-btn[data-ch="1"]');
+        if (sonyBtn) sonyBtn.click();
+      }
+      heroVid.muted = !heroVid.muted;
+      if (!heroVid.muted) {
+        stopAudioLab();
+        var p = heroVid.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      syncMuteUI();
+    });
+  }
+
+  /* ========================================================================
+     7. GITHUB PRODUCTION ACTIVITY MATRIX + MILESTONE JUMP CHIPS
+     ======================================================================== */
   var grid = document.getElementById('activity-grid');
   var monthsEl = document.getElementById('activity-months');
   var tip = document.getElementById('activity-tip');
+  var cellByDate = {};
+  var jumpChips = document.querySelectorAll('.mj-chip');
+
   if (grid && monthsEl) {
     var active = {
       '2026-09-01': 1, '2026-09-02': 1, '2026-09-03': 1, '2026-09-04': 4, '2026-09-05': 3,
@@ -66,7 +329,7 @@
       '2026-12-01': 4, '2026-12-02': 4
     };
     var notes = {
-      '2026-09-01': 'Start of the AI filmmaking journey',
+      '2026-09-01': 'Start of the AI filmmaking journey — day one of building the studio',
       '2026-09-05': 'Sugar Dolls Lip Tint beauty creative shipped',
       '2026-11-09': 'Claude-directed production pipeline launched',
       '2026-11-13': 'High-volume AI product ad sprint',
@@ -84,6 +347,18 @@
     var rangeMin = new Date(2026, 8, 1);
     var rangeMax = new Date(2026, 11, 2);
     var seenMonth = {};
+
+    function highlightDate(iso, syncChips) {
+      Object.keys(cellByDate).forEach(function (k) {
+        cellByDate[k].el.classList.toggle('is-target', k === iso);
+      });
+      if (cellByDate[iso] && tip) tip.textContent = cellByDate[iso].msg;
+      if (syncChips) {
+        jumpChips.forEach(function (ch) {
+          ch.classList.toggle('on', ch.getAttribute('data-date') === iso);
+        });
+      }
+    }
 
     for (var w = 0; w < 14; w++) {
       var mSpan = document.createElement('span');
@@ -104,23 +379,34 @@
         var cell = document.createElement('button');
         cell.type = 'button';
         cell.className = 'activity-cell lv' + lv + (inRange ? '' : ' out');
+        cell.setAttribute('data-date', iso);
         var pretty = monthNames[cur.getMonth()] + ' ' + cur.getDate() + ', ' + cur.getFullYear();
         var msg = pretty + ' — ' + (notes[iso] || labels[lv]);
         cell.setAttribute('aria-label', msg);
         cell.setAttribute('title', msg);
-        if (inRange && tip) {
-          (function (text) {
-            cell.addEventListener('mouseenter', function () { tip.textContent = text; });
-            cell.addEventListener('focus', function () { tip.textContent = text; });
-            cell.addEventListener('click', function () { tip.textContent = text; });
-          })(msg);
+        if (inRange) {
+          cellByDate[iso] = { el: cell, msg: msg };
+          (function (dayIso) {
+            cell.addEventListener('mouseenter', function () { highlightDate(dayIso, true); });
+            cell.addEventListener('focus', function () { highlightDate(dayIso, true); });
+            cell.addEventListener('click', function () { highlightDate(dayIso, true); });
+          })(iso);
         }
         grid.appendChild(cell);
       }
     }
+
+    jumpChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        highlightDate(chip.getAttribute('data-date'), true);
+      });
+    });
+    highlightDate('2026-12-02', true);
   }
 
-  // 4. Screening Room Filters + Silent Hover Previews + Full-Screen Theatre Lightbox
+  /* ========================================================================
+     8. SCREENING ROOM + AMBILIGHT FULL-SCREEN CINEMA THEATRE
+     ======================================================================== */
   var filterBtns = document.querySelectorAll('.filters button');
   var allCards = Array.prototype.slice.call(document.querySelectorAll('.reel-card'));
   var playableCards = allCards.filter(function (c) { return c.hasAttribute('data-src'); });
@@ -142,7 +428,7 @@
   // Silent hover preview on desktop pointers
   playableCards.forEach(function (card) {
     var hv = card.querySelector('.hover-vid');
-    if (hv && !reduced) {
+    if (hv && !reduced && finePointer) {
       card.addEventListener('mouseenter', function () {
         if (!hv.getAttribute('src')) hv.setAttribute('src', hv.getAttribute('data-src'));
         var p = hv.play();
@@ -157,38 +443,63 @@
     }
   });
 
-  // Theatre Modal Logic
   var theatre = document.getElementById('theatre');
   var thVideo = document.getElementById('th-video');
+  var thAmbilight = document.getElementById('th-ambilight');
   var thTag = document.getElementById('th-tag');
   var thTitle = document.getElementById('th-title');
   var thDesc = document.getElementById('th-desc');
   var thTools = document.getElementById('th-tools');
+  var thTc = document.getElementById('th-tc');
   var thPrev = document.getElementById('th-prev');
   var thNext = document.getElementById('th-next');
   var thClose = document.getElementById('th-close');
   var thCloseBg = document.getElementById('th-close-bg');
+  var thBookBtn = document.getElementById('th-book-similar');
   var activeIdx = -1;
+  var activeScope = 'Brand Spec / Hero Commercial';
+  var ambiTimer = null;
+  var ambiCanvas = document.createElement('canvas');
+  ambiCanvas.width = 24; ambiCanvas.height = 14;
+  var ambiCtx = ambiCanvas.getContext('2d');
+
+  function fmtSec(s) {
+    if (!isFinite(s) || s < 0) return '00:00';
+    var m = Math.floor(s / 60);
+    var r = Math.floor(s % 60);
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function sampleAmbilight() {
+    if (!thVideo || !thAmbilight || thVideo.paused || thVideo.readyState < 2 || !ambiCtx) return;
+    try {
+      ambiCtx.drawImage(thVideo, 0, 0, 24, 14);
+      var data = ambiCtx.getImageData(0, 0, 24, 14).data;
+      var r = 0, g = 0, b = 0, cnt = 0;
+      for (var k = 0; k < data.length; k += 16) {
+        r += data[k]; g += data[k + 1]; b += data[k + 2]; cnt++;
+      }
+      if (cnt > 0) {
+        r = Math.min(255, Math.round((r / cnt) * 1.35 + 24));
+        g = Math.min(255, Math.round((g / cnt) * 1.25 + 18));
+        b = Math.min(255, Math.round((b / cnt) * 1.25 + 18));
+        thAmbilight.style.setProperty('--ambi', 'rgba(' + r + ',' + g + ',' + b + ',0.45)');
+      }
+    } catch (e) {}
+  }
 
   function visiblePlayables() {
     return playableCards.filter(function (c) { return !c.classList.contains('hide'); });
   }
 
-  function openTheatre(card) {
-    var list = visiblePlayables();
-    activeIdx = list.indexOf(card);
-    if (activeIdx < 0) activeIdx = 0;
-    loadTheatreItem(list[activeIdx]);
-    theatre.hidden = false;
-    document.body.classList.add('modal-open');
-  }
-
   function loadTheatreItem(card) {
     if (!card) return;
+    activeScope = card.getAttribute('data-scope') || 'Brand Spec / Hero Commercial';
     thTag.textContent = card.getAttribute('data-tag') || '';
     thTitle.textContent = card.getAttribute('data-title') || '';
     thDesc.textContent = card.getAttribute('data-desc') || '';
     thTools.textContent = card.getAttribute('data-tools') || '';
+    if (thTc) thTc.textContent = '00:00 / 00:00';
     thVideo.pause();
     thVideo.setAttribute('poster', card.getAttribute('data-poster') || '');
     thVideo.setAttribute('src', card.getAttribute('data-src') || '');
@@ -197,7 +508,27 @@
     if (p && p.catch) p.catch(function () {});
   }
 
+  function openTheatre(card) {
+    stopHeroSound();
+    stopAudioLab();
+    var list = visiblePlayables();
+    activeIdx = list.indexOf(card);
+    if (activeIdx < 0) {
+      // If card is hidden by filter, reset filter to all
+      var allBtn = document.querySelector('.filters button[data-filter="all"]');
+      if (allBtn) allBtn.click();
+      list = visiblePlayables();
+      activeIdx = Math.max(0, list.indexOf(card));
+    }
+    loadTheatreItem(list[activeIdx]);
+    theatre.hidden = false;
+    document.body.classList.add('modal-open');
+    if (ambiTimer) clearInterval(ambiTimer);
+    if (!reduced) ambiTimer = setInterval(sampleAmbilight, 240);
+  }
+
   function closeTheatre() {
+    if (ambiTimer) { clearInterval(ambiTimer); ambiTimer = null; }
     thVideo.pause();
     thVideo.removeAttribute('src');
     thVideo.load();
@@ -212,6 +543,12 @@
     loadTheatreItem(list[activeIdx]);
   }
 
+  if (thVideo && thTc) {
+    thVideo.addEventListener('timeupdate', function () {
+      thTc.textContent = fmtSec(thVideo.currentTime) + ' / ' + fmtSec(thVideo.duration);
+    });
+  }
+
   playableCards.forEach(function (card) {
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
@@ -224,41 +561,310 @@
     });
   });
 
+  if (monTheatreBtn) {
+    monTheatreBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var targetCard = playableCards[activeTheatreIdx] || playableCards[0];
+      if (targetCard) openTheatre(targetCard);
+    });
+  }
+  if (bezel) {
+    bezel.addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      var targetCard = playableCards[activeTheatreIdx] || playableCards[0];
+      if (targetCard) openTheatre(targetCard);
+    });
+  }
+
   if (thClose) thClose.addEventListener('click', closeTheatre);
   if (thCloseBg) thCloseBg.addEventListener('click', closeTheatre);
   if (thPrev) thPrev.addEventListener('click', function () { stepTheatre(-1); });
   if (thNext) thNext.addEventListener('click', function () { stepTheatre(1); });
 
-  document.addEventListener('keydown', function (e) {
-    if (!theatre || theatre.hidden) return;
-    if (e.key === 'Escape') closeTheatre();
-    else if (e.key === 'ArrowRight') stepTheatre(1);
-    else if (e.key === 'ArrowLeft') stepTheatre(-1);
+  if (thBookBtn) {
+    thBookBtn.addEventListener('click', function () {
+      closeTheatre();
+      selectBookingScopeOnly(activeScope);
+      var hireEl = document.getElementById('hire');
+      if (hireEl) hireEl.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  /* ========================================================================
+     9. INTERACTIVE PLAYABLE NLE AUDIO LAB + LIVE WEB AUDIO FFT SPECTRUM
+     ======================================================================== */
+  var nleConsole = document.querySelector('.nle-console');
+  var nlePlayBtn = document.getElementById('nle-play');
+  var nlePlayIcon = document.getElementById('nle-play-icon');
+  var nlePlayLabel = document.getElementById('nle-play-label');
+  var nleLufsVal = document.getElementById('nle-lufs-val');
+  var nlePlayhead = document.getElementById('nle-playhead');
+  var labAudio = document.getElementById('lab-audio');
+  var fftCanvas = document.getElementById('fft-canvas');
+  var fftCtx = fftCanvas ? fftCanvas.getContext('2d') : null;
+  var srcTabs = document.querySelectorAll('.src-tab');
+  var dspBtns = document.querySelectorAll('.dsp-btn');
+  var clipBlocks = document.querySelectorAll('.clip-block');
+  var muteBtns = document.querySelectorAll('.t-mute');
+  var inspTitle = document.getElementById('insp-title');
+  var inspDesc = document.getElementById('insp-desc');
+
+  var audioCtx = null, mediaSrc = null, filterNode = null, analyser = null, freqData = null;
+  var currentAudioUrl = 'assets/v2/ad-sony-xm5.mp4';
+  var currentDsp = 'full';
+  var labPlaying = false;
+  var mutedTracks = { v2: false, v1: false, a1: false, a2: false };
+
+  function ensureWebAudio() {
+    if (audioCtx || !labAudio) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      mediaSrc = audioCtx.createMediaElementSource(labAudio);
+      filterNode = audioCtx.createBiquadFilter();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.78;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      mediaSrc.connect(filterNode);
+      filterNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      applyDspMode(currentDsp);
+    } catch (e) {
+      audioCtx = null;
+    }
+  }
+
+  function applyDspMode(mode) {
+    currentDsp = mode;
+    dspBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-dsp') === mode); });
+    if (!filterNode) return;
+    if (mode === 'full') {
+      filterNode.type = 'allpass';
+    } else if (mode === 'voice') {
+      filterNode.type = 'bandpass';
+      filterNode.frequency.value = 1350;
+      filterNode.Q.value = 0.85;
+    } else if (mode === 'anc') {
+      filterNode.type = 'lowpass';
+      filterNode.frequency.value = 260;
+      filterNode.Q.value = 1.1;
+    }
+  }
+
+  function syncAudioLabUI() {
+    if (!nlePlayBtn) return;
+    nlePlayBtn.classList.toggle('is-playing', labPlaying);
+    nlePlayIcon.textContent = labPlaying ? '❚❚' : '▶';
+    nlePlayLabel.textContent = labPlaying ? 'Pause Master' : 'Audition Master';
+    if (nleConsole) nleConsole.classList.toggle('is-audio-driven', labPlaying);
+  }
+
+  function stopAudioLab() {
+    if (labAudio && !labAudio.paused) labAudio.pause();
+    labPlaying = false;
+    syncAudioLabUI();
+  }
+
+  function playAudioLab() {
+    if (!labAudio) return;
+    stopHeroSound();
+    ensureWebAudio();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+    if (labAudio.getAttribute('src') !== currentAudioUrl) {
+      labAudio.setAttribute('src', currentAudioUrl);
+    }
+    labAudio.muted = mutedTracks.a1 && mutedTracks.a2;
+    var p = labAudio.play();
+    if (p && p.then) {
+      p.then(function () { labPlaying = true; syncAudioLabUI(); }).catch(function () { labPlaying = false; syncAudioLabUI(); });
+    }
+  }
+
+  if (nlePlayBtn) {
+    nlePlayBtn.addEventListener('click', function () {
+      if (labPlaying) stopAudioLab();
+      else playAudioLab();
+    });
+  }
+  if (labAudio) {
+    labAudio.addEventListener('ended', function () {
+      labPlaying = false;
+      syncAudioLabUI();
+    });
+  }
+
+  srcTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      srcTabs.forEach(function (t) { t.classList.toggle('on', t === tab); });
+      currentAudioUrl = tab.getAttribute('data-audio');
+      if (nleLufsVal) nleLufsVal.textContent = tab.getAttribute('data-lufs') || '-14.0 LUFS';
+      if (labPlaying) {
+        labAudio.setAttribute('src', currentAudioUrl);
+        labAudio.currentTime = 0;
+        labAudio.play().catch(function () {});
+      }
+    });
   });
 
-  // 5. Interactive Scope Picker -> Dynamic Mailto Inquiry Builder
+  dspBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyDspMode(btn.getAttribute('data-dsp'));
+    });
+  });
+
+  clipBlocks.forEach(function (block) {
+    block.addEventListener('click', function () {
+      clipBlocks.forEach(function (b) { b.classList.remove('is-selected'); });
+      block.classList.add('is-selected');
+      if (inspTitle) inspTitle.textContent = block.getAttribute('data-clip-title') || '';
+      if (inspDesc) inspDesc.textContent = block.getAttribute('data-clip-desc') || '';
+    });
+  });
+
+  muteBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var tr = btn.getAttribute('data-mute');
+      mutedTracks[tr] = !mutedTracks[tr];
+      btn.classList.toggle('on', mutedTracks[tr]);
+      var row = btn.closest('.track-row');
+      if (row) row.classList.toggle('is-muted', mutedTracks[tr]);
+      if (labAudio) {
+        if (mutedTracks.a1 && mutedTracks.a2) labAudio.muted = true;
+        else {
+          labAudio.muted = false;
+          if (mutedTracks.a1 && !mutedTracks.a2) applyDspMode('anc');
+          else if (!mutedTracks.a1 && mutedTracks.a2) applyDspMode('voice');
+          else applyDspMode('full');
+        }
+      }
+    });
+  });
+
+  // Live 32-band FFT Spectrum Canvas Renderer + Real Audio Playhead Sync
+  if (fftCanvas && fftCtx) {
+    var phase = 0;
+    function drawFFT() {
+      var w = fftCanvas.width, h = fftCanvas.height;
+      fftCtx.clearRect(0, 0, w, h);
+      var bars = 28;
+      var gap = 2;
+      var barW = (w - gap * (bars - 1)) / bars;
+      phase += 0.055;
+
+      if (labPlaying && analyser && freqData) {
+        analyser.getByteFrequencyData(freqData);
+      }
+      if (labPlaying && labAudio && labAudio.duration && nlePlayhead) {
+        var frac = Math.min(1, labAudio.currentTime / labAudio.duration);
+        nlePlayhead.style.left = 'calc(158px + (100% - 178px) * ' + frac.toFixed(4) + ')';
+      }
+
+      for (var i = 0; i < bars; i++) {
+        var norm;
+        if (labPlaying && analyser && freqData) {
+          norm = (freqData[i] || 0) / 255;
+        } else {
+          // Subtle alive studio noise-floor idle animation
+          norm = 0.14 + 0.14 * Math.abs(Math.sin(phase + i * 0.42)) * (1 - i / (bars * 1.4));
+        }
+        var bh = Math.max(3, norm * (h - 2));
+        var x = i * (barW + gap);
+        var y = h - bh;
+        fftCtx.fillStyle = norm > 0.72 ? '#ff6b2c' : (norm > 0.42 ? '#39d353' : 'rgba(57, 211, 83, 0.55)');
+        fftCtx.fillRect(x, y, barW, bh);
+      }
+      if (!reduced) requestAnimationFrame(drawFFT);
+    }
+    drawFFT();
+  }
+
+  /* ========================================================================
+     10. INTERACTIVE CALL-SHEET & BOOKING BUILDER
+     ======================================================================== */
   var scopeChips = document.querySelectorAll('.scope-chip');
+  var fmtChips = document.querySelectorAll('.fmt-chip');
   var hireMailto = document.getElementById('hire-mailto');
-  function updateMailto() {
-    if (!hireMailto) return;
+  var csScope = document.getElementById('cs-scope');
+  var csFormat = document.getElementById('cs-format');
+  var copyBriefBtn = document.getElementById('copy-brief-btn');
+  var copyBriefTag = document.getElementById('copy-brief-tag');
+  var currentCallSheetText = '';
+
+  function selectBookingScopeOnly(scopeName) {
+    var matched = false;
+    scopeChips.forEach(function (ch) {
+      var on = ch.getAttribute('data-scope') === scopeName;
+      if (on) matched = true;
+      ch.classList.toggle('on', on);
+    });
+    if (!matched && scopeChips[0]) scopeChips[0].classList.add('on');
+    updateCallSheet();
+  }
+
+  function updateCallSheet() {
     var picked = [];
     scopeChips.forEach(function (ch) {
       if (ch.classList.contains('on')) picked.push(ch.getAttribute('data-scope'));
     });
     if (!picked.length) picked.push('AI Commercial / Video Project');
+    var fmt = 'Dual Master (16:9 + 9:16)';
+    fmtChips.forEach(function (fc) {
+      if (fc.classList.contains('on')) fmt = fc.getAttribute('data-fmt');
+    });
+
+    if (csScope) csScope.textContent = picked.join(' · ');
+    if (csFormat) csFormat.textContent = fmt;
+
     var subj = 'Project Inquiry — ' + picked.join(' + ');
-    var body = 'Hi Gil,\n\nI saw your portfolio and would like to discuss: ' + picked.join(', ') + '.\n\nBrand / product:\nTarget format (16:9 / 9:16):\nTimeline:\n';
-    hireMailto.setAttribute('href', 'mailto:gilsonbautista7@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
+    currentCallSheetText =
+      'Hi Gil,\n\n' +
+      'I reviewed GIL.STUDIO and would like to book:\n' +
+      '• Scope: ' + picked.join(', ') + '\n' +
+      '• Master Format: ' + fmt + '\n' +
+      '• Audio Spec: 4-Layer Broadcast Mix (-14 LUFS)\n\n' +
+      'Brand / Product:\n' +
+      'Target Launch Date:\n' +
+      'Reference Links / Notes:\n';
+
+    if (hireMailto) {
+      hireMailto.setAttribute(
+        'href',
+        'mailto:gilsonbautista7@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(currentCallSheetText)
+      );
+    }
   }
+
   scopeChips.forEach(function (ch) {
     ch.addEventListener('click', function () {
       ch.classList.toggle('on');
-      updateMailto();
+      updateCallSheet();
     });
   });
-  updateMailto();
+  fmtChips.forEach(function (fc) {
+    fc.addEventListener('click', function () {
+      fmtChips.forEach(function (f) { f.classList.toggle('on', f === fc); });
+      updateCallSheet();
+    });
+  });
+  updateCallSheet();
 
-  // 6. One-Click Email Copy Buttons
+  if (copyBriefBtn && copyBriefTag) {
+    copyBriefBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentCallSheetText).catch(function () {});
+      }
+      copyBriefBtn.classList.add('copied');
+      copyBriefTag.textContent = '✓ Copied';
+      setTimeout(function () {
+        copyBriefBtn.classList.remove('copied');
+        copyBriefTag.textContent = 'Brief';
+      }, 1800);
+    });
+  }
+
+  // One-click email copy buttons
   function wireCopy(btnId, tagId, resetLabel) {
     var btn = document.getElementById(btnId);
     var tag = document.getElementById(tagId);
@@ -279,8 +885,145 @@
   wireCopy('copy-email-hero', 'copy-hero-tag', 'Copy');
   wireCopy('copy-email-hire', 'copy-hire-tag', 'gilsonbautista7@gmail.com');
 
-  // 7. Scroll Reveal & Smooth Stat Count-Up
-  var revealEls = document.querySelectorAll('.section-head, .stat-tile, .activity-console, .chapter, .reel-card, .nle-deck, .steps-grid li, .pillar-card, .hire-shell');
+  /* ========================================================================
+     11. DIRECTOR'S COMMAND PALETTE (⌘K / Ctrl+K)
+     ======================================================================== */
+  var cmdModal = document.getElementById('cmd-modal');
+  var cmdInput = document.getElementById('cmd-input');
+  var cmdList = document.getElementById('cmd-list');
+  var cmdTrigger = document.getElementById('cmd-trigger');
+  var footCmd = document.getElementById('foot-cmd');
+  var cmdClose = document.getElementById('cmd-close');
+  var cmdCloseBg = document.getElementById('cmd-close-bg');
+  var cmdItems = [];
+  var cmdFiltered = [];
+  var cmdIdx = 0;
+
+  // Build command index dynamically from reels + studio actions
+  playableCards.forEach(function (card) {
+    cmdItems.push({
+      label: card.getAttribute('data-title'),
+      meta: 'Screen Reel',
+      search: (card.getAttribute('data-title') + ' ' + card.getAttribute('data-tag') + ' ' + card.getAttribute('data-tools')).toLowerCase(),
+      run: function () { openTheatre(card); }
+    });
+  });
+  cmdItems.push(
+    { label: 'Audition Live 4-Layer Audio Mix Lab', meta: 'Audio Lab', search: 'audio sound mix lufs fft spectrum pipeline', run: function () { document.getElementById('pipeline').scrollIntoView({ behavior: 'smooth' }); setTimeout(playAudioLab, 450); } },
+    { label: 'Switch Grade → Kodak Vision3 (Warm Cinema)', meta: 'LUT Grade', search: 'lut vision3 warm dark theme grade', run: function () { applyLut('vision3'); } },
+    { label: 'Switch Grade → Sony S-Log3 (Midnight Cyan)', meta: 'LUT Grade', search: 'lut cyan blue sony slog3 theme grade', run: function () { applyLut('cyan'); } },
+    { label: 'Switch Grade → Rec.709 Daylight (Editorial)', meta: 'LUT Grade', search: 'lut light daylight ivory matcha editorial theme grade', run: function () { applyLut('daylight'); } },
+    { label: 'Jump to September 2026 AI Journey & Heatmap', meta: 'Section 01', search: 'journey september heatmap github streak', run: function () { document.getElementById('journey').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Jump to Booking Console & Call Sheet', meta: 'Section 05', search: 'hire book contact email call sheet', run: function () { document.getElementById('hire').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Copy Studio Email (gilsonbautista7@gmail.com)', meta: 'Clipboard', search: 'copy email address contact', run: function () { if (navigator.clipboard) navigator.clipboard.writeText('gilsonbautista7@gmail.com').catch(function () {}); } },
+    { label: 'Replay 35mm Director Clapperboard Slate', meta: 'Cinema FX', search: 'slate clapperboard intro replay', run: function () { runSlate(true); } }
+  );
+
+  function renderCmdList(query) {
+    var q = (query || '').trim().toLowerCase();
+    cmdFiltered = !q ? cmdItems : cmdItems.filter(function (it) {
+      return it.label.toLowerCase().indexOf(q) !== -1 || it.search.indexOf(q) !== -1;
+    });
+    cmdIdx = 0;
+    cmdList.innerHTML = '';
+    if (!cmdFiltered.length) {
+      var emp = document.createElement('div');
+      emp.className = 'cmd-empty';
+      emp.textContent = 'No matching reels or studio actions.';
+      cmdList.appendChild(emp);
+      return;
+    }
+    cmdFiltered.forEach(function (it, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cmd-item' + (idx === 0 ? ' is-active' : '');
+      btn.setAttribute('role', 'option');
+      btn.innerHTML = '<span>' + it.label + '</span><small>' + it.meta + '</small>';
+      btn.addEventListener('mouseenter', function () {
+        cmdIdx = idx;
+        syncCmdActive();
+      });
+      btn.addEventListener('click', function () {
+        closeCmd();
+        it.run();
+      });
+      cmdList.appendChild(btn);
+    });
+  }
+
+  function syncCmdActive() {
+    var nodes = cmdList.querySelectorAll('.cmd-item');
+    nodes.forEach(function (n, idx) {
+      n.classList.toggle('is-active', idx === cmdIdx);
+      if (idx === cmdIdx && n.scrollIntoView) n.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function openCmd() {
+    if (!cmdModal) return;
+    cmdModal.hidden = false;
+    document.body.classList.add('modal-open');
+    cmdInput.value = '';
+    renderCmdList('');
+    setTimeout(function () { cmdInput.focus(); }, 30);
+  }
+  function closeCmd() {
+    if (!cmdModal) return;
+    cmdModal.hidden = true;
+    if (!theatre || theatre.hidden) document.body.classList.remove('modal-open');
+  }
+
+  if (cmdTrigger) cmdTrigger.addEventListener('click', openCmd);
+  if (footCmd) footCmd.addEventListener('click', openCmd);
+  if (cmdClose) cmdClose.addEventListener('click', closeCmd);
+  if (cmdCloseBg) cmdCloseBg.addEventListener('click', closeCmd);
+  if (cmdInput) {
+    cmdInput.addEventListener('input', function () { renderCmdList(cmdInput.value); });
+  }
+
+  // Global Keyboard Shortcuts (⌘K / Ctrl+K, Theatre arrows/Space/M/Esc)
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdModal && !cmdModal.hidden) closeCmd();
+      else openCmd();
+      return;
+    }
+    if (cmdModal && !cmdModal.hidden) {
+      if (e.key === 'Escape') closeCmd();
+      else if (e.key === 'ArrowDown' && cmdFiltered.length) {
+        e.preventDefault();
+        cmdIdx = (cmdIdx + 1) % cmdFiltered.length;
+        syncCmdActive();
+      } else if (e.key === 'ArrowUp' && cmdFiltered.length) {
+        e.preventDefault();
+        cmdIdx = (cmdIdx - 1 + cmdFiltered.length) % cmdFiltered.length;
+        syncCmdActive();
+      } else if (e.key === 'Enter' && cmdFiltered[cmdIdx]) {
+        e.preventDefault();
+        var chosen = cmdFiltered[cmdIdx];
+        closeCmd();
+        chosen.run();
+      }
+      return;
+    }
+    if (theatre && !theatre.hidden) {
+      if (e.key === 'Escape') closeTheatre();
+      else if (e.key === 'ArrowRight') stepTheatre(1);
+      else if (e.key === 'ArrowLeft') stepTheatre(-1);
+      else if (e.key.toLowerCase() === 'm') { thVideo.muted = !thVideo.muted; }
+      else if (e.key === ' ' && document.activeElement !== thVideo) {
+        e.preventDefault();
+        if (thVideo.paused) thVideo.play().catch(function () {});
+        else thVideo.pause();
+      }
+    }
+  });
+
+  /* ========================================================================
+     12. SCROLL REVEAL & SMOOTH STAT COUNT-UP
+     ======================================================================== */
+  var revealEls = document.querySelectorAll('.section-head, .stat-tile, .activity-console, .chapter, .reel-card, .nle-console, .steps-grid li, .pillar-card, .hire-shell');
   if ('IntersectionObserver' in window && !reduced) {
     revealEls.forEach(function (el) { el.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {
@@ -293,7 +1036,6 @@
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     revealEls.forEach(function (el) { io.observe(el); });
 
-    // Count-up numbers
     var counts = document.querySelectorAll('.count');
     var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
