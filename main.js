@@ -313,7 +313,7 @@
   var monMuteTxt = document.getElementById('mon-mute-txt');
   var monTheatreBtn = document.getElementById('mon-theatre');
   var chBtns = document.querySelectorAll('.ch-btn');
-  var activeTheatreIdx = 0;
+  var activeTheatreIdx = 5;
 
   function syncMuteUI() {
     if (!heroVid || !monMuteBtn) return;
@@ -357,10 +357,10 @@
   if (monMuteBtn && heroVid) {
     monMuteBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      // If on silent montage reel (CH.01), switch to Sony XM5 automatically so user hears real sound!
+      // If on silent montage reel (CH.01), switch to SIXTEEN DAWNS (CH.02) automatically so user hears real cinema sound!
       if (heroVid.muted && heroVid.getAttribute('src').indexOf('hero-reel.mp4') !== -1) {
-        var sonyBtn = document.querySelector('.ch-btn[data-ch="1"]');
-        if (sonyBtn) sonyBtn.click();
+        var ch2Btn = document.querySelector('.ch-btn[data-ch="1"]');
+        if (ch2Btn) ch2Btn.click();
       }
       heroVid.muted = !heroVid.muted;
       if (!heroVid.muted) {
@@ -397,26 +397,24 @@
       '2026-11-17': 3, '2026-11-18': 3, '2026-11-19': 4, '2026-11-20': 3, '2026-11-21': 2,
       '2026-11-22': 3, '2026-11-23': 4, '2026-11-24': 4, '2026-11-25': 4, '2026-11-26': 4,
       '2026-11-27': 4, '2026-11-28': 3, '2026-11-29': 4, '2026-11-30': 3,
-      '2026-12-01': 4, '2026-12-02': 4, '2026-12-03': 4
+      '2026-12-01': 4, '2026-12-02': 4, '2026-12-03': 4, '2026-12-04': 4
     };
     var notes = {
       '2026-09-01': 'Start of the AI filmmaking journey — day one of building the studio',
-      '2026-09-05': 'Sugar Dolls Lip Tint beauty creative shipped',
       '2026-11-09': 'Claude-directed production pipeline launched',
-      '2026-11-13': 'High-volume AI product ad sprint',
       '2026-11-23': 'ChoiceBlox 3D story series launched',
-      '2026-11-25': '26-episode dual-platform ad batch delivered',
       '2026-11-30': 'Behind the Verse 4K explainer batch',
       '2026-12-01': 'Scripted Blender 3D episode mastered',
       '2026-12-02': 'Sony WH-1000XM5, Nike 5:00 AM & KOTO Matcha AI UGC released',
-      '2026-12-03': 'STILL ON short film, LEICA M spec & SOLIS AI UGC released'
+      '2026-12-03': 'STILL ON short film, LEICA M spec & SOLIS AI UGC released',
+      '2026-12-04': 'SIXTEEN DAWNS sci-fi short film, VERA skincare AI UGC & 3D Medical suite released'
     };
     var labels = ['Rest / planning day', 'Prep & scripting', 'Active production day', 'Heavy render & edit sprint', 'Full batch / flagship release'];
     var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     var start = new Date(2026, 7, 31);
     var rangeMin = new Date(2026, 8, 1);
-    var rangeMax = new Date(2026, 11, 3);
+    var rangeMax = new Date(2026, 11, 4);
     var seenMonth = {};
 
     function highlightDate(iso, syncChips) {
@@ -472,7 +470,7 @@
         highlightDate(chip.getAttribute('data-date'), true);
       });
     });
-    highlightDate('2026-12-03', true);
+    highlightDate('2026-12-04', true);
   }
 
   /* ========================================================================
@@ -755,7 +753,7 @@
   var labSplit = 50;
   var labDragging = false;
   var labSweepRaf = null;
-  var labTheatreIdx = 1;
+  var labTheatreIdx = 5;
 
   function setLabSplit(pct) {
     labSplit = Math.max(5, Math.min(95, pct));
@@ -907,7 +905,7 @@
   var inspDesc = document.getElementById('insp-desc');
 
   var audioCtx = null, mediaSrc = null, filterNode = null, analyser = null, freqData = null;
-  var currentAudioUrl = 'assets/v2/ad-sony-xm5.mp4';
+  var currentAudioUrl = 'assets/v2/sixteen-dawns.mp4';
   var currentDsp = 'full';
   var labPlaying = false;
   var mutedTracks = { v2: false, v1: false, a1: false, a2: false };
@@ -1248,7 +1246,7 @@
   });
   cmdItems.push(
     { label: 'Jump to Automated Channel Engines (4 Channels · 20 Clips)', meta: 'Section 02B', search: 'channels automated bulk vice clipped puro vicio choiceblox behind the verse youtube', run: function () { document.getElementById('channels').scrollIntoView({ behavior: 'smooth' }); } },
-    { label: 'Open Still-First Lock Lab (Before / After Split Wipe)', meta: 'Proof Lab', search: 'lock still before after split compare wipe nike sony leica solis koto', run: function () { document.getElementById('lock-lab').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Open Still-First Lock Lab (Before / After Split Wipe)', meta: 'Proof Lab', search: 'lock still before after split compare wipe sixteen dawns nike sony leica vera koto', run: function () { document.getElementById('lock-lab').scrollIntoView({ behavior: 'smooth' }); } },
     { label: 'Audition Live 4-Layer Audio Mix Lab', meta: 'Audio Lab', search: 'audio sound mix lufs fft spectrum pipeline', run: function () { document.getElementById('pipeline').scrollIntoView({ behavior: 'smooth' }); setTimeout(playAudioLab, 450); } },
     { label: 'Toggle Studio Hardware Click SFX', meta: 'Audio FX', search: 'sfx click sound effects hardware toggle', run: function () { if (sfxBtn) sfxBtn.click(); } },
     { label: 'Switch Grade → Kodak Vision3 (Warm Cinema)', meta: 'LUT Grade', search: 'lut vision3 warm dark theme grade', run: function () { applyLut('vision3'); } },
