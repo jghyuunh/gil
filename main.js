@@ -1166,7 +1166,7 @@
     if (hireMailto) {
       hireMailto.setAttribute(
         'href',
-        'mailto:gilsonbautista7@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(currentCallSheetText)
+        'mailto:gil.aistudio@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(currentCallSheetText)
       );
     }
   }
@@ -1221,7 +1221,7 @@
     });
   }
   wireCopy('copy-email-hero', 'copy-hero-tag', 'Copy');
-  wireCopy('copy-email-hire', 'copy-hire-tag', 'gilsonbautista7@gmail.com');
+  wireCopy('copy-email-hire', 'copy-hire-tag', 'gil.aistudio@gmail.com');
 
   /* ========================================================================
      11. DIRECTOR'S COMMAND PALETTE (⌘K / Ctrl+K)
@@ -1256,7 +1256,7 @@
     { label: 'Switch Grade → Rec.709 Daylight (Editorial)', meta: 'LUT Grade', search: 'lut light daylight ivory matcha editorial theme grade', run: function () { applyLut('daylight'); } },
     { label: 'Jump to September 2026 AI Journey & Heatmap', meta: 'Section 01', search: 'journey september heatmap github streak', run: function () { document.getElementById('journey').scrollIntoView({ behavior: 'smooth' }); } },
     { label: 'Jump to Booking Console & Call Sheet', meta: 'Section 05', search: 'hire book contact email call sheet', run: function () { document.getElementById('hire').scrollIntoView({ behavior: 'smooth' }); } },
-    { label: 'Copy Studio Email (gilsonbautista7@gmail.com)', meta: 'Clipboard', search: 'copy email address contact', run: function () { if (navigator.clipboard) navigator.clipboard.writeText('gilsonbautista7@gmail.com').catch(function () {}); } },
+    { label: 'Copy Studio Email (gil.aistudio@gmail.com)', meta: 'Clipboard', search: 'copy email address contact', run: function () { if (navigator.clipboard) navigator.clipboard.writeText('gil.aistudio@gmail.com').catch(function () {}); } },
     { label: 'Replay 35mm Director Clapperboard Slate', meta: 'Cinema FX', search: 'slate clapperboard intro replay', run: function () { runSlate(true); } }
   );
 
