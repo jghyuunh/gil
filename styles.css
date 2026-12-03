@@ -765,6 +765,139 @@ h3 { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01e
 }
 .also a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 4px; }
 
+/* ---------- 02B — AUTOMATED BULK CHANNEL ENGINES ---------- */
+.channels { margin-bottom: 148px !important; }
+.auto-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  margin-bottom: 26px;
+}
+.auto-pill {
+  padding: 16px 18px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line);
+  transition: border-color .22s, transform .22s;
+}
+.auto-pill:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.auto-pill b {
+  display: block; font: 600 10.5px/1.2 var(--mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 7px;
+}
+.auto-pill span {
+  display: block; font: 400 13px/1.45 var(--sans); color: var(--muted);
+}
+
+.ch-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.ch-filters button {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); background: rgba(128, 128, 128, 0.05);
+  border: 1px solid var(--line); padding: 11px 16px; border-radius: 999px;
+  cursor: pointer; transition: all .2s;
+}
+.ch-filters button i {
+  font-style: normal; font-size: 10.5px; padding: 3px 6px; border-radius: 999px;
+  background: rgba(128, 128, 128, 0.15); color: var(--muted);
+}
+.ch-filters button:hover { color: var(--text); border-color: var(--line-strong); }
+.ch-filters button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.ch-filters button.on i { background: rgba(128, 128, 128, 0.25); color: var(--bg); }
+
+.channel-decks { display: flex; flex-direction: column; gap: 28px; }
+.channel-deck {
+  padding: 24px; border-radius: 24px;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  box-shadow: 0 24px 68px -36px rgba(0, 0, 0, 0.65);
+}
+.channel-deck.hide { display: none; }
+
+.channel-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+  padding-bottom: 20px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ch-id { max-width: 740px; }
+.ch-badge-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-bottom: 10px;
+}
+.ch-dot {
+  width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px;
+}
+.ch-dot.vc { background: #1ee6d7; box-shadow: 0 0 12px rgba(30, 230, 215, 0.8); }
+.ch-dot.pv { background: #ffd23f; box-shadow: 0 0 12px rgba(255, 210, 63, 0.8); }
+.ch-dot.cb { background: #60a5fa; box-shadow: 0 0 12px rgba(96, 165, 250, 0.8); }
+.ch-dot.btv { background: #39d353; box-shadow: 0 0 12px rgba(57, 211, 83, 0.8); }
+.ch-kicker {
+  font: 500 10.5px/1 var(--mono); letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--accent);
+}
+.ch-count {
+  font: 500 10px/1 var(--mono); padding: 4px 8px; border-radius: 999px;
+  background: rgba(128, 128, 128, 0.14); color: var(--text);
+}
+.channel-head h3 {
+  font-family: var(--display); font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.15; margin-bottom: 8px;
+}
+.channel-head h3 span {
+  font: 400 13px/1 var(--mono); color: var(--muted);
+  margin-left: 8px; vertical-align: middle;
+}
+.channel-head p {
+  font-size: 14px; line-height: 1.55; color: var(--muted);
+}
+.channel-head code, .channel-clip code {
+  font: 500 11.5px/1 var(--mono); color: var(--text);
+  background: rgba(128, 128, 128, 0.14); padding: 2px 5px; border-radius: 5px;
+}
+
+.ch-links { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+.ch-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 11px 16px; border-radius: 999px; text-decoration: none;
+  font: 600 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em;
+  white-space: nowrap; transition: transform .18s, border-color .2s, background .2s;
+}
+.ch-btn:hover { transform: translateY(-2px); }
+.ch-btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink);
+  box-shadow: 0 12px 26px -12px rgba(var(--accent-rgb), 0.7);
+}
+.ch-btn.ghost {
+  background: rgba(128, 128, 128, 0.08);
+  border: 1px solid var(--line-strong); color: var(--text);
+}
+.ch-btn.ghost:hover { border-color: var(--accent); }
+
+.channel-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+}
+.reel-card.channel-clip {
+  padding: 9px 9px 14px; border-radius: 17px;
+  background: rgba(128, 128, 128, 0.035);
+}
+.reel-card.channel-clip .reel-frame { margin-bottom: 12px; border-radius: 11px; }
+.reel-card.channel-clip .reel-meta { padding: 0 4px; }
+.reel-card.channel-clip .tag { font-size: 9.8px; margin-bottom: 5px; }
+.reel-card.channel-clip h3 { font-size: 15px; line-height: 1.28; margin-bottom: 6px; }
+.reel-card.channel-clip p { font-size: 12.6px; line-height: 1.48; }
+.reel-card.channel-clip .dur-badge,
+.reel-card.channel-clip .play-badge { padding: 5px 8px; font-size: 9.8px; }
+
+.clip-foot {
+  margin-top: auto; padding-top: 11px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.clip-foot .tools { margin-top: 0; padding-top: 0; font-size: 10.5px; }
+.clip-yt-link {
+  flex-shrink: 0; text-decoration: none;
+  font: 600 10px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 5px 8px; border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.14); border: 1px solid rgba(var(--accent-rgb), 0.42);
+  color: var(--accent-2); transition: background .18s, transform .18s;
+}
+.clip-yt-link:hover { background: rgba(var(--accent-rgb), 0.28); transform: translateY(-1px); }
+
 /* ---------- 02B — STILL-FIRST LOCK LAB (SPLIT-CURTAIN COMPARE) ---------- */
 .lock-lab { margin-bottom: 148px !important; }
 .lab-shell {
@@ -1253,6 +1386,15 @@ footer a:hover { color: var(--text); }
 .theatre-info p { color: #a8a39b; font-size: 14.5px; line-height: 1.55; }
 .th-side { padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, 0.09); display: flex; flex-direction: column; gap: 14px; }
 .th-tools { font: 400 12px/1.6 var(--mono) !important; color: #7c7872 !important; }
+.th-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.th-ext-btn[hidden] { display: none; }
+.th-ext-btn {
+  display: inline-flex; align-items: center; padding: 10px 15px; border-radius: 999px;
+  text-decoration: none; font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); color: #f5f2eb;
+  transition: border-color .18s, transform .18s;
+}
+.th-ext-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 .th-book-btn {
   align-self: flex-start; padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -1326,6 +1468,9 @@ footer a:hover { color: var(--text); }
   .lab-shell { grid-template-columns: 1fr; }
   .lab-stage-wrap { min-height: 300px; }
   .screening-grid { grid-template-columns: repeat(3, 1fr); }
+  .auto-strip { grid-template-columns: repeat(2, 1fr); }
+  .channel-grid { grid-template-columns: repeat(3, 1fr); }
+  .channel-head { flex-direction: column; align-items: flex-start; }
   .reel-card.wide { grid-column: span 3; }
   .steps-grid { grid-template-columns: repeat(3, 1fr); }
   .activity-main { grid-template-columns: 1fr; }
@@ -1377,6 +1522,16 @@ footer a:hover { color: var(--text); }
   .btn-cinema.big { padding: 0 16px; font-size: 14px; gap: 8px; }
   .copy-tag { font-size: 10px; padding: 5px 8px; }
   .screening-grid { gap: 18px 12px; }
+  .auto-strip { grid-template-columns: 1fr; }
+  .channel-deck { padding: 16px 14px; border-radius: 18px; }
+  .channel-grid { grid-template-columns: repeat(2, 1fr); gap: 12px 10px; }
+  .reel-card.channel-clip { padding: 7px 7px 12px; }
+  .reel-card.channel-clip .frame-hud { inset: auto 5px 5px 5px; gap: 3px; }
+  .reel-card.channel-clip .dur-badge,
+  .reel-card.channel-clip .play-badge { padding: 4px 6px; font-size: 8.2px; letter-spacing: 0.02em; }
+  .reel-card.channel-clip h3 { font-size: 13.8px; }
+  .reel-card.channel-clip p { font-size: 12px; }
+  .ch-btn { width: 100%; justify-content: center; }
   .reel-card { padding: 8px 8px 14px; }
   .frame-hud { inset: auto 6px 6px 6px; gap: 4px; }
   .dur-badge, .play-badge { padding: 5px 6px; font-size: 8.8px; letter-spacing: 0.03em; }

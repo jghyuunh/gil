@@ -205,7 +205,7 @@
      ======================================================================== */
   var prog = document.getElementById('scroll-progress');
   var navLinks = document.querySelectorAll('.hud nav a[data-nav]');
-  var spySections = ['journey', 'work', 'lock-lab', 'pipeline', 'hire'].map(function (id) {
+  var spySections = ['journey', 'work', 'channels', 'lock-lab', 'pipeline', 'hire'].map(function (id) {
     return document.getElementById(id);
   }).filter(Boolean);
 
@@ -481,6 +481,8 @@
   var filterBtns = document.querySelectorAll('.filters button');
   var allCards = Array.prototype.slice.call(document.querySelectorAll('.reel-card'));
   var playableCards = allCards.filter(function (c) { return c.hasAttribute('data-src'); });
+  var chFilterBtns = document.querySelectorAll('.ch-filters button');
+  var channelDecks = document.querySelectorAll('.channel-deck');
 
   filterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -490,10 +492,34 @@
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
       allCards.forEach(function (c) {
+        if (c.classList.contains('channel-clip')) return;
         var show = f === 'all' || c.getAttribute('data-cat') === f;
         c.classList.toggle('hide', !show);
       });
     });
+  });
+
+  chFilterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      sfxClick(900);
+      var ch = btn.getAttribute('data-ch-filter');
+      chFilterBtns.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      channelDecks.forEach(function (deck) {
+        var show = ch === 'all' || deck.getAttribute('data-channel') === ch;
+        deck.classList.toggle('hide', !show);
+        deck.querySelectorAll('.channel-clip').forEach(function (c) {
+          c.classList.toggle('hide', !show);
+        });
+      });
+    });
+  });
+
+  document.querySelectorAll('.clip-yt-link').forEach(function (link) {
+    link.addEventListener('click', function (e) { e.stopPropagation(); });
   });
 
   // Silent hover preview on desktop pointers
@@ -533,6 +559,7 @@
   var thNext = document.getElementById('th-next');
   var thClose = document.getElementById('th-close');
   var thCloseBg = document.getElementById('th-close-bg');
+  var thExtLink = document.getElementById('th-ext-link');
   var thBookBtn = document.getElementById('th-book-similar');
   var activeIdx = -1;
   var activeScope = 'Brand Spec / Hero Commercial';
@@ -621,6 +648,22 @@
     thTitle.textContent = card.getAttribute('data-title') || '';
     thDesc.textContent = card.getAttribute('data-desc') || '';
     thTools.textContent = card.getAttribute('data-tools') || '';
+    if (thExtLink) {
+      var ytUrl = card.getAttribute('data-yt-url');
+      var chUrl = card.getAttribute('data-channel-url');
+      var chLbl = card.getAttribute('data-channel-label');
+      if (ytUrl) {
+        thExtLink.href = ytUrl;
+        thExtLink.textContent = ytUrl.indexOf('facebook.com') !== -1 ? 'Watch FB Reel ↗' : 'Watch on YouTube ↗';
+        thExtLink.hidden = false;
+      } else if (chUrl) {
+        thExtLink.href = chUrl;
+        thExtLink.textContent = 'Open ' + (chLbl || 'Channel') + ' ↗';
+        thExtLink.hidden = false;
+      } else {
+        thExtLink.hidden = true;
+      }
+    }
     if (thTc) thTc.textContent = '00:00 / 00:00';
     renderTheatreBeats(card);
     thVideo.pause();
@@ -637,9 +680,13 @@
     var list = visiblePlayables();
     activeIdx = list.indexOf(card);
     if (activeIdx < 0) {
-      // If card is hidden by filter, reset filter to all
-      var allBtn = document.querySelector('.filters button[data-filter="all"]');
-      if (allBtn) allBtn.click();
+      if (card.classList.contains('channel-clip')) {
+        var allChBtn = document.querySelector('.ch-filters button[data-ch-filter="all"]');
+        if (allChBtn) allChBtn.click();
+      } else {
+        var allBtn = document.querySelector('.filters button[data-filter="all"]');
+        if (allBtn) allBtn.click();
+      }
       list = visiblePlayables();
       activeIdx = Math.max(0, list.indexOf(card));
     }
@@ -1194,12 +1241,13 @@
   playableCards.forEach(function (card) {
     cmdItems.push({
       label: card.getAttribute('data-title'),
-      meta: 'Screen Reel',
-      search: (card.getAttribute('data-title') + ' ' + card.getAttribute('data-tag') + ' ' + card.getAttribute('data-tools')).toLowerCase(),
+      meta: card.getAttribute('data-channel-label') || 'Screen Reel',
+      search: (card.getAttribute('data-title') + ' ' + card.getAttribute('data-tag') + ' ' + card.getAttribute('data-tools') + ' ' + (card.getAttribute('data-channel') || '')).toLowerCase(),
       run: function () { openTheatre(card); }
     });
   });
   cmdItems.push(
+    { label: 'Jump to Automated Channel Engines (4 Channels · 20 Clips)', meta: 'Section 02B', search: 'channels automated bulk vice clipped puro vicio choiceblox behind the verse youtube', run: function () { document.getElementById('channels').scrollIntoView({ behavior: 'smooth' }); } },
     { label: 'Open Still-First Lock Lab (Before / After Split Wipe)', meta: 'Proof Lab', search: 'lock still before after split compare wipe nike sony leica solis koto', run: function () { document.getElementById('lock-lab').scrollIntoView({ behavior: 'smooth' }); } },
     { label: 'Audition Live 4-Layer Audio Mix Lab', meta: 'Audio Lab', search: 'audio sound mix lufs fft spectrum pipeline', run: function () { document.getElementById('pipeline').scrollIntoView({ behavior: 'smooth' }); setTimeout(playAudioLab, 450); } },
     { label: 'Toggle Studio Hardware Click SFX', meta: 'Audio FX', search: 'sfx click sound effects hardware toggle', run: function () { if (sfxBtn) sfxBtn.click(); } },
@@ -1316,7 +1364,7 @@
   /* ========================================================================
      12. SCROLL REVEAL & SMOOTH STAT COUNT-UP
      ======================================================================== */
-  var revealEls = document.querySelectorAll('.section-head, .stat-tile, .activity-console, .chapter, .reel-card, .lab-shell, .nle-console, .steps-grid li, .pillar-card, .hire-shell');
+  var revealEls = document.querySelectorAll('.section-head, .stat-tile, .activity-console, .chapter, .reel-card, .auto-pill, .channel-deck, .lab-shell, .nle-console, .steps-grid li, .pillar-card, .hire-shell');
   if ('IntersectionObserver' in window && !reduced) {
     revealEls.forEach(function (el) { el.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {
