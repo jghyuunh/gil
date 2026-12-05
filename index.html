@@ -1,1890 +1,331 @@
 <!doctype html>
-<html lang="en" data-lut="vision3">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070709">
-  <title>GIL.STUDIO — AI Commercial Director &amp; Ad Producer</title>
-  <meta name="description" content="Cinema-grade AI brand commercials, original AI short films, sunlit English DTC AI UGC, 3D anatomical visualizations, and 4-layer broadcast sound design.">
-  <meta property="og:title" content="GIL.STUDIO — AI Commercial Director &amp; Ad Producer">
-  <meta property="og:description" content="Cinema-grade AI brand commercials, original short films, English DTC AI UGC, and 3D anatomical visualizations built with still-first continuity locking.">
+  <meta name="theme-color" content="#f4f2ee">
+  <title>Gil Studio — Commercial Direction &amp; Visual Production</title>
+  <meta name="description" content="Commercial direction, original short films, editorial DTC campaigns, and 3D medical visuals by Gil Studio.">
+  <meta property="og:title" content="Gil Studio — Commercial Direction &amp; Visual Production">
+  <meta property="og:description" content="Selected commercials, short films, editorial DTC campaigns, and 3D visuals.">
   <meta property="og:image" content="https://jghyuunh.github.io/gil/assets/v2/og.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <!-- CINEMA CLAPPERBOARD SLATE INTRO (fast 0.9s reveal, session-once, skippable) -->
-  <div class="slate-intro" id="slate-intro" aria-hidden="true">
-    <div class="slate-card">
-      <div class="slate-clapper">
-        <div class="clapper-stripes"></div>
-      </div>
-      <div class="slate-body">
-        <div class="slate-row top">
-          <span><b>PROD</b> GIL.STUDIO</span>
-          <span><b>DIR</b> GILSON BAUTISTA</span>
-        </div>
-        <div class="slate-tc" id="slate-tc">00:00:00:00</div>
-        <div class="slate-row bot">
-          <span><b>ROLL</b> 003</span>
-          <span><b>START</b> SEP 2026</span>
-          <span><b>FPS</b> 24.00</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Ambient Cinema Bokeh Canvas, 35mm Organic Grain, Tungsten Spotlight & Director's Reticle -->
-  <canvas class="bokeh-canvas" id="bokeh-canvas" aria-hidden="true"></canvas>
-  <div class="film-grain" aria-hidden="true"></div>
-  <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <div class="director-reticle" id="director-reticle" aria-hidden="true">
-    <span class="reticle-label" id="reticle-label"></span>
-  </div>
-
-  <!-- FLOATING CINEMA VIEWFINDER HUD -->
-  <header class="hud-wrap">
-    <div class="hud">
-      <a class="brand" href="#top" aria-label="GIL.STUDIO home">
-        <span class="rec-dot" aria-hidden="true"></span>
-        <span class="brand-name">GIL<span>.STUDIO</span></span>
-      </a>
-
-      <span class="tc-pill" aria-label="Live Manila studio timecode">
-        <span class="tc-tag">MNL · 24FPS</span>
-        <b id="live-tc">00:00:00:00</b>
-      </span>
-
-      <nav aria-label="Primary navigation">
-        <a href="#journey" data-nav="journey">Journey</a>
-        <a href="#work" data-nav="work">Screening Room</a>
-        <a href="#channels" data-nav="channels">Channels</a>
-        <a href="#lock-lab" data-nav="lock-lab">Lock Lab</a>
-        <a href="#pipeline" data-nav="pipeline">Audio Lab</a>
-        <a href="#hire" data-nav="hire">Book</a>
+<body id="top">
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html">Gil Studio</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work" class="is-current">Work</a>
+        <a href="systems.html">Systems</a>
+        <a href="#info">Info</a>
+        <button type="button" class="nav-copy" data-copy="gil.aistudio@gmail.com">gil.aistudio@gmail.com</button>
       </nav>
-
-      <!-- Live Color Grade / LUT Switcher + Hardware SFX Toggle -->
-      <div class="lut-dock" role="group" aria-label="Switch studio color grade LUT">
-        <button type="button" class="lut-btn on" data-lut-pick="vision3" title="Kodak Vision3 Tungsten Grade" aria-label="Vision3 warm cinema grade"><i class="sw-v3"></i><span>V3</span></button>
-        <button type="button" class="lut-btn" data-lut-pick="cyan" title="Sony S-Log3 Anamorphic Midnight Grade" aria-label="Cyan anamorphic grade"><i class="sw-cy"></i><span>SL3</span></button>
-        <button type="button" class="lut-btn" data-lut-pick="daylight" title="Sunlit Editorial Daylight Grade" aria-label="Daylight editorial grade"><i class="sw-dl"></i><span>709</span></button>
-      </div>
-
-      <button type="button" class="sfx-toggle" id="sfx-toggle" aria-pressed="false" title="Toggle tactile studio hardware click SFX">
-        <span class="sfx-led" aria-hidden="true"></span>
-        <span>SFX</span>
-      </button>
-
-      <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open Director Command Palette (Ctrl+K)" title="Quick Jump (Ctrl+K)">
-        <span>⌘K</span>
-      </button>
-
-      <a class="avail-btn" href="#hire">
-        <i aria-hidden="true"></i>
-        <span>Available</span>
-      </a>
     </div>
   </header>
 
-  <main id="main">
-    <!-- HERO: DIRECTOR'S STAGE + 4-CHANNEL REFERENCE MONITOR -->
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <div class="hero-eyebrow">
-          <span class="pill-spark"></span>
-          <span>Sep 2026 — Start of the AI filmmaking journey</span>
-          <span class="eyebrow-lut" id="eyebrow-lut">LUT: KODAK_2383</span>
-        </div>
-        <h1>
-          <span class="line-a">Cinema-grade</span>
-          <span class="line-b"><em>AI commercials,</em></span>
-          <span class="line-c">directed by hand.</span>
-        </h1>
-        <p class="lede">What began in September 2026 as our first step into AI filmmaking has grown into a one-person commercial studio — directing locked-world brand spots, original short films, natural English DTC AI UGC, 3D medical visuals, and 4-layer broadcast sound design.</p>
-
-        <div class="hero-actions">
-          <a class="btn-cinema primary magnetic" href="#work">
-            <span class="btn-play" aria-hidden="true">▶</span>
-            <span>Enter Screening Room</span>
-          </a>
-          <button class="btn-cinema ghost" type="button" id="copy-email-hero" data-email="gil.aistudio@gmail.com">
-            <span>gil.aistudio@gmail.com</span>
-            <span class="copy-tag" id="copy-hero-tag">Copy</span>
-          </button>
+  <main>
+    <!-- OPENING FRAME -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-head">
+          <h1 class="hero-title">Commercial direction, <em>short films</em> &amp; visual production.</h1>
+          <div class="hero-meta">
+            <span>Manila — Worldwide</span>
+            <span>Selected Works · 2026</span>
+          </div>
         </div>
 
-        <div class="hero-meta">
-          <span><b>GMT+8</b> · Philippines</span>
-          <span><b>16:9 &amp; 9:16</b> · Dual Masters</span>
-          <span><b>-14 LUFS</b> · 4-Layer Audio</span>
-          <button type="button" class="replay-slate-btn" id="replay-slate" title="Replay 35mm studio slate">↻ Slate</button>
+        <div class="hero-stage" id="hero-stage" role="button" tabindex="0" aria-label="Watch featured film Sixteen Dawns with sound">
+          <video src="assets/v2/hero-reel-wide.mp4" poster="assets/v2/posters/hero-reel-wide.jpg" autoplay muted loop playsinline></video>
+          <span class="hero-play-cue">Screen Film · Sound On</span>
+        </div>
+
+        <div class="hero-foot">
+          <span>Showreel — Selected Cuts</span>
+          <button type="button" class="text-btn" id="open-featured">Watch Sixteen Dawns ↗</button>
         </div>
       </div>
+    </section>
 
-      <!-- INTERACTIVE 4-CHANNEL BVM REFERENCE MONITOR -->
-      <div class="monitor-stage" id="monitor-stage">
-        <div class="monitor-glow" id="monitor-glow" aria-hidden="true"></div>
-        <figure class="monitor-bezel" id="monitor-bezel" data-cursor="WATCH FULL">
-          <div class="vf-corners" aria-hidden="true">
-            <span class="c tl"></span><span class="c tr"></span>
-            <span class="c bl"></span><span class="c br"></span>
+    <!-- SELECTED WORKS -->
+    <section class="gallery" id="work" aria-label="Selected works">
+      <div class="wrap">
+        <div class="bar">
+          <span class="bar-label">Selected Works (11)</span>
+          <div class="filters" role="group" aria-label="Filter by discipline">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false">Commercial</button>
+            <button type="button" class="filter-btn" data-filter="film" aria-pressed="false">Films</button>
+            <button type="button" class="filter-btn" data-filter="dtc" aria-pressed="false">DTC</button>
+            <button type="button" class="filter-btn" data-filter="medical" aria-pressed="false">3D Medical</button>
           </div>
-          <div class="vf-safe" aria-hidden="true"></div>
-          <div class="vf-top">
-            <span class="vf-rec"><i></i><span id="mon-ch-code">REC · CH.01</span></span>
-            <span id="mon-spec">24.00 FPS · REC.709</span>
-          </div>
+        </div>
 
-          <video id="hero-video" src="assets/v2/hero-reel.mp4" poster="assets/v2/hero-reel.jpg" autoplay muted loop playsinline aria-label="Showreel monitor featuring SIXTEEN DAWNS, Sony WH-1000XM5, VERA Skincare, Nike 5:00 AM, Leica M, and 3D Medical visuals"></video>
-
-          <!-- Floating Audio + Theatre Action Controls on Monitor -->
-          <div class="mon-controls">
-            <button type="button" class="mon-ctrl-btn" id="mon-mute" aria-label="Toggle monitor sound" title="Toggle sound">
-              <span id="mon-mute-icon">🔇</span> <span id="mon-mute-txt">Sound Off</span>
-            </button>
-            <button type="button" class="mon-ctrl-btn accent" id="mon-theatre" aria-label="Open current spot in full-screen Cinema Theatre">
-              <span>⛶ Theatre</span>
-            </button>
-          </div>
-
-          <div class="vf-bottom">
-            <div class="vf-caption">
-              <small id="mon-kicker">NOW SCREENING · SHOWREEL</small>
-              <strong id="mon-title">Sixteen Dawns · Sony · VERA</strong>
+        <div class="board" id="board">
+          <!-- ROW 1: ASYMMETRIC CINEMA PAIR -->
+          <article class="piece" tabindex="0" data-slot="wide-lg" data-ratio="wide" data-cat="commercial"
+            data-title="Leica M — Hold the Light"
+            data-meta="Commercial · 0:38"
+            data-note="Golden-hour Lisbon street cinema frozen into monochrome stills on each shutter release."
+            data-src="assets/v2/ad-leica-m.mp4"
+            data-poster="assets/v2/posters/leica-m.jpg"
+            data-refs="assets/v2/ref-leica-camera.jpg">
+            <div class="frame is-wide">
+              <img src="assets/v2/posters/leica-m.jpg" alt="Leica M Hold the Light spec commercial" loading="eager">
+              <video muted loop playsinline preload="none" data-src="assets/v2/ad-leica-m.mp4"></video>
             </div>
-            <div class="eq-bars" id="mon-eq" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
+            <div class="caption">
+              <h2>Leica M — Hold the Light</h2>
+              <span class="meta">Commercial · 0:38</span>
             </div>
-          </div>
-        </figure>
+          </article>
 
-        <!-- Tactile 4-Channel Monitor Switcher Deck -->
-        <div class="mon-deck" role="tablist" aria-label="Switch Hero Monitor channel">
-          <button type="button" class="ch-btn on" role="tab" aria-selected="true"
-            data-ch="0"
-            data-code="REC · CH.01"
-            data-spec="24.00 FPS · REC.709"
-            data-kicker="NOW SCREENING · SHOWREEL"
-            data-title="Sixteen Dawns · Sony · VERA"
-            data-src="assets/v2/hero-reel.mp4"
-            data-poster="assets/v2/hero-reel.jpg"
-            data-theatre-idx="5"><b>01</b><span>Reel</span></button>
-          <button type="button" class="ch-btn" role="tab" aria-selected="false"
-            data-ch="1"
-            data-code="LIVE · CH.02"
-            data-spec="IMAX 2.39:1 · -13 LUFS"
-            data-kicker="ORIGINAL SHORT FILM · 0:50"
-            data-title="SIXTEEN DAWNS"
-            data-src="assets/v2/sixteen-dawns.mp4"
-            data-poster="assets/v2/sixteen-dawns.jpg"
-            data-theatre-idx="5"><b>02</b><span>Dawns</span></button>
-          <button type="button" class="ch-btn" role="tab" aria-selected="false"
-            data-ch="2"
-            data-code="LIVE · CH.03"
-            data-spec="ANC DSP · -14 LUFS"
-            data-kicker="SPEC COMMERCIAL · 0:42"
-            data-title="SONY WH-1000XM5"
+          <article class="piece" tabindex="0" data-slot="wide-sm" data-ratio="wide" data-cat="commercial"
+            data-title="Sony WH-1000XM5"
+            data-meta="Commercial · 0:42"
+            data-note="Rush-hour Tokyo noise collapsing into acoustic stillness around a studio product orbit."
             data-src="assets/v2/ad-sony-xm5.mp4"
-            data-poster="assets/v2/ad-sony-xm5.jpg"
-            data-theatre-idx="0"><b>03</b><span>Sony</span></button>
-          <button type="button" class="ch-btn" role="tab" aria-selected="false"
-            data-ch="3"
-            data-code="LIVE · CH.04"
-            data-spec="SKINCARE UGC · 9:16"
-            data-kicker="ENGLISH AI UGC · 0:32"
-            data-title="VERA Barrier Cream"
+            data-poster="assets/v2/posters/sony-xm5.jpg"
+            data-refs="assets/v2/ref-sony.jpg">
+            <div class="frame is-wide">
+              <img src="assets/v2/posters/sony-xm5.jpg" alt="Sony WH-1000XM5 spec commercial" loading="eager">
+              <video muted loop playsinline preload="none" data-src="assets/v2/ad-sony-xm5.mp4"></video>
+            </div>
+            <div class="caption">
+              <h2>Sony WH-1000XM5</h2>
+              <span class="meta">Commercial · 0:42</span>
+            </div>
+          </article>
+
+          <!-- ROW 2: VERTICAL EDITORIAL DTC TRIPTYCH -->
+          <article class="piece" tabindex="0" data-slot="tall" data-ratio="tall" data-cat="dtc"
+            data-title="VERA — Barrier Cream"
+            data-meta="DTC · 0:32"
+            data-note="Sunlit travertine skincare spot built around unretouched bare-skin naturalism."
             data-src="assets/v2/ad-vera-skincare.mp4"
-            data-poster="assets/v2/ad-vera-skincare.jpg"
-            data-theatre-idx="7"><b>04</b><span>VERA</span></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- FILMSTRIP CREDITS MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>SIXTEEN DAWNS SCI-FI FILM</span><i>✦</i>
-        <span>SONY WH-1000XM5 SPEC</span><i>✦</i>
-        <span>NIKE 5:00 AM SPEC</span><i>✦</i>
-        <span>LEICA M SPEC</span><i>✦</i>
-        <span>VERA SKINCARE AI UGC</span><i>✦</i>
-        <span>SOLIS SUNRISE AI UGC</span><i>✦</i>
-        <span>KOTO MATCHA AI UGC</span><i>✦</i>
-        <span>STILL ON SHORT FILM</span><i>✦</i>
-        <span>3D MEDICAL VISUALIZATIONS</span><i>✦</i>
-        <span>VICE CLIPPED AUTOMATION</span><i>✦</i>
-        <span>BEHIND THE VERSE 4K</span><i>✦</i>
-        <span>CHOICEBLOX 3D</span><i>✦</i>
-        <span>4-LAYER -14 LUFS SOUND DESIGN</span><i>✦</i>
-        <span>SIXTEEN DAWNS SCI-FI FILM</span><i>✦</i>
-        <span>SONY WH-1000XM5 SPEC</span><i>✦</i>
-        <span>NIKE 5:00 AM SPEC</span><i>✦</i>
-        <span>LEICA M SPEC</span><i>✦</i>
-        <span>VERA SKINCARE AI UGC</span><i>✦</i>
-        <span>SOLIS SUNRISE AI UGC</span><i>✦</i>
-        <span>KOTO MATCHA AI UGC</span><i>✦</i>
-        <span>STILL ON SHORT FILM</span><i>✦</i>
-        <span>3D MEDICAL VISUALIZATIONS</span><i>✦</i>
-        <span>VICE CLIPPED AUTOMATION</span><i>✦</i>
-        <span>BEHIND THE VERSE 4K</span><i>✦</i>
-        <span>CHOICEBLOX 3D</span><i>✦</i>
-        <span>4-LAYER -14 LUFS SOUND DESIGN</span><i>✦</i>
-      </div>
-    </div>
-
-    <!-- STUDIO NUMBERS (Clean 4-stat high-impact bento strip with pointer-reactive border sheen) -->
-    <section class="stats-band" aria-label="Studio output since September 2026">
-      <article class="stat-tile sheen-card">
-        <span class="stat-idx">01 · REACH</span>
-        <b class="count" data-target="70000" data-suffix="+">70,000+</b>
-        <p>Total views across active channels</p>
-      </article>
-      <article class="stat-tile sheen-card">
-        <span class="stat-idx">02 · OUTPUT</span>
-        <b class="count" data-target="165" data-suffix="+">165+</b>
-        <p>Videos shipped since September 2026</p>
-      </article>
-      <article class="stat-tile sheen-card">
-        <span class="stat-idx">03 · FLAGSHIPS</span>
-        <b class="count" data-target="11" data-suffix="">11</b>
-        <p>Bespoke spots, short films, UGC &amp; 3D medical reels</p>
-      </article>
-      <article class="stat-tile sheen-card">
-        <span class="stat-idx">04 · EXPLAINERS</span>
-        <b class="count" data-target="13" data-suffix="">13</b>
-        <p>4K animated explainer episodes shipped</p>
-      </article>
-    </section>
-
-    <!-- 01 — THE AI JOURNEY & INTERACTIVE GITHUB SHIPPING ACTIVITY CONSOLE -->
-    <section class="journey" id="journey">
-      <div class="section-head">
-        <p class="kicker">01 — The AI journey</p>
-        <h2>September 2026: <em>Where the AI journey began.</em></h2>
-        <p>Starting our AI journey this September meant building for real commercial standards from day one — consistent talent, authentic backgrounds, broadcast sound, and a daily shipping engine clients can count on.</p>
-      </div>
-
-      <!-- GitHub-style Production Activity Matrix with Milestone Jump Chips -->
-      <div class="activity-console sheen-card" aria-label="Daily studio shipping activity from September to December 2026">
-        <div class="console-bar">
-          <div class="console-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span class="console-title">STUDIO_CADENCE.LOG · SEP – DEC 2026</span>
-          <div class="activity-legend" aria-hidden="true">
-            <span>Less</span>
-            <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>
-            <span>More</span>
-          </div>
-        </div>
-
-        <div class="activity-main">
-          <div class="activity-wrap">
-            <div class="activity-months" id="activity-months"></div>
-            <div class="activity-body">
-              <div class="activity-days" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
-              <div class="activity-grid" id="activity-grid" role="grid" aria-label="Daily studio shipping calendar"></div>
+            data-poster="assets/v2/posters/vera-skincare.jpg"
+            data-refs="assets/v2/ref-vera-jar.jpg">
+            <div class="frame is-tall">
+              <img src="assets/v2/posters/vera-skincare.jpg" alt="VERA Ceramide Barrier Cream campaign" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/v2/ad-vera-skincare.mp4"></video>
             </div>
-          </div>
-
-          <div class="activity-stats">
-            <div>
-              <b>68</b>
-              <span>Active studio days</span>
+            <div class="caption">
+              <h2>VERA — Barrier Cream</h2>
+              <span class="meta">DTC · 0:32</span>
             </div>
-            <div>
-              <b>27 days</b>
-              <span>Current shipping streak</span>
+          </article>
+
+          <article class="piece" tabindex="0" data-slot="tall-mid" data-ratio="tall" data-cat="dtc"
+            data-title="KOTO — Uji Matcha"
+            data-meta="DTC · 0:34"
+            data-note="Morning ritual spot anchored by natural kitchen light and tactile whisking sound."
+            data-src="assets/v2/ad-koto-matcha.mp4"
+            data-poster="assets/v2/posters/koto-matcha.jpg"
+            data-refs="assets/v2/ref-koto-product.jpg|assets/v2/ref-koto-creator.jpg">
+            <div class="frame is-tall">
+              <img src="assets/v2/posters/koto-matcha.jpg" alt="KOTO Ceremonial Uji Matcha campaign" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/v2/ad-koto-matcha.mp4"></video>
             </div>
-            <div>
-              <b>24–48h</b>
-              <span>First-draft turnaround</span>
+            <div class="caption">
+              <h2>KOTO — Uji Matcha</h2>
+              <span class="meta">DTC · 0:34</span>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <div class="milestone-jumps" role="group" aria-label="Jump to studio milestones on the heatmap">
-          <span class="mj-label">KEY DROPS:</span>
-          <button type="button" class="mj-chip" data-date="2026-09-01">Sep 1 · AI Journey Start</button>
-          <button type="button" class="mj-chip" data-date="2026-11-09">Nov 9 · Claude Engine</button>
-          <button type="button" class="mj-chip" data-date="2026-12-02">Dec 2 · Sony · Nike · KOTO</button>
-          <button type="button" class="mj-chip" data-date="2026-12-03">Dec 3 · STILL ON · Leica · SOLIS</button>
-          <button type="button" class="mj-chip on" data-date="2026-12-04">Dec 4 · SIXTEEN DAWNS · VERA · 3D Medical</button>
-        </div>
-
-        <div class="console-foot">
-          <span class="pulse-mini" aria-hidden="true"></span>
-          <p class="activity-tip" id="activity-tip">Dec 4, 2026 — SIXTEEN DAWNS sci-fi short film, VERA skincare AI UGC &amp; 3D Medical suite released</p>
-        </div>
-      </div>
-
-      <!-- 5 Chapter Bento Milestones -->
-      <div class="chapters">
-        <article class="chapter sheen-card">
-          <div class="ch-head"><span>CH. 01</span><time>Sep 2026</time></div>
-          <h3>Day one of the AI journey</h3>
-          <p>Stepped into AI-assisted filmmaking focused on real commercial fundamentals — still-first visual locking, authentic natural window lighting, tactile framing and clean pacing.</p>
-        </article>
-        <article class="chapter sheen-card">
-          <div class="ch-head"><span>CH. 02</span><time>Oct 2026</time></div>
-          <h3>Automated render &amp; caption stack</h3>
-          <p>Engineered repeatable Python, FFmpeg and Whisper pipelines for word-synced captions, broadcast audio leveling and rapid multi-hook testing without manual timeline drag.</p>
-        </article>
-        <article class="chapter sheen-card">
-          <div class="ch-head"><span>CH. 03</span><time>Early Nov</time></div>
-          <h3>Claude-directed studio pipeline</h3>
-          <p>Turned the workflow into a daily shipping engine: Claude structures briefs, shot lists, character bibles and prompts while automated QA gates verify frame motion, sync and continuity.</p>
-        </article>
-        <article class="chapter sheen-card">
-          <div class="ch-head"><span>CH. 04</span><time>Mid–Late Nov</time></div>
-          <h3>4 automated channels &amp; 70K+ views</h3>
-          <p>Built 4 autonomous production systems — 13 4K explainers (<b>Behind the Verse</b>), scripted Blender 3D stories (<b>ChoiceBlox</b>), and retention engines (<b>Vice Clipped</b> &amp; <b>Puro Vicio</b>), crossing <b>70,000+ total views</b>.</p>
-        </article>
-        <article class="chapter featured sheen-card">
-          <div class="ch-head"><span>CH. 05 · NOW</span><time>Dec 2026</time></div>
-          <h3>Flagship brand spots, short films, UGC &amp; 3D medical</h3>
-          <p>Directing cinema-grade spec commercials (<b>Sony WH-1000XM5</b>, <b>Nike 5:00 AM</b>, <b>Leica M</b>), original short films (<b>SIXTEEN DAWNS</b>, <b>STILL ON</b>), sunlit English DTC AI UGC (<b>VERA Skincare</b>, <b>SOLIS</b>, <b>KOTO Matcha</b>), and 3D anatomical medical visualizations mastered to broadcast loudness.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 02 — THE SCREENING ROOM (Hover-Preview Grid + Full-Screen Ambilight Cinema Theatre) -->
-    <section class="work" id="work">
-      <div class="section-head split-head">
-        <div>
-          <p class="kicker">02 — The Screening Room</p>
-          <h2>Brand spots, AI UGC &amp; films <em>built to stop the scroll.</em></h2>
-        </div>
-        <p class="head-note">Hover any frame for a live silent preview — click to open the Ambilight Cinema Theatre with broadcast sound, production notes, and instant project booking.</p>
-      </div>
-
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button class="on" data-filter="all">All flagships <i>11</i></button>
-        <button data-filter="spec">Spec commercials <i>3</i></button>
-        <button data-filter="film">Short films <i>2</i></button>
-        <button data-filter="ugc">English AI UGC <i>3</i></button>
-        <button data-filter="medical">3D &amp; Medical <i>3</i></button>
-      </div>
-
-      <div class="screening-grid">
-        <!-- ROW 1: 2 WIDE CINEMA SPEC COMMERCIALS (2 + 2 = 4 cols) -->
-        <article class="reel-card wide sheen-card" data-cat="spec" data-cursor="▶ SCREEN"
-          data-scope="Brand Spec / Hero Commercial"
-          data-beats="0|Subway Chaos|High-density Tokyo rush hour &amp; rumble builds tension.|13|ANC Seal Sweep|Frame-locked 16 kHz → 200 Hz psychoacoustic frequency collapse.|24|Vision3 Silence|Pure acoustic stillness with Kodak highlight halation.|33|Studio Orbit|24 fps macro matte-black product orbit &amp; end lockup."
-          data-src="assets/v2/ad-sony-xm5.mp4"
-          data-poster="assets/v2/ad-sony-xm5.jpg"
-          data-aspect="16:9"
-          data-tag="Spec commercial · 0:42 · 16:9 &amp; 9:16 · English"
-          data-title="SONY WH-1000XM5 — For The Music."
-          data-desc="Unofficial cinema spec commercial built around one product truth: overwhelming urban noise collapsing into pure acoustic silence. Features a custom psychoacoustic ANC frequency-collapse sweep (16 kHz → 200 Hz) locked to the exact earcup-seal frame, Kodak Vision3 highlight halation and a 24 fps macro studio orbit."
-          data-tools="Muse 24fps hero shots · psychoacoustic DSP &amp; studio Foley (-14 LUFS) · Python + OpenCV/FFmpeg cinema grade">
-          <div class="reel-frame land">
-            <img src="assets/v2/ad-sony-xm5.jpg" alt="SONY WH-1000XM5 spec commercial poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-sony-xm5.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:42 · 16:9</span>
-              <span class="play-badge"><span>▶</span> Watch with sound</span>
+          <article class="piece" tabindex="0" data-slot="tall" data-ratio="tall" data-cat="dtc"
+            data-title="SOLIS — Sunrise Lamp"
+            data-meta="DTC · 0:38"
+            data-note="Cold pre-dawn alarm light shifting into a warm alabaster bedroom sunrise."
+            data-src="assets/v2/ad-solis-lamp.mp4"
+            data-poster="assets/v2/posters/solis-lamp.jpg"
+            data-refs="assets/v2/ref-solis-lamp.jpg">
+            <div class="frame is-tall">
+              <img src="assets/v2/posters/solis-lamp.jpg" alt="SOLIS Alabaster Sunrise Lamp campaign" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/v2/ad-solis-lamp.mp4"></video>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">Spec commercial · 16:9 &amp; 9:16 · English</p>
-            <h3>SONY WH-1000XM5 — For The Music.</h3>
-            <p>Urban chaos collapsing into pure acoustic silence via a frame-locked 16 kHz → 200 Hz ANC audio sweep, Vision3 halation and a 24 fps studio product orbit.</p>
-            <p class="tools">Muse 24fps · Psychoacoustic DSP (-14 LUFS) · OpenCV/FFmpeg</p>
-          </div>
-        </article>
-
-        <article class="reel-card wide sheen-card" data-cat="spec" data-cursor="▶ SCREEN"
-          data-scope="Brand Spec / Hero Commercial"
-          data-beats="0|5:00 AM Laces|Cold predawn room lock — exact runner, jacket &amp; volt shoes.|10|Rain Sprint|Wet downtown street push with native Muse breathing &amp; footsteps.|18|Puddle Slow-Mo|High-contrast puddle strike synced to sub-bass impact.|27|Sunrise Bridge|Golden hour bridge horizon &amp; crisp brand lockup."
-          data-src="assets/v2/ad-nike-5am.mp4"
-          data-poster="assets/v2/ad-nike-5am.jpg"
-          data-aspect="16:9"
-          data-tag="Spec commercial · 0:35 · 16:9 &amp; 9:16 · English"
-          data-title="NIKE — 5:00 AM."
-          data-desc="Unofficial performance spec commercial following one locked runner from a cold predawn apartment through a rain-slicked downtown sprint and slow-motion puddle strike to a golden sunrise bridge. Built with 4-layer sound design: Muse native wet-asphalt Foley, Google AI Studio expressive voice/breath cues, studio SFX and a beat-locked orchestral build."
-          data-tools="Still-first reference lock → Muse 24fps · AI Studio (Gemini 3.8 Flash TTS) · 4-layer broadcast mix">
-          <div class="reel-frame land">
-            <img src="assets/v2/ad-nike-5am.jpg" alt="NIKE 5:00 AM spec commercial poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-nike-5am.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:35 · 16:9</span>
-              <span class="play-badge"><span>▶</span> Watch with sound</span>
+            <div class="caption">
+              <h2>SOLIS — Sunrise Lamp</h2>
+              <span class="meta">DTC · 0:38</span>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">Spec commercial · 16:9 &amp; 9:16 · English</p>
-            <h3>NIKE — 5:00 AM.</h3>
-            <p>One locked runner from cold predawn laces through a wet downtown sprint and slow-motion puddle strike to golden bridge sunrise — built with 4-layer sound design.</p>
-            <p class="tools">Still-first lock → Muse 24fps · AI Studio (Bodi) · 4-layer mix</p>
-          </div>
-        </article>
+          </article>
 
-        <!-- ROW 2: LEICA M WIDE CINEMA SPEC + 2 FLAGSHIP ENGLISH DTC AI UGC (2 + 1 + 1 = 4 cols) -->
-        <article class="reel-card wide sheen-card" data-cat="spec" data-cursor="▶ SCREEN"
-          data-scope="Brand Spec / Hero Commercial"
-          data-beats="0|Golden Lisbon Alley|35mm honey-gold sunlight slicing across weathered stone &amp; drifting dust.|10|Shutter Click #1|Damped Leica cloth-shutter freezes the cafe espresso into Monochrom B&amp;W + pure silence.|20|Viewfinder Freeze|Locked portrait of Elena raising the rangefinder — decisive B&amp;W silver-gelatin hold.|27|Brass Macro Flare|Sculpted sunbeam glides across matte-black metal &amp; sapphire lens into obsidian end card."
-          data-src="assets/v2/ad-leica-m.mp4"
-          data-poster="assets/v2/ad-leica-m.jpg"
-          data-aspect="16:9"
-          data-tag="Spec commercial · 0:38 · 16:9 &amp; 9:16 · English"
-          data-title="LEICA M — Hold the Light."
-          data-desc="Unofficial heritage luxury spec commercial set in golden-hour Lisbon: warm 35mm street cinema punctuated by custom-synthesized damped mechanical cloth-shutter clicks that freeze live frames into crisp Leica Monochrom B&amp;W silver-gelatin photographs inside an instant museum-silence audio vacuum."
-          data-tools="Still-first camera &amp; cast lock → Muse 24fps · AI Studio (Jett) · Mechanical shutter DSP + felt piano/cello (-13.5 LUFS)">
-          <div class="reel-frame land">
-            <img src="assets/v2/ad-leica-m.jpg" alt="LEICA M Hold the Light spec commercial poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-leica-m.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:38 · 16:9</span>
-              <span class="play-badge"><span>▶</span> Watch with sound</span>
+          <!-- ROW 3: MONUMENTAL FEATURE FILM -->
+          <article class="piece" tabindex="0" data-slot="wide-full" data-ratio="wide" data-cat="film"
+            data-featured="true"
+            data-title="Sixteen Dawns"
+            data-meta="Short Film · 0:50"
+            data-note="Inside an orbital viewing bay, a solitary observer watches Earth's eclipsed horizon ignite into sunrise."
+            data-src="assets/v2/sixteen-dawns.mp4"
+            data-poster="assets/v2/posters/sixteen-dawns.jpg"
+            data-refs="assets/v2/ref-sixteen-dawns.jpg">
+            <div class="frame is-wide">
+              <img src="assets/v2/posters/sixteen-dawns.jpg" alt="Sixteen Dawns short film" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/v2/sixteen-dawns.mp4"></video>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">Spec commercial · 16:9 &amp; 9:16 · English</p>
-            <h3>LEICA M — Hold the Light.</h3>
-            <p>Golden-hour 35mm street cinema frozen into Leica Monochrom B&amp;W stills via frame-locked mechanical cloth-shutter clicks and instant museum silence.</p>
-            <p class="tools">Still-first lock → Muse 24fps · Shutter DSP (-13.5 LUFS) · Jett VO</p>
-          </div>
-        </article>
-
-        <article class="reel-card sheen-card" data-cat="ugc" data-cursor="▶ SCREEN"
-          data-scope="English DTC AI UGC"
-          data-beats="0|Cold Alarm Hook|Harsh 6 AM radar chime abruptly muted over cold blue-grey pre-dawn dread.|8|Sunrise Bloom|Locked frosted alabaster dome illuminates the bedroom in warm golden light.|19|Morning Relief|Relatable 30yo presenter in sunlit linen bedroom — candid voice &amp; Whisper captions.|27|Sunset Wind-Down|Warm amber dusk fade, phone-free reading, and clean editorial DTC end card."
-          data-src="assets/v2/ad-solis-lamp.mp4"
-          data-poster="assets/v2/ad-solis-lamp.jpg"
-          data-aspect="9:16"
-          data-tag="AI UGC concept ad · 0:38 · 9:16 · English"
-          data-title="SOLIS — Alabaster Sunrise Lamp"
-          data-desc="Direct-response English AI UGC for a fictional sleep-wellness hardware brand built around a zero-physics lighting arc: harsh cold blue smartphone alarm dread collapsing into a warm golden alabaster sunrise bloom, paired with a locked 30-year-old male creator, candid AI Studio voice, warm Rhodes bed and Whisper safe-zone captions."
-          data-tools="Character &amp; lamp reference lock → Muse 9:16 · AI Studio (Bodi) · Alarm hook + Rhodes DSP · Whisper captions">
-          <div class="reel-frame">
-            <img src="assets/v2/ad-solis-lamp.jpg" alt="SOLIS Alabaster Sunrise Lamp AI UGC poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-solis-lamp.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:38 · 9:16</span>
-              <span class="play-badge"><span>▶</span> Play</span>
+            <div class="caption">
+              <h2>Sixteen Dawns</h2>
+              <span class="meta">Short Film · 0:50</span>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">English AI UGC · Hardware</p>
-            <h3>SOLIS — Alabaster Sunrise Lamp</h3>
-            <p>Cold-blue alarm hook transforming into golden indoor sunrise — locked male creator, alabaster dome continuity, candid AI Studio voice &amp; Whisper captions.</p>
-            <p class="tools">Muse 9:16 · AI Studio (Bodi) · Alarm/Rhodes DSP · Whisper</p>
-          </div>
-        </article>
+          </article>
 
-        <article class="reel-card sheen-card" data-cat="ugc" data-cursor="▶ SCREEN"
-          data-scope="English DTC AI UGC"
-          data-beats="0|Sunlit Hook|Locked late-20s presenter in natural Japandi morning light.|7|Whisk ASMR L-Cut|Zero dead air — bamboo whisking audio enters 120ms before cut.|16|Iced Oat Pour|Tactile ceremonial matcha swirl &amp; glass clink Foley.|27|KOTO Tin CTA|Exact sage KOTO tin packshot framed inside safe zones."
-          data-src="assets/v2/ad-koto-matcha.mp4"
-          data-poster="assets/v2/ad-koto-matcha.jpg"
-          data-aspect="9:16"
-          data-tag="AI UGC concept ad · 0:34 · 9:16 · English"
-          data-title="KOTO — Ceremonial Uji Matcha"
-          data-desc="Direct-response English AI UGC set in a locked sunlit Japandi kitchen: natural late-20s presenter, tactile ASMR bamboo whisking and iced oat-milk pour, and candid AI Studio voice direction (natural sigh &amp; chuckle) with Whisper-timed safe-zone captions."
-          data-tools="Character &amp; product sheets → Muse 9:16 + native ASMR Foley · AI Studio (Lumi) · Whisper captions">
-          <div class="reel-frame">
-            <img src="assets/v2/ad-koto-matcha.jpg" alt="KOTO Ceremonial Uji Matcha AI UGC poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-koto-matcha.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:34 · 9:16</span>
-              <span class="play-badge"><span>▶</span> Play</span>
+          <!-- ROW 4: ASYMMETRIC CINEMA PAIR (REVERSED WEIGHT) -->
+          <article class="piece" tabindex="0" data-slot="wide-sm-l" data-ratio="wide" data-cat="commercial"
+            data-title="Nike — 5:00 AM"
+            data-meta="Commercial · 0:35"
+            data-note="One runner from rain-slicked predawn streets to a golden sunrise bridge."
+            data-src="assets/v2/ad-nike-5am.mp4"
+            data-poster="assets/v2/posters/nike-5am.jpg"
+            data-refs="assets/v2/ref-nike.jpg">
+            <div class="frame is-wide">
+              <img src="assets/v2/posters/nike-5am.jpg" alt="Nike 5:00 AM spec commercial" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/v2/ad-nike-5am.mp4"></video>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">English AI UGC · Food &amp; Bev</p>
-            <h3>KOTO — Ceremonial Uji Matcha</h3>
-            <p>Sunlit Japandi kitchen AI UGC with natural presenter continuity, tactile bamboo-whisk &amp; pour ASMR Foley, candid AI Studio voice and Whisper captions.</p>
-            <p class="tools">Muse 9:16 + native Foley · AI Studio (Lumi) · Whisper</p>
-          </div>
-        </article>
-
-        <!-- ROW 3: 2 ORIGINAL CINEMATIC AI SHORT FILMS (2 + 2 = 4 cols) -->
-        <article class="reel-card wide sheen-card" data-cat="film" data-cursor="▶ FILM"
-          data-scope="Original Short Film / Brand Film"
-          data-src="assets/v2/sixteen-dawns.mp4"
-          data-poster="assets/v2/sixteen-dawns.jpg"
-          data-aspect="16:9"
-          data-tag="Original AI short film · 0:50 · 2.39:1 IMAX Cinema"
-          data-title="SIXTEEN DAWNS"
-          data-desc="High inside a silent orbital viewing cupola where the sun rises sixteen times a day, a solitary observer watches Earth's shadowed eclipse limb ignite into golden dawn — discovering how fragile home looks when you can see all of it at once. Built still-first with 2 locked architectural &amp; character plates, 2.39:1 anamorphic framing, 48 Hz pressurized hull ambience, and a frame-locked IMAX solar-ignition sub-bass &amp; cello score."
-          data-beats="0|01 · Orbital Deck 04|Monumental dark titanium cupola glide overlooking Earth's cyclonic clouds in sapphire eclipse.|7|02 · Earthshine|Locked profile of Hana bathed in pale blue earthshine — quiet contemplative solitude.|15|03 · The Horizon|Symmetrical silhouette dwarfed by the curved ocean and storm bands before dawn.|21|04 · Solar Ignition|Pure 8-second theatrical sunrise crest synced to sub-bass riser &amp; radiant Dmaj9 cello bloom.|30|05 · Fragile Home|Saved camera push-in as molten gold floods Hana's eyes and resolves into golden cupola pull-back."
-          data-tools="2 locked 16:9 plates → Muse 24fps · AI Studio (Lumi) · IMAX sub-bass, bowed cello &amp; felt piano (-13.0 LUFS)">
-          <div class="reel-frame land">
-            <img src="assets/v2/sixteen-dawns.jpg" alt="SIXTEEN DAWNS sci-fi AI short film poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/sixteen-dawns.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:50 · 2.39:1</span>
-              <span class="play-badge"><span>▶</span> Watch short film</span>
+            <div class="caption">
+              <h2>Nike — 5:00 AM</h2>
+              <span class="meta">Commercial · 0:35</span>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">Original short film · 0:50 · Sci-Fi Cinema</p>
-            <h3>SIXTEEN DAWNS</h3>
-            <p>Inside a quiet orbital viewing bay where the sun rises sixteen times a day, a solitary observer watches Earth's shadowed limb ignite into golden dawn.</p>
-            <ul class="film-specs" aria-label="Short film production specs">
-              <li><b>Runtime</b><span>0 min 50 sec</span></li>
-              <li><b>Continuity</b><span>2 locked plates · 0 drift</span></li>
-              <li><b>Audio</b><span>48Hz hull · IMAX dawn score</span></li>
-            </ul>
-            <p class="tools">Still-first lock → Muse 24fps · Lumi VO · Theatrical mix (-13.0 LUFS)</p>
-          </div>
-        </article>
+          </article>
 
-        <article class="reel-card wide sheen-card" data-cat="film" data-cursor="▶ FILM"
-          data-scope="Original Short Film / Brand Film"
-          data-src="assets/v2/still-on.mp4"
-          data-poster="assets/v2/still-on.jpg"
-          data-aspect="16:9"
-          data-tag="Original AI short film · 1:36 · 16:9 · Cinema Master"
-          data-title="STILL ON"
-          data-desc="After coastal navigation goes fully automated, an elderly lighthouse keeper receives a final VHF radio notice ordering him to extinguish Beacon 07 at sunset. Watching an empty sea of fog, he leaves the warm amber lamp burning one last night — until a single distant light out in the dark blinks back. Built still-first with 3 locked reference anchors, restrained micro-acting, vintage VHF radio DSP, and broadcast-mastered cinema sound."
-          data-beats="0|01 · Beacon 07|Misty basalt cliff establishing shot — coastal wind &amp; distant D2 foghorn.|9|02 · Decommissioned|Vintage VHF marine radio DSP crackles inside the brass Fresnel lantern room.|32|03 · Living Lens|Macro glow of the antique crystal prism as Arthur decides to leave the light on.|56|04 · The Signal|Warm golden light flickers on rain-misted glass — a solitary light answers across the fog.|72|05 · Still On|Tear-bright close-up and rose-silver dawn finale as solo acoustic piano resolves."
-          data-tools="Story bible · 3 locked reference plates · 24 fps cinema motion · Google AI Studio voices · VHF radio DSP &amp; acoustic score">
-          <div class="reel-frame land">
-            <img src="assets/v2/still-on.jpg" alt="STILL ON cinematic AI short film poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/still-on.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">1:36 · 16:9</span>
-              <span class="play-badge"><span>▶</span> Watch short film</span>
+          <article class="piece" tabindex="0" data-slot="wide-lg-r" data-ratio="wide" data-cat="film"
+            data-title="Still On"
+            data-meta="Short Film · 1:36"
+            data-note="Ordered to extinguish an automated coastal beacon, a lighthouse keeper leaves the lamp burning one last night."
+            data-src="assets/v2/still-on.mp4"
+            data-poster="assets/v2/posters/still-on.jpg">
+            <div class="frame is-wide">
+              <img src="assets/v2/posters/still-on.jpg" alt="Still On short film" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/v2/still-on.mp4"></video>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">Original short film · 1:36 · 24 fps Drama</p>
-            <h3>STILL ON</h3>
-            <p>After navigation goes automated, an elderly lighthouse keeper leaves Coastal Beacon 07 burning one last night — until a solitary light answers back across the dark sea.</p>
-            <ul class="film-specs" aria-label="Short film production specs">
-              <li><b>Runtime</b><span>1 min 36 sec</span></li>
-              <li><b>Continuity</b><span>3 locked plates · 0 drift</span></li>
-              <li><b>Audio</b><span>VHF DSP · VO · acoustic score</span></li>
-            </ul>
-            <p class="tools">Story bible · Locked plates · 24 fps cinema · VHF DSP &amp; sound mix</p>
-          </div>
-        </article>
-
-        <!-- ROW 4: LUXURY SKINCARE AI UGC + 3 MUSEUM-GRADE 3D MEDICAL VISUALIZATIONS (1 + 1 + 1 + 1 = 4 cols) -->
-        <article class="reel-card sheen-card" data-cat="ugc" data-cursor="▶ SCREEN"
-          data-scope="English DTC AI UGC"
-          data-beats="0|Morning Barrier Hook|Cool pale morning bathroom light — candid skin-barrier confession with zero filter gloss.|5|Travertine Jar Reveal|Sunlit frosted sand jar &amp; walnut lid glide with tactile ceramic-on-stone Foley.|12|Dewy Calm Proof|Warm golden window light across authentic unretouched bare skin &amp; freckles.|26|Editorial End Card|Clean sunlit hero pull-back with VERA Ceramide Barrier Cream brand lockup."
-          data-src="assets/v2/ad-vera-skincare.mp4"
-          data-poster="assets/v2/ad-vera-skincare.jpg"
-          data-aspect="9:16"
-          data-tag="AI UGC concept ad · 0:32 · 9:16 · English"
-          data-title="VERA — Ceramide Barrier Cream"
-          data-desc="Direct-response English luxury skincare AI UGC crafted around authentic unretouched bare-skin texture, real pores and freckles, warm travertine morning light, zero liquid-physics artifacts, tactile ceramic Foley, warm Rhodes editorial bed and Whisper safe-zone captions."
-          data-tools="Creator &amp; jar reference lock → Muse 9:16 · AI Studio (Lumi) · Ceramic + Rhodes DSP (-13.6 LUFS) · Whisper">
-          <div class="reel-frame">
-            <img src="assets/v2/ad-vera-skincare.jpg" alt="VERA Ceramide Barrier Cream luxury skincare AI UGC poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/ad-vera-skincare.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:32 · 9:16</span>
-              <span class="play-badge"><span>▶</span> Play</span>
+            <div class="caption">
+              <h2>Still On</h2>
+              <span class="meta">Short Film · 1:36</span>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">English AI UGC · Skincare</p>
-            <h3>VERA — Ceramide Barrier Cream</h3>
-            <p>Sunlit travertine luxury skincare UGC with authentic bare-skin pores &amp; freckles, frosted jar continuity, ceramic Foley and Whisper captions.</p>
-            <p class="tools">Muse 9:16 · AI Studio (Lumi) · Ceramic/Rhodes DSP · Whisper</p>
-          </div>
-        </article>
+          </article>
 
-        <article class="reel-card sheen-card" data-cat="medical" data-cursor="▶ SCREEN"
-          data-scope="3D Medical &amp; Brand Visualization"
-          data-beats="0|01 · Epidermis|Macro surface skin pore &amp; translucent hydrating micro-droplet absorption.|3|02 · Dermis Matrix|Subsurface cross-section into interwoven Type I/III collagen bundles &amp; fibroblasts.|6|03 · Regeneration|Luminous golden cellular repair pulse rebuilding dermal elasticity from within."
-          data-src="assets/v2/med-skin-collagen.mp4"
-          data-poster="assets/v2/med-skin-collagen.jpg"
-          data-aspect="9:16"
-          data-tag="3D Medical Visual · 0:10 · 9:16 · Dermatology"
-          data-title="Epidermis &amp; Collagen Matrix"
-          data-desc="Anatomically grounded 10-second dermatological macro visualization moving seamlessly from realistic surface skin pores and micro-absorption down into interwoven dermis collagen fibers, fibroblasts, and golden cellular regeneration — built for skincare &amp; med-tech brands."
-          data-tools="Still-first anatomical lock → Muse 9:16 · Clinical HUD callouts · AI Studio VO · Bio-acoustic DSP (-14 LUFS)">
-          <div class="reel-frame">
-            <img src="assets/v2/med-skin-collagen.jpg" alt="Epidermis and Collagen Matrix 3D medical visualization poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/med-skin-collagen.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:10 · 3D MED</span>
-              <span class="play-badge"><span>▶</span> Play</span>
+          <!-- ROW 5: 3D BIOMEDICAL TRIPTYCH -->
+          <article class="piece" tabindex="0" data-slot="tall" data-ratio="tall" data-cat="medical"
+            data-title="Epidermis &amp; Collagen"
+            data-meta="3D Medical · 0:10"
+            data-note="Dermatological macro dive from surface absorption into dermal collagen regeneration."
+            data-src="assets/v2/med-skin-collagen.mp4"
+            data-poster="assets/v2/posters/med-skin-collagen.jpg">
+            <div class="frame is-tall">
+              <img src="assets/v2/posters/med-skin-collagen.jpg" alt="Epidermis and Collagen 3D medical visual" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/v2/med-skin-collagen.mp4"></video>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">3D Medical · Dermatology</p>
-            <h3>Epidermis &amp; Collagen Matrix</h3>
-            <p>Macro pore absorption diving seamlessly into Type I/III collagen bundles, fibroblasts and luminous cellular repair with clinical HUD callouts.</p>
-            <p class="tools">Anatomical lock → Muse 9:16 · HUD overlays · -14 LUFS</p>
-          </div>
-        </article>
-
-        <article class="reel-card sheen-card" data-cat="medical" data-cursor="▶ SCREEN"
-          data-scope="3D Medical &amp; Brand Visualization"
-          data-beats="0|01 · Myocardium|Subsurface beating myocardium &amp; coronary epicardial vessels synced to systolic pulse.|3|02 · Cardiac Valves|Internal chamber view of chordae tendineae &amp; pressure-driven valve leaflets opening.|7|03 · Arterial Flow|Oxygen-rich erythrocyte stream surging smoothly down arterial lumen."
-          data-src="assets/v2/med-heart-valves.mp4"
-          data-poster="assets/v2/med-heart-valves.jpg"
-          data-aspect="9:16"
-          data-tag="3D Medical Visual · 0:10 · 9:16 · Cardiology"
-          data-title="Cardiac Valves &amp; Arterial Flow"
-          data-desc="High-precision 10-second cardiovascular visualization tracking ventricular contraction, delicate chordae tendineae valve mechanics, and oxygenated red blood cell arterial flow — paired with systolic lub-dub sub-pulse sound design and clean telemetry callouts."
-          data-tools="Still-first cardiac lock → Muse 9:16 · Clinical telemetry HUD · Jett VO · Systolic DSP (-14 LUFS)">
-          <div class="reel-frame">
-            <img src="assets/v2/med-heart-valves.jpg" alt="Cardiac Valves and Arterial Flow 3D medical visualization poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/med-heart-valves.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:10 · 3D MED</span>
-              <span class="play-badge"><span>▶</span> Play</span>
+            <div class="caption">
+              <h2>Epidermis &amp; Collagen</h2>
+              <span class="meta">3D Medical · 0:10</span>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">3D Medical · Cardiology</p>
-            <h3>Cardiac Valves &amp; Arterial Flow</h3>
-            <p>Ventricular systole, chordae tendineae valve leaflets and oxygenated arterial circulation synced to subtle systolic sound design.</p>
-            <p class="tools">Cardiac lock → Muse 9:16 · Jett VO · Systolic DSP</p>
-          </div>
-        </article>
+          </article>
 
-        <article class="reel-card sheen-card" data-cat="medical" data-cursor="▶ SCREEN"
-          data-scope="3D Medical &amp; Brand Visualization"
-          data-beats="0|01 · Micro-Channeling|Controlled dermal micro-needling penetrating cleanly past the epidermis.|4|02 · Healing Cascade|Subsurface growth-factor luminescence activating dormant fibroblast networks.|7|03 · Remodeling|Fresh collagen cross-linking rebuilding firmer, smoother dermal tissue."
-          data-src="assets/v2/med-micro-healing.mp4"
-          data-poster="assets/v2/med-micro-healing.jpg"
-          data-aspect="9:16"
-          data-tag="3D Medical Visual · 0:10 · 9:16 · Med-Spa &amp; Clinical"
-          data-title="Micro-Channeling &amp; Dermal Repair"
-          data-desc="Clinical-grade 10-second aesthetic dermatology animation demonstrating controlled micro-channel penetration, fibroblast healing-cascade activation, and fresh dermal collagen remodeling — ideal for med-spas, aesthetic clinics, and clinical device brands."
-          data-tools="Anatomical layer lock → Muse 9:16 · Clinical callouts · Jett VO · Subsurface bloom DSP (-14 LUFS)">
-          <div class="reel-frame">
-            <img src="assets/v2/med-micro-healing.jpg" alt="Micro-Channeling and Dermal Repair 3D medical visualization poster" loading="lazy">
-            <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/med-micro-healing.mp4"></video>
-            <div class="frame-hud">
-              <span class="dur-badge">0:10 · 3D MED</span>
-              <span class="play-badge"><span>▶</span> Play</span>
+          <article class="piece" tabindex="0" data-slot="tall-mid" data-ratio="tall" data-cat="medical"
+            data-title="Cardiac Valves &amp; Flow"
+            data-meta="3D Medical · 0:10"
+            data-note="Anatomical study of myocardial contraction, valve mechanics, and arterial circulation."
+            data-src="assets/v2/med-heart-valves.mp4"
+            data-poster="assets/v2/posters/med-heart-valves.jpg">
+            <div class="frame is-tall">
+              <img src="assets/v2/posters/med-heart-valves.jpg" alt="Cardiac Valves and Arterial Flow 3D medical visual" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/v2/med-heart-valves.mp4"></video>
             </div>
-          </div>
-          <div class="reel-meta">
-            <p class="tag">3D Medical · Clinical Aesthetic</p>
-            <h3>Micro-Channeling &amp; Dermal Repair</h3>
-            <p>Controlled epidermal micro-channels triggering the fibroblast healing cascade and dermal collagen remodeling for clinical &amp; aesthetic brands.</p>
-            <p class="tools">Clinical layer lock → Muse 9:16 · Jett VO · -14 LUFS</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="also">
-        <p>Explore all 4 automated channel libraries below (<a href="#channels">20 live clips across 4 channels ↓</a>) — or jump straight to <a href="https://www.youtube.com/@viceclipped/shorts" target="_blank" rel="noopener">Vice Clipped</a>, <a href="https://www.youtube.com/@PuroVicioClips/shorts" target="_blank" rel="noopener">Puro Vicio</a>, <a href="https://www.youtube.com/channel/UC_LgUtUK7nIIuXVUHk_-aig" target="_blank" rel="noopener">ChoiceBlox</a> and <a href="https://www.youtube.com/channel/UCiZzHBTqQbxABcF0dCvZ_dA" target="_blank" rel="noopener">Behind the Verse</a>.</p>
-      </div>
-    </section>
-
-    <!-- 02B — AUTOMATED BULK CHANNEL ENGINES (4 LIVE CHANNELS · 5 CLIPS EACH) -->
-    <section class="channels" id="channels">
-      <div class="section-head split-head">
-        <div>
-          <p class="kicker">02B — Automated Bulk Content Engines · 4 Live Channels</p>
-          <h2>Automated pipelines that edit, score &amp; ship <em>at daily scale.</em></h2>
-        </div>
-        <p class="head-note">Beyond bespoke brand spots, GIL.STUDIO runs four autonomous multi-channel production systems — turning raw streams, Blender 3D scenes, and 4K scripture scripts into retention-edited Shorts with auto-silence cuts, meme SFX, freeze-zoom beats, animated emojis, and Whisper pop-captions.</p>
-      </div>
-
-      <!-- Automated Bulk Theme Capability Strip -->
-      <div class="auto-strip" aria-label="Automated production capabilities">
-        <div class="auto-pill sheen-card">
-          <b>01 · RETENTION V2</b>
-          <span>Auto-silence trimming, dynamic punch-zooms, top progress bars &amp; Whisper pop-captions</span>
-        </div>
-        <div class="auto-pill sheen-card">
-          <b>02 · MEME SFX &amp; EMOJI BEATS</b>
-          <span>B&amp;W/red shutter freeze-zooms, beat-synced comedy SFX &amp; animated emoji reactions</span>
-        </div>
-        <div class="auto-pill sheen-card">
-          <b>03 · BLENDER 5.3 3D</b>
-          <span>Scripted Roblox worlds, projected chat bubbles, rank-ladder HUDs &amp; cast AI voices</span>
-        </div>
-        <div class="auto-pill sheen-card">
-          <b>04 · 4K BOILING-INK ATLAS</b>
-          <span>Automated HTML/Canvas stage animation with bilingual EN &amp; Taglish audio tracks</span>
-        </div>
-      </div>
-
-      <!-- Channel Filter Tabs -->
-      <div class="ch-filters" role="group" aria-label="Filter automated channels">
-        <button type="button" class="on" data-ch-filter="all" aria-pressed="true">All 4 Channels <i>20</i></button>
-        <button type="button" data-ch-filter="viceclipped" aria-pressed="false">Vice Clipped <i>5</i></button>
-        <button type="button" data-ch-filter="purovicio" aria-pressed="false">Puro Vicio <i>5</i></button>
-        <button type="button" data-ch-filter="choiceblox" aria-pressed="false">ChoiceBlox <i>5</i></button>
-        <button type="button" data-ch-filter="btv" aria-pressed="false">Behind the Verse <i>5</i></button>
-      </div>
-
-      <div class="channel-decks">
-        <!-- CHANNEL 01: VICE CLIPPED -->
-        <div class="channel-deck sheen-card" data-channel="viceclipped">
-          <div class="channel-head">
-            <div class="ch-id">
-              <div class="ch-badge-row">
-                <span class="ch-dot vc" aria-hidden="true"></span>
-                <span class="ch-kicker">CHANNEL 01 · AUTOMATED RETENTION &amp; MEME ENGINE</span>
-                <span class="ch-count">5 CLIPS</span>
-              </div>
-              <h3>Vice Clipped <span>@viceclipped</span></h3>
-              <p>High-retention English gaming &amp; GTA 6 stream cuts powered by automated facecam stacking, silence trimming, B&amp;W/red shutter freeze-zooms, smart meme SFX (<code>bo_womp</code>, <code>bonk</code>, <code>bruh</code>) and animated emoji reaction beats.</p>
+            <div class="caption">
+              <h2>Cardiac Valves &amp; Flow</h2>
+              <span class="meta">3D Medical · 0:10</span>
             </div>
-            <div class="ch-links">
-              <a class="ch-btn primary" href="https://www.youtube.com/@viceclipped/shorts" target="_blank" rel="noopener">YouTube @viceclipped ↗</a>
-              <a class="ch-btn ghost" href="https://www.tiktok.com/@viceclips953" target="_blank" rel="noopener">TikTok @viceclips953 ↗</a>
+          </article>
+
+          <article class="piece" tabindex="0" data-slot="tall" data-ratio="tall" data-cat="medical"
+            data-title="Micro-Channeling Repair"
+            data-meta="3D Medical · 0:10"
+            data-note="Clinical visualization of dermal micro-channeling and collagen remodeling."
+            data-src="assets/v2/med-micro-healing.mp4"
+            data-poster="assets/v2/posters/med-micro-healing.jpg">
+            <div class="frame is-tall">
+              <img src="assets/v2/posters/med-micro-healing.jpg" alt="Micro-Channeling Dermal Repair 3D medical visual" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/v2/med-micro-healing.mp4"></video>
             </div>
-          </div>
-
-          <div class="channel-grid">
-            <article class="reel-card channel-clip sheen-card" data-channel="viceclipped" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-channel-url="https://www.youtube.com/@viceclipped/shorts"
-              data-channel-label="Vice Clipped YT"
-              data-src="assets/channels/vc-foltyn-donnie.mp4"
-              data-poster="assets/channels/vc-foltyn-donnie.jpg"
-              data-aspect="9:16"
-              data-tag="Vice Clipped · 0:26 · 9.3K+ Views · Meme SFX"
-              data-title="He Trusted a GTA 6 NPC With $2,800 (@FoltynFamily)"
-              data-desc="Automated 60fps stacked edit that pulled 8.3K TikTok + 1K+ YouTube views: precision jump cuts, B&amp;W shutter freeze-zoom ('BRO REALLY GOT SCAMMED'), bo_womp + cash-register + huh meme SFX, animated emoji beats and pop captions."
-              data-tools="render_clip.py · 60fps stack · B&amp;W freeze-zoom · Meme SFX + animated emoji">
-              <div class="reel-frame">
-                <img src="assets/channels/vc-foltyn-donnie.jpg" alt="Foltyn GTA 6 Donnie Scam automated clip poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/vc-foltyn-donnie.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:26 · 9.3K+</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">MEME SFX · B&amp;W FREEZE</p>
-                <h3>Trusted a GTA 6 NPC With $2,800</h3>
-                <p>Automated B&amp;W shutter freeze-zoom, <code>bo_womp</code> &amp; <code>cash_register</code> SFX, animated emoji beats — 9.3K+ views.</p>
-                <div class="clip-foot">
-                  <span class="tools">@FoltynFamily · 60fps stack</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="viceclipped" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-channel-url="https://www.youtube.com/@viceclipped/shorts"
-              data-channel-label="Vice Clipped YT"
-              data-src="assets/channels/vc-speed-hulk.mp4"
-              data-poster="assets/channels/vc-speed-hulk.jpg"
-              data-aspect="9:16"
-              data-tag="Vice Clipped · 0:21 · Automated Meme Edit"
-              data-title="IShowSpeed Tried To Hug Red Hulk in GTA 6"
-              data-desc="Code-rendered 60fps facecam stack with automated Whisper word-fix dictionary, mid-clip disbelief emoji popups, awkward/bonk SFX hits and a B&amp;W freeze-zoom punchline ('THOUGHT THEY WERE BROS') paired to a bruh SFX drop."
-              data-tools="render_clip.py · Freeze-beat DSP · Animated emoji + meme popups · 60fps">
-              <div class="reel-frame">
-                <img src="assets/channels/vc-speed-hulk.jpg" alt="IShowSpeed Red Hulk GTA 6 automated meme clip poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/vc-speed-hulk.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:21 · MEME</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">ANIMATED EMOJI · SFX</p>
-                <h3>Speed Tried To Hug Red Hulk</h3>
-                <p>B&amp;W freeze-zoom punchline, <code>awkward</code> / <code>bonk</code> / <code>bruh</code> SFX hits and animated emoji popups.</p>
-                <div class="clip-foot">
-                  <span class="tools">@IShowSpeed · 60fps stack</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="viceclipped" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-channel-url="https://www.youtube.com/@viceclipped/shorts"
-              data-channel-label="Vice Clipped YT"
-              data-src="assets/channels/vc-arthur-doomed.mp4"
-              data-poster="assets/channels/vc-arthur-doomed.jpg"
-              data-aspect="9:16"
-              data-tag="Vice Clipped · 0:19 · Freeze-Zoom + Wasted"
-              data-title="Bro Actually Doomed Himself in GTA 6 (@arthurtvlive)"
-              data-desc="Automated comedy escalation edit featuring bonk &amp; alert SFX cues, animated reaction emojis, timed popup banners ('BRO IS DOOMED FR'), a B&amp;W shutter freeze-zoom and a classic GTA Wasted payoff cut."
-              data-tools="render_clip.py · B&amp;W + Wasted freeze · Meme SFX + Whisper captions">
-              <div class="reel-frame">
-                <img src="assets/channels/vc-arthur-doomed.jpg" alt="ArthurTV Doomed Car GTA 6 clip poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/vc-arthur-doomed.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:19 · WASTED</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">WASTED FREEZE · POPUPS</p>
-                <h3>Bro Doomed Himself in GTA 6</h3>
-                <p><code>bonk</code> &amp; <code>alert</code> comedy cues, timed popups, B&amp;W zoom freeze and GTA Wasted payoff.</p>
-                <div class="clip-foot">
-                  <span class="tools">@arthurtvlive · Auto-stack</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="viceclipped" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-channel-url="https://www.youtube.com/@viceclipped/shorts"
-              data-channel-label="Vice Clipped YT"
-              data-src="assets/channels/vc-foltyn-bear.mp4"
-              data-poster="assets/channels/vc-foltyn-bear.jpg"
-              data-aspect="9:16"
-              data-tag="Vice Clipped · 0:13 · Red Freeze-Beat"
-              data-title="They Freed a Polar Bear in GTA 6 (@FoltynFamily)"
-              data-desc="Rapid 13-second retention cut: frame-0 alert chime, disbelief emoji beat, crimson red-zoom freeze beat ('HE SAID ANY SUDDEN MOVES') synced to aw_hell_nah SFX and zero-dead-air jump cuts."
-              data-tools="render_clip.py · Red freeze-zoom · Meme SFX + animated emoji">
-              <div class="reel-frame">
-                <img src="assets/channels/vc-foltyn-bear.jpg" alt="Foltyn Polar Bear GTA 6 clip poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/vc-foltyn-bear.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:13 · 60FPS</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">RED ZOOM · 13S CUT</p>
-                <h3>Freed a Polar Bear in GTA 6</h3>
-                <p>Crimson freeze-zoom beat, <code>aw_hell_nah</code> &amp; <code>huh</code> SFX, animated emoji and rapid jump cuts.</p>
-                <div class="clip-foot">
-                  <span class="tools">@FoltynFamily · Fast cut</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="viceclipped" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-yt-url="https://youtu.be/W4V6bZYHqQ4"
-              data-channel-url="https://www.youtube.com/@viceclipped/shorts"
-              data-channel-label="Vice Clipped YT"
-              data-src="assets/channels/vc-mikkaa-boat.mp4"
-              data-poster="assets/channels/vc-mikkaa-boat.jpg"
-              data-aspect="9:16"
-              data-tag="Vice Clipped · 0:24 · Live on YouTube"
-              data-title="Watch the Pink Boat in Vice City Bay (@missmikkaa)"
-              data-desc="Built with our Retention v2 automated pipeline: leading &amp; interior silence auto-trimmed, dynamic gameplay/facecam zooms, smart cut whooshes + payoff riser &amp; boom SFX, animated context cards and pop captions."
-              data-tools="Retention v2 · Auto-silence trim · Smart riser/boom SFX · Live on YT">
-              <div class="reel-frame">
-                <img src="assets/channels/vc-mikkaa-boat.jpg" alt="MissMikkaa Vice City Bay Pink Boat clip poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/vc-mikkaa-boat.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:24 · LIVE YT</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">RETENTION V2 · SMART SFX</p>
-                <h3>Watch the Pink Boat in Vice City</h3>
-                <p>Auto-silence trim, dynamic zooms, smart riser+boom SFX and pop captions — live on YouTube.</p>
-                <div class="clip-foot">
-                  <span class="tools">@missmikkaa · Retention v2</span>
-                  <a class="clip-yt-link" href="https://youtu.be/W4V6bZYHqQ4" target="_blank" rel="noopener">YouTube ↗</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- CHANNEL 02: PURO VICIO -->
-        <div class="channel-deck sheen-card" data-channel="purovicio">
-          <div class="channel-head">
-            <div class="ch-id">
-              <div class="ch-badge-row">
-                <span class="ch-dot pv" aria-hidden="true"></span>
-                <span class="ch-kicker">CHANNEL 02 · SPANISH GTA 6 AUTOMATED ENGINE</span>
-                <span class="ch-count">5 CLIPS</span>
-              </div>
-              <h3>Puro Vicio <span>@PuroVicioClips</span></h3>
-              <p>Spanish-language GTA 6 automated storytelling &amp; streamer clipping engine: split-screen era comparisons, reticle zoom callouts, green verdict stamps, AI Studio voiceovers and Retention v2 streamer stacks.</p>
+            <div class="caption">
+              <h2>Micro-Channeling Repair</h2>
+              <span class="meta">3D Medical · 0:10</span>
             </div>
-            <div class="ch-links">
-              <a class="ch-btn primary" href="https://www.youtube.com/@PuroVicioClips/shorts" target="_blank" rel="noopener">YouTube @PuroVicioClips ↗</a>
-            </div>
-          </div>
-
-          <div class="channel-grid">
-            <article class="reel-card channel-clip sheen-card" data-channel="purovicio" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-yt-url="https://youtu.be/sadEVHFH2ho"
-              data-channel-url="https://www.youtube.com/@PuroVicioClips/shorts"
-              data-channel-label="Puro Vicio YT"
-              data-src="assets/channels/pv-rubius-avioneta.mp4"
-              data-poster="assets/channels/pv-rubius-avioneta.jpg"
-              data-aspect="9:16"
-              data-tag="Puro Vicio · 0:17 · Spanish · Live on YouTube"
-              data-title="Rubius Landed a Plane on Leonida Beach"
-              data-desc="Spanish Retention v2 streamer clip: auto-trimmed dead air, dynamic zoom punches on explosion chaos, smart whoosh &amp; payoff boom SFX, gold accent progress bar and Spanish Whisper pop-captions."
-              data-tools="Retention v2 · Spanish Whisper · Smart SFX · Live on YT">
-              <div class="reel-frame">
-                <img src="assets/channels/pv-rubius-avioneta.jpg" alt="Rubius Leonida beach plane crash clip poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/pv-rubius-avioneta.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:17 · LIVE YT</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">RETENTION V2 · ESPAÑOL</p>
-                <h3>Rubius Landed on Leonida Beach</h3>
-                <p>Auto-silence cut, dynamic explosion zoom, smart SFX &amp; gold pop-captions — live on YouTube.</p>
-                <div class="clip-foot">
-                  <span class="tools">@rubius · Spanish Stack</span>
-                  <a class="clip-yt-link" href="https://youtu.be/sadEVHFH2ho" target="_blank" rel="noopener">YouTube ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="purovicio" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-channel-url="https://www.youtube.com/@PuroVicioClips/shorts"
-              data-channel-label="Puro Vicio YT"
-              data-src="assets/channels/pv-22-anos-gta.mp4"
-              data-poster="assets/channels/pv-22-anos-gta.jpg"
-              data-aspect="9:16"
-              data-tag="Puro Vicio · 0:21 · Automated Split-Compare"
-              data-title="22 Years of GTA in 20 Seconds (San Andreas → PS5 Pro)"
-              data-desc="Automated Puro Vicio v2 historical-parallel episode: dynamic VS split-screen comparing 2004 PS2 San Andreas and 2013 GTA V directly against live 60fps PS5 Pro GTA 6 driving with AI Studio Enzo narration."
-              data-tools="purovicio_v2 story engine · Split compare · AI Studio (Enzo) · ASS captions">
-              <div class="reel-frame">
-                <img src="assets/channels/pv-22-anos-gta.jpg" alt="22 Years of GTA split comparison poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/pv-22-anos-gta.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:21 · SPLIT</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">SPLIT COMPARE · ENZO VO</p>
-                <h3>22 Years of GTA in 20 Seconds</h3>
-                <p>Automated VS split-screen from 2004 San Andreas to live 60fps PS5 Pro GTA 6 with Enzo VO.</p>
-                <div class="clip-foot">
-                  <span class="tools">story_engine.py · Era compare</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="purovicio" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-channel-url="https://www.youtube.com/@PuroVicioClips/shorts"
-              data-channel-label="Puro Vicio YT"
-              data-src="assets/channels/pv-carrito-mito.mp4"
-              data-poster="assets/channels/pv-carrito-mito.jpg"
-              data-aspect="9:16"
-              data-tag="Puro Vicio · 0:20 · Automated Myth Audit"
-              data-title="Can a Shopping Cart Knock Out a Cop in GTA 6?"
-              data-desc="Automated myth-debunk build: opens on live gameplay proof, locks an animated target-reticle zoom callout on Euphoria ragdoll physics, splits into an evidence plate and stamps 'MITO CONFIRMADO'."
-              data-tools="purovicio_v2 · Target reticle zoom · Verdict stamp · Beat SFX">
-              <div class="reel-frame">
-                <img src="assets/channels/pv-carrito-mito.jpg" alt="GTA 6 Shopping Cart myth test poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/pv-carrito-mito.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:20 · MYTH</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">RETICLE CALLOUT · VERDICT</p>
-                <h3>Shopping Cart vs. GTA 6 Cop</h3>
-                <p>Animated target reticle zoom, split proof and green <code>MITO CONFIRMADO</code> verdict stamp.</p>
-                <div class="clip-foot">
-                  <span class="tools">story_engine.py · Myth debunk</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="purovicio" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-channel-url="https://www.youtube.com/@PuroVicioClips/shorts"
-              data-channel-label="Puro Vicio YT"
-              data-src="assets/channels/pv-tobillo-lucia.mp4"
-              data-poster="assets/channels/pv-tobillo-lucia.jpg"
-              data-aspect="9:16"
-              data-tag="Puro Vicio · 0:19 · Mystery Loop"
-              data-title="The Secret Detail on Lucia's Ankle in GTA 6"
-              data-desc="Frame-accurate trailer mystery breakdown: zoom-callout magnifies the 1-second blinking red GPS ankle monitor, linking Lucia's parole release to classic Rockstar bridge-lock progression in a seamless loop."
-              data-tools="purovicio_v2 · Zoom callout · Evidence plate · Seamless loop">
-              <div class="reel-frame">
-                <img src="assets/channels/pv-tobillo-lucia.jpg" alt="Lucia ankle monitor GTA 6 secret clip poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/pv-tobillo-lucia.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:19 · CLUE</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">ZOOM CLUE · LOOP</p>
-                <h3>Secret on Lucia's Ankle in GTA 6</h3>
-                <p>Magnified 1-second ankle monitor clue, evidence plate and seamless rewatch narrative loop.</p>
-                <div class="clip-foot">
-                  <span class="tools">story_engine.py · Mystery cut</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="purovicio" data-cursor="▶ SCREEN"
-              data-scope="Short-Form Paid Social Editing"
-              data-channel-url="https://www.youtube.com/@PuroVicioClips/shorts"
-              data-channel-label="Puro Vicio YT"
-              data-src="assets/channels/pv-top5-fisica.mp4"
-              data-poster="assets/channels/pv-top5-fisica.jpg"
-              data-aspect="9:16"
-              data-tag="Puro Vicio · 0:34 · Automated Rank HUD"
-              data-title="Top 5 GTA 6 Physics Details Nobody Believed"
-              data-desc="Automated 5-to-1 rank-ladder countdown highlighting verified Vice City world-simulation details — ending on interactive PS5 Pro live gas-station gameplay with custom SFX risers."
-              data-tools="purovicio_v2 · Rank-ladder HUD · Gameplay proof · Enzo VO">
-              <div class="reel-frame">
-                <img src="assets/channels/pv-top5-fisica.jpg" alt="Top 5 GTA 6 Physics Details poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/pv-top5-fisica.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:34 · TOP 5</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">RANK LADDER · 5 TO 1</p>
-                <h3>Top 5 GTA 6 Physics Details</h3>
-                <p>Automated 5-to-1 rank-ladder HUD countdown ending on live interactive PS5 Pro gameplay.</p>
-                <div class="clip-foot">
-                  <span class="tools">story_engine.py · Rank HUD</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- CHANNEL 03: CHOICEBLOX -->
-        <div class="channel-deck sheen-card" data-channel="choiceblox">
-          <div class="channel-head">
-            <div class="ch-id">
-              <div class="ch-badge-row">
-                <span class="ch-dot cb" aria-hidden="true"></span>
-                <span class="ch-kicker">CHANNEL 03 · BLENDER 5.3 EEVEE 3D FACTORY</span>
-                <span class="ch-count">5 CLIPS</span>
-              </div>
-              <h3>ChoiceBlox <span>Blender 3D · Roblox Shorts</span></h3>
-              <p>Code-driven Blender 5.3 EEVEE 3D animation factory: automated camera choreography, projected 3D bubble chat &amp; nametags, full-cast Chatterbox AI character voices, rank-ladder HUDs and 15+ comedy/Foley SFX cues per Short.</p>
-            </div>
-            <div class="ch-links">
-              <a class="ch-btn primary" href="https://www.youtube.com/channel/UC_LgUtUK7nIIuXVUHk_-aig" target="_blank" rel="noopener">YouTube @ChoiceBlox ↗</a>
-            </div>
-          </div>
-
-          <div class="channel-grid">
-            <article class="reel-card channel-clip sheen-card" data-channel="choiceblox" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-yt-url="https://youtu.be/HOFDWAQSdjc"
-              data-channel-url="https://www.youtube.com/channel/UC_LgUtUK7nIIuXVUHk_-aig"
-              data-channel-label="ChoiceBlox YT"
-              data-src="assets/channels/cb-ep011-lagmaster.mp4"
-              data-poster="assets/channels/cb-ep011-lagmaster.jpg"
-              data-aspect="9:16"
-              data-tag="ChoiceBlox · 1:15 · Blender 5.3 · Live on YouTube"
-              data-title="LagMaster — His Username Came True"
-              data-desc="Daylight Blender 5.3 EEVEE obby race where 'LagMaster' freezes mid-air at 9999 ms ping — featuring choppy body/lip lag gags, rubber-band snapbacks, voiced Chatterbox cast and original score."
-              data-tools="Blender 5.3 EEVEE · Chatterbox CUDA cast · 9999ms lag gags · Live on YT">
-              <div class="reel-frame">
-                <img src="assets/channels/cb-ep011-lagmaster.jpg" alt="ChoiceBlox EP011 LagMaster Blender 3D poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/cb-ep011-lagmaster.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">1:15 · LIVE YT</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">BLENDER 3D · LAG GAGS</p>
-                <h3>LagMaster — Username Came True</h3>
-                <p>9999 ms ping badge, choppy lag-animation gags, cast AI voices &amp; obby twist — live on YouTube.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP011 · Blender 5.3 EEVEE</span>
-                  <a class="clip-yt-link" href="https://youtu.be/HOFDWAQSdjc" target="_blank" rel="noopener">YouTube ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="choiceblox" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-yt-url="https://youtube.com/shorts/nFVvWnIRd5k"
-              data-channel-url="https://www.youtube.com/channel/UC_LgUtUK7nIIuXVUHk_-aig"
-              data-channel-label="ChoiceBlox YT"
-              data-src="assets/v2/choiceblox-ep010.mp4"
-              data-poster="assets/v2/choiceblox-ep010.jpg"
-              data-aspect="9:16"
-              data-tag="ChoiceBlox · 1:23 · Blender 5.3 · Live on YouTube"
-              data-title="CoolGuy — Your Username Comes True"
-              data-desc="High-energy lava-sprint opener on a Roblox server where usernames come literally true — built in Blender 5.3 EEVEE with projected 3D bubble chat, frost hero nametag and original score."
-              data-tools="Blender 5.3 EEVEE · Projected chat/nametags · Chatterbox voices · Live on YT">
-              <div class="reel-frame">
-                <img src="assets/v2/choiceblox-ep010.jpg" alt="ChoiceBlox EP010 CoolGuy Blender 3D poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/choiceblox-ep010.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">1:23 · LIVE YT</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">BLENDER 3D · SERIES #1</p>
-                <h3>CoolGuy — Username Comes True</h3>
-                <p>Lava-sprint hook, projected 3D bubble chat and voiced cast storytelling — live on YouTube.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP010 · Blender 5.3 EEVEE</span>
-                  <a class="clip-yt-link" href="https://youtube.com/shorts/nFVvWnIRd5k" target="_blank" rel="noopener">YouTube ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="choiceblox" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-yt-url="https://youtube.com/shorts/WeARR389EZg"
-              data-channel-url="https://www.youtube.com/channel/UC_LgUtUK7nIIuXVUHk_-aig"
-              data-channel-label="ChoiceBlox YT"
-              data-src="assets/channels/cb-ep009-shopkeeper.mp4"
-              data-poster="assets/channels/cb-ep009-shopkeeper.jpg"
-              data-aspect="9:16"
-              data-tag="ChoiceBlox · 0:42 · Blender 5.3 · Live on YouTube"
-              data-title="What the Roblox Shopkeeper Does After Hours"
-              data-desc="Cozy midnight workshop mystery featuring golden forge up-glow, custom 3D eyelid wink rigging, 4-actor Chatterbox voices and broadcast -14 LUFS Foley SFX."
-              data-tools="Blender 5.3 EEVEE · 3D eyelid wink · 4-actor voice + Foley · Live on YT">
-              <div class="reel-frame">
-                <img src="assets/channels/cb-ep009-shopkeeper.jpg" alt="ChoiceBlox EP009 Shopkeeper After Hours poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/cb-ep009-shopkeeper.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:42 · LIVE YT</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">3D RIGGING · 4-ACTOR VO</p>
-                <h3>Shopkeeper After Everyone Logs Off</h3>
-                <p>Cozy midnight workshop, 3D eyelid wink animation &amp; 4-actor Foley mix — live on YouTube.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP009 · Cozy Workshop</span>
-                  <a class="clip-yt-link" href="https://youtube.com/shorts/WeARR389EZg" target="_blank" rel="noopener">YouTube ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="choiceblox" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-yt-url="https://youtube.com/shorts/-fC_R0MX9UM"
-              data-channel-url="https://www.youtube.com/channel/UC_LgUtUK7nIIuXVUHk_-aig"
-              data-channel-label="ChoiceBlox YT"
-              data-src="assets/channels/cb-ep008-top5-traps.mp4"
-              data-poster="assets/channels/cb-ep008-top5-traps.jpg"
-              data-aspect="9:16"
-              data-tag="ChoiceBlox · 0:45 · Rank Ladder · Live on YouTube"
-              data-title="Ranking the 5 Sneakiest Roblox Traps"
-              data-desc="Automated Pillar-F ranking format in Blender 5.3 EEVEE with an animated Python rank-ladder HUD, harmonic reveal chimes, full-cast Chatterbox voices and a duck-drop comedy #1 reveal."
-              data-tools="Blender 5.3 · rank_ladder HUD · Harmonic chimes · Live on YT">
-              <div class="reel-frame">
-                <img src="assets/channels/cb-ep008-top5-traps.jpg" alt="ChoiceBlox EP008 Top 5 Roblox Traps poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/cb-ep008-top5-traps.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:45 · LIVE YT</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">RANK HUD · HARMONIC SFX</p>
-                <h3>5 Sneakiest Roblox Traps</h3>
-                <p>Automated rank-ladder HUD, harmonic chimes and comedy #1 trap reveal — live on YouTube.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP008 · Rank Countdown</span>
-                  <a class="clip-yt-link" href="https://youtube.com/shorts/-fC_R0MX9UM" target="_blank" rel="noopener">YouTube ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="choiceblox" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-yt-url="https://youtube.com/shorts/kb7LFztyOwY"
-              data-channel-url="https://www.youtube.com/channel/UC_LgUtUK7nIIuXVUHk_-aig"
-              data-channel-label="ChoiceBlox YT"
-              data-src="assets/channels/cb-ep007-trust-trap.mp4"
-              data-poster="assets/channels/cb-ep007-trust-trap.jpg"
-              data-aspect="9:16"
-              data-tag="ChoiceBlox · 0:45 · 3D Bluff · Live on YouTube"
-              data-title="Split the Golden Egg or Hit STEAL?"
-              data-desc="3-second Roblox game-theory thriller featuring dynamic 3D eyebrow acting, fiery red STEAL guard lighting, full-cast Chatterbox hype voices and zero-blink script-locked captions."
-              data-tools="Blender 5.3 · Dynamic eyebrow acting · Zero-blink captions · Live on YT">
-              <div class="reel-frame">
-                <img src="assets/channels/cb-ep007-trust-trap.jpg" alt="ChoiceBlox EP007 Split or Steal Trust Trap poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/cb-ep007-trust-trap.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:45 · LIVE YT</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">EYEBROW ACTING · 3D</p>
-                <h3>Split the Egg or Hit STEAL?</h3>
-                <p>3-second trust trap with dynamic eyebrow acting &amp; zero-blink captions — live on YouTube.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP007 · Game Theory</span>
-                  <a class="clip-yt-link" href="https://youtube.com/shorts/kb7LFztyOwY" target="_blank" rel="noopener">YouTube ↗</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- CHANNEL 04: BEHIND THE VERSE -->
-        <div class="channel-deck sheen-card" data-channel="btv">
-          <div class="channel-head">
-            <div class="ch-id">
-              <div class="ch-badge-row">
-                <span class="ch-dot btv" aria-hidden="true"></span>
-                <span class="ch-kicker">CHANNEL 04 · 4K SCRIPTURE ATLAS ENGINE</span>
-                <span class="ch-count">5 CLIPS</span>
-              </div>
-              <h3>Behind the Verse <span>4K Boiling-Ink Animation</span></h3>
-              <p>Automated 4K HTML/Canvas boiling-ink explainer engine (<code>scripture-atlas-studio</code>): one choreographed stage renders bilingual English YouTube Shorts &amp; Taglish Facebook Reels with synced word timings, Greek/Hebrew clue cards and zero-overlap QC.</p>
-            </div>
-            <div class="ch-links">
-              <a class="ch-btn primary" href="https://www.youtube.com/channel/UCiZzHBTqQbxABcF0dCvZ_dA" target="_blank" rel="noopener">YouTube Channel ↗</a>
-              <a class="ch-btn ghost" href="https://www.facebook.com/behindtheversestories" target="_blank" rel="noopener">Facebook Reels ↗</a>
-            </div>
-          </div>
-
-          <div class="channel-grid">
-            <article class="reel-card channel-clip sheen-card" data-channel="btv" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-channel-url="https://www.youtube.com/channel/UCiZzHBTqQbxABcF0dCvZ_dA"
-              data-channel-label="Behind the Verse YT"
-              data-src="assets/v2/btv-psalm23.mp4"
-              data-poster="assets/v2/btv-psalm23.jpg"
-              data-aspect="9:16"
-              data-tag="Behind the Verse · 0:43 · 4K · English"
-              data-title="Psalm 23 Isn't a Poem — It's a Map"
-              data-desc="Hand-drawn 2D elevation map explainer reframing Psalm 23 as a literal Judean shepherd's seasonal climb from spring pastures through dark canyon wadis up to summer mesas."
-              data-tools="Cutroom · 4K animated map · English narration">
-              <div class="reel-frame">
-                <img src="assets/v2/btv-psalm23.jpg" alt="Psalm 23 4K animated map explainer poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/btv-psalm23.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:43 · 4K</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">4K MAP · ENGLISH</p>
-                <h3>Psalm 23 Isn't a Poem</h3>
-                <p>Boiling-ink elevation route reframing Psalm 23 as a real Judean shepherd's climb.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP01 · Scripture Atlas 4K</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="btv" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-yt-url="https://www.facebook.com/reel/1136122645853820/"
-              data-channel-url="https://www.facebook.com/behindtheversestories"
-              data-channel-label="Behind the Verse FB"
-              data-src="assets/v2/btv-peter.mp4"
-              data-poster="assets/v2/btv-peter.jpg"
-              data-aspect="9:16"
-              data-tag="Behind the Verse · 1:11 · 4K · Live FB Reel"
-              data-title="Peter's Two Charcoal Fires (John 18 &amp; 21)"
-              data-desc="Connects Peter's denial and restoration through the rare Greek word anthrakia ('fire of coals') — appearing only twice in the New Testament — with custom Greek clue cards and 4K animation."
-              data-tools="scripture-atlas-studio · 4K render · Greek clue card · Live FB Reel">
-              <div class="reel-frame">
-                <img src="assets/v2/btv-peter.jpg" alt="Peter's Two Charcoal Fires 4K explainer poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/v2/btv-peter.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">1:11 · 4K</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">GREEK DECODE · 4K</p>
-                <h3>Peter's Two Charcoal Fires</h3>
-                <p>Links John 18 and John 21 via the rare Greek word <em>anthrakia</em> — live on Reels.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP02 · Taglish 4K</span>
-                  <a class="clip-yt-link" href="https://www.facebook.com/reel/1136122645853820/" target="_blank" rel="noopener">Reel ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="btv" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-channel-url="https://www.youtube.com/channel/UCiZzHBTqQbxABcF0dCvZ_dA"
-              data-channel-label="Behind the Verse YT"
-              data-src="assets/channels/btv-ep03-katalyma.mp4"
-              data-poster="assets/channels/btv-ep03-katalyma.jpg"
-              data-aspect="9:16"
-              data-tag="Behind the Verse · 0:55 · 4K · Automated Stage"
-              data-title="Not Born in a Stable (Katalyma · Luke 2:7)"
-              data-desc="Automated 4K animated architectural cutaway of a first-century Bethlehem home showing why Luke's Greek word katalyma ('guest room') points to a crowded family living room, not a lonely barn."
-              data-tools="scripture-atlas-studio · 4K stage · Greek katalyma cutaway · SFX">
-              <div class="reel-frame">
-                <img src="assets/channels/btv-ep03-katalyma.jpg" alt="Behind the Verse EP03 Katalyma Bethlehem Home poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/btv-ep03-katalyma.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">0:55 · 4K</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">ARCHITECTURE · 4K</p>
-                <h3>Not Born in a Stable (Katalyma)</h3>
-                <p>Animated Bethlehem home cutaway &amp; Greek <em>katalyma</em> decode rendered in 4K.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP03 · Scripture Atlas 4K</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="btv" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-channel-url="https://www.youtube.com/channel/UCiZzHBTqQbxABcF0dCvZ_dA"
-              data-channel-label="Behind the Verse YT"
-              data-src="assets/channels/btv-ep08-radaph.mp4"
-              data-poster="assets/channels/btv-ep08-radaph.jpg"
-              data-aspect="9:16"
-              data-tag="Behind the Verse · 1:02 · 4K · Hebrew Decode"
-              data-title="Chased by Goodness (Hebrew Radaph · Psalm 23:6)"
-              data-desc="Shows the Hebrew verb radaph ('pursue/chase') used in both Psalm 23:6 and Pharaoh's chariot pursuit in Exodus 14:9 — rendered via automated boiling-ink scene transitions &amp; cue-synced SFX."
-              data-tools="scripture-atlas-studio · 4K boiling-ink · Hebrew clue card · Auto-QC">
-              <div class="reel-frame">
-                <img src="assets/channels/btv-ep08-radaph.jpg" alt="Behind the Verse EP08 Hebrew Radaph poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/btv-ep08-radaph.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">1:02 · 4K</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">HEBREW CLUE · 4K</p>
-                <h3>Chased by Goodness (Radaph)</h3>
-                <p>Links Psalm 23:6 and Exodus 14:9 through the Hebrew pursuit verb <em>radaph</em>.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP08 · Scripture Atlas 4K</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="reel-card channel-clip sheen-card" data-channel="btv" data-cursor="▶ SCREEN"
-              data-scope="4K Animated Explainer / Blender 3D"
-              data-channel-url="https://www.youtube.com/channel/UCiZzHBTqQbxABcF0dCvZ_dA"
-              data-channel-label="Behind the Verse YT"
-              data-src="assets/channels/btv-ep13-father-ran.mp4"
-              data-poster="assets/channels/btv-ep13-father-ran.jpg"
-              data-aspect="9:16"
-              data-tag="Behind the Verse · 1:04 · 4K · Story Reveal"
-              data-title="The Father Ran (Prodigal Son · Luke 15:20)"
-              data-desc="Brings first-century honor culture to life in 4K boiling-ink animation: why an elderly patriarch never ran in public — and why running first shielded his returning son from the village."
-              data-tools="scripture-atlas-studio · 4K character motion · Cue-synced SFX">
-              <div class="reel-frame">
-                <img src="assets/channels/btv-ep13-father-ran.jpg" alt="Behind the Verse EP13 The Father Ran poster" loading="lazy">
-                <video class="hover-vid" muted loop playsinline preload="none" data-src="assets/channels/btv-ep13-father-ran.mp4"></video>
-                <div class="frame-hud">
-                  <span class="dur-badge">1:04 · 4K</span>
-                  <span class="play-badge"><span>▶</span> Play</span>
-                </div>
-              </div>
-              <div class="reel-meta">
-                <p class="tag">STORY ATLAS · 4K</p>
-                <h3>The Father Ran (Luke 15:20)</h3>
-                <p>Historical honor-culture breakdown animated in 4K with synced sound and motion cues.</p>
-                <div class="clip-foot">
-                  <span class="tools">EP13 · Scripture Atlas 4K</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02C — THE STILL-FIRST LOCK LAB (LIVE DRAGGABLE STILL → 24 FPS VIDEO SPLIT CURTAIN) -->
-    <section class="lock-lab" id="lock-lab">
-      <div class="section-head split-head">
-        <div>
-          <p class="kicker">02C — Proof of craft · Still-First Lock Lab</p>
-          <h2>Drag across to see how <em>zero drift</em> happens.</h2>
-        </div>
-        <p class="head-note">Every spot starts as an approved reference lock plate before a single frame moves. Drag the wipe curtain between the <b>locked still plate (left)</b> and the <b>live 24 fps final cut (right)</b>.</p>
-      </div>
-
-      <div class="lab-shell sheen-card">
-        <div class="lab-stage-wrap">
-          <div class="lab-stage is-land" id="lab-stage" data-cursor="↔ DRAG WIPE">
-            <!-- RIGHT LAYER: LIVE PLAYING 24 FPS COMMERCIAL VIDEO -->
-            <video class="lab-vid" id="lab-vid" src="assets/v2/sixteen-dawns.mp4" poster="assets/v2/sixteen-dawns.jpg" autoplay muted loop playsinline aria-label="Live 24fps final commercial video"></video>
-
-            <!-- LEFT LAYER: CLIPPED STILL-FIRST REFERENCE LOCK PLATE -->
-            <div class="lab-before" id="lab-before">
-              <img id="lab-ref-img" src="assets/v2/ref-sixteen-dawns.jpg" alt="Still-first reference lock plate">
-              <div class="lock-reticles" aria-hidden="true">
-                <span class="lr-pin p1"><i></i><b id="lr-pin-1">CUPOLA MULLION GEOMETRY</b></span>
-                <span class="lr-pin p2"><i></i><b id="lr-pin-2">CYCLONIC EARTH HORIZON</b></span>
-              </div>
-            </div>
-
-            <!-- DRAGGABLE SPLIT HANDLE -->
-            <div class="lab-divider" id="lab-divider" role="slider" tabindex="0" aria-label="Compare still-first lock plate and live 24fps final video" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
-              <span class="lab-knob" aria-hidden="true">◂ ▸</span>
-            </div>
-
-            <span class="lab-pill left">01 · STILL LOCK</span>
-            <span class="lab-pill right">02 · 24 FPS LIVE</span>
-          </div>
-        </div>
-
-        <!-- RIGHT SIDEBAR: CASE STUDY SWITCHER + LOCK TELEMETRY -->
-        <div class="lab-panel">
-          <div class="lab-tabs" role="tablist" aria-label="Choose still-first lock case study">
-            <button type="button" class="lab-tab on" role="tab" aria-selected="true"
-              data-case="dawns"
-              data-aspect="land"
-              data-ref="assets/v2/ref-sixteen-dawns.jpg"
-              data-vid="assets/v2/sixteen-dawns.mp4"
-              data-poster="assets/v2/sixteen-dawns.jpg"
-              data-pin1="CUPOLA MULLION GEOMETRY"
-              data-pin2="CYCLONIC EARTH HORIZON"
-              data-title="SIXTEEN DAWNS (Orbital Set &amp; Talent Lock)"
-              data-copy="Two paired 16:9 lock plates freeze both the brutalist matte-titanium viewing cupola mullions and Hana's unretouched portrait — carrying identical window architecture from sapphire eclipse into molten-gold orbital sunrise."
-              data-stat1="2.39:1 IMAX"
-              data-stat2="0 AI drift across 6 shots"
-              data-theatre-idx="5">16 Dawns</button>
-            <button type="button" class="lab-tab" role="tab" aria-selected="false"
-              data-case="leica"
-              data-aspect="land"
-              data-ref="assets/v2/ref-leica-camera.jpg"
-              data-vid="assets/v2/ad-leica-m.mp4"
-              data-poster="assets/v2/ad-leica-m.jpg"
-              data-pin1="MATTE BRASS BODY LOCK"
-              data-pin2="SAPPHIRE OPTICS &amp; RED DOT"
-              data-title="LEICA M — Hold the Light. (Camera &amp; Talent Lock)"
-              data-copy="Locked studio rangefinder plate (zero engraved AI text) paired with a Lisbon portrait lock carries identical matte-black geometry from Elena's hands straight into the golden-flare macro reveal."
-              data-stat1="16:9 + 9:16"
-              data-stat2="-13.5 LUFS Shutter DSP"
-              data-theatre-idx="2">Leica M</button>
-            <button type="button" class="lab-tab" role="tab" aria-selected="false"
-              data-case="nike"
-              data-aspect="land"
-              data-ref="assets/v2/ref-nike.jpg"
-              data-vid="assets/v2/ad-nike-5am.mp4"
-              data-poster="assets/v2/ad-nike-5am.jpg"
-              data-pin1="RUNNER FACE LOCKED"
-              data-pin2="WARDROBE &amp; VOLT SHOE"
-              data-title="NIKE — 5:00 AM. (World &amp; Athlete Lock)"
-              data-copy="One master reference plate locks the athlete's exact build, matte-black rain shell, volt-accented shoes, and wet downtown predawn reflections — carrying continuity through sprint, slow-mo puddle strike, and golden sunrise."
-              data-stat1="16:9 + 9:16"
-              data-stat2="0 AI drift across 4 cuts"
-              data-theatre-idx="1">Nike 5AM</button>
-            <button type="button" class="lab-tab" role="tab" aria-selected="false"
-              data-case="sony"
-              data-aspect="land"
-              data-ref="assets/v2/ref-sony.jpg"
-              data-vid="assets/v2/ad-sony-xm5.mp4"
-              data-poster="assets/v2/ad-sony-xm5.jpg"
-              data-pin1="MATTE HARDWARE GEOMETRY"
-              data-pin2="EARCUP SILHOUETTE LOCK"
-              data-title="SONY WH-1000XM5 (Product Hardware Lock)"
-              data-copy="Exact matte-black headband curve, stepless slider, and earcup geometry locked on a clean dark-studio plate before directing the 24 fps orbit and psychoacoustic 16 kHz → 200 Hz ANC sweep."
-              data-stat1="16:9 Cinema"
-              data-stat2="-14.0 LUFS ANC Sweep"
-              data-theatre-idx="0">Sony XM5</button>
-            <button type="button" class="lab-tab" role="tab" aria-selected="false"
-              data-case="vera"
-              data-aspect="port"
-              data-ref="assets/v2/ref-vera-jar.jpg"
-              data-vid="assets/v2/ad-vera-skincare.mp4"
-              data-poster="assets/v2/ad-vera-skincare.jpg"
-              data-pin1="FROSTED SAND GLASS JAR"
-              data-pin2="WALNUT LID &amp; TRAVERTINE"
-              data-title="VERA Skincare (Creator + Packaging Lock)"
-              data-copy="Paired 9:16 reference plates lock Claire's real bare-skin pores &amp; waffle robe alongside the frosted sand ceramic jar and walnut lid on sunlit travertine — zero liquid glitches, zero AI text drift."
-              data-stat1="9:16 Vertical"
-              data-stat2="-13.6 LUFS · 17 Captions"
-              data-theatre-idx="7">VERA UGC</button>
-            <button type="button" class="lab-tab" role="tab" aria-selected="false"
-              data-case="koto"
-              data-aspect="port"
-              data-ref="assets/v2/ref-koto-creator.jpg"
-              data-vid="assets/v2/ad-koto-matcha.mp4"
-              data-poster="assets/v2/ad-koto-matcha.jpg"
-              data-pin1="PRESENTER + JAPANDI ROOM"
-              data-pin2="EXACT KOTO SAGE TIN"
-              data-title="KOTO Matcha (Dual Creator + Packaging Lock)"
-              data-copy="Two paired reference sheets lock both the sunlit late-20s presenter in her travertine kitchen AND the exact brushed-sage KOTO ceremonial tin so the unboxing, whisking ASMR, and pour never morph."
-              data-stat1="9:16 Vertical"
-              data-stat2="0 frozen frames · ASMR"
-              data-theatre-idx="4">KOTO UGC</button>
-          </div>
-
-          <div class="lab-copy">
-            <h3 id="lab-title">SIXTEEN DAWNS (Orbital Set &amp; Talent Lock)</h3>
-            <p id="lab-desc">Two paired 16:9 lock plates freeze both the brutalist matte-titanium viewing cupola mullions and Hana's unretouched portrait — carrying identical window architecture from sapphire eclipse into molten-gold orbital sunrise.</p>
-          </div>
-
-          <!-- Reference Plate Strip (6 verified real lock plates) -->
-          <div class="lab-thumbs" aria-label="Verified still-first reference sheets">
-            <div class="lab-thumb-item">
-              <img src="assets/v2/ref-sixteen-dawns.jpg" alt="SIXTEEN DAWNS cupola still lock thumbnail" loading="lazy">
-              <span>16 Dawns</span>
-            </div>
-            <div class="lab-thumb-item">
-              <img src="assets/v2/ref-leica-camera.jpg" alt="Leica M camera lock thumbnail" loading="lazy">
-              <span>Leica M</span>
-            </div>
-            <div class="lab-thumb-item">
-              <img src="assets/v2/ref-nike.jpg" alt="Nike still lock thumbnail" loading="lazy">
-              <span>Nike Plate</span>
-            </div>
-            <div class="lab-thumb-item">
-              <img src="assets/v2/ref-sony.jpg" alt="Sony still lock thumbnail" loading="lazy">
-              <span>Sony Plate</span>
-            </div>
-            <div class="lab-thumb-item">
-              <img src="assets/v2/ref-vera-jar.jpg" alt="VERA frosted skincare jar lock thumbnail" loading="lazy">
-              <span>VERA Jar</span>
-            </div>
-            <div class="lab-thumb-item">
-              <img src="assets/v2/ref-solis-lamp.jpg" alt="SOLIS alabaster lamp lock thumbnail" loading="lazy">
-              <span>SOLIS Lamp</span>
-            </div>
-          </div>
-
-          <div class="lab-metrics">
-            <div><small>MASTER RATIO</small><b id="lab-stat1">2.39:1 IMAX</b></div>
-            <div><small>QC RESULT</small><b id="lab-stat2">0 AI drift across 6 shots</b></div>
-          </div>
-
-          <div class="lab-actions">
-            <button type="button" class="lab-btn sweep" id="lab-sweep">↻ Auto-Sweep Wipe</button>
-            <button type="button" class="lab-btn open" id="lab-open-theatre">▶ Watch with Sound ↗</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 — INTERACTIVE NLE STUDIO PIPELINE & LIVE WEB AUDIO FFT MIX LAB -->
-    <section class="pipeline" id="pipeline">
-      <div class="section-head split-head">
-        <div>
-          <p class="kicker">03 — The studio engine &amp; live audio lab</p>
-          <h2>Engineered like a <em>post-production suite.</em></h2>
-        </div>
-        <p class="head-note">Hit <b>Audition Master</b> below to hear our real broadcast mixes with a live real-time FFT spectrum analyzer, EQ band isolation, and clickable NLE track inspection.</p>
-      </div>
-
-      <!-- INTERACTIVE PLAYABLE NLE CONSOLE + LIVE FFT ANALYZER -->
-      <div class="nle-console sheen-card">
-        <!-- Top Transport & Live Audio Lab Bar -->
-        <div class="nle-transport">
-          <div class="nle-play-group">
-            <button type="button" class="nle-play-btn" id="nle-play" aria-label="Audition broadcast commercial mix">
-              <span id="nle-play-icon">▶</span>
-              <span id="nle-play-label">Audition Master</span>
-            </button>
-            <div class="nle-source-tabs" role="group" aria-label="Choose commercial audio master">
-              <button type="button" class="src-tab on" data-audio="assets/v2/sixteen-dawns.mp4" data-name="SIXTEEN DAWNS · IMAX DAWN" data-lufs="-13.0 LUFS">16 Dawns</button>
-              <button type="button" class="src-tab" data-audio="assets/v2/ad-sony-xm5.mp4" data-name="SONY XM5 · ANC SWEEP" data-lufs="-14.0 LUFS">Sony XM5</button>
-              <button type="button" class="src-tab" data-audio="assets/v2/ad-nike-5am.mp4" data-name="NIKE 5AM · 4-LAYER MIX" data-lufs="-15.8 LUFS">Nike 5AM</button>
-              <button type="button" class="src-tab" data-audio="assets/v2/ad-leica-m.mp4" data-name="LEICA M · SHUTTER VACUUM" data-lufs="-13.5 LUFS">Leica M</button>
-              <button type="button" class="src-tab" data-audio="assets/v2/ad-vera-skincare.mp4" data-name="VERA · CERAMIC + RHODES" data-lufs="-13.6 LUFS">VERA UGC</button>
-              <button type="button" class="src-tab" data-audio="assets/v2/ad-koto-matcha.mp4" data-name="KOTO · ASMR FOLEY + VO" data-lufs="-14.2 LUFS">KOTO UGC</button>
-            </div>
-          </div>
-
-          <!-- Real-Time Web Audio DSP Filter Isolation Modes -->
-          <div class="dsp-modes" role="group" aria-label="Real-time Web Audio DSP filter mode">
-            <button type="button" class="dsp-btn on" data-dsp="full" title="Full broadcast master">Full Master</button>
-            <button type="button" class="dsp-btn" data-dsp="voice" title="Isolate vocal presence band (300 Hz – 3.5 kHz)">Voice Band</button>
-            <button type="button" class="dsp-btn" data-dsp="anc" title="Simulate Sony 200 Hz ANC muffled sub-floor">ANC 200Hz</button>
-          </div>
-
-          <div class="nle-meter-box">
-            <span class="lufs-readout" id="nle-lufs-val">-13.0 LUFS</span>
-            <canvas id="fft-canvas" width="220" height="36" aria-label="Live broadcast frequency spectrum visualizer"></canvas>
-          </div>
-        </div>
-
-        <!-- Hidden Media Element for Live Web Audio Mastering Analysis -->
-        <audio id="lab-audio" preload="none" crossorigin="anonymous"></audio>
-
-        <!-- Scrollable Multi-Track NLE Grid -->
-        <div class="nle-deck">
-          <div class="nle-inner">
-            <div class="nle-ruler" aria-hidden="true">
-              <span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span><span>00:30</span><span>00:35</span>
-            </div>
-            <div class="nle-tracks" id="nle-tracks">
-              <div class="nle-playhead" id="nle-playhead" aria-hidden="true"></div>
-
-              <div class="track-row" data-track="v2">
-                <div class="t-head">
-                  <span class="t-label">V2 · GRADE</span>
-                  <button type="button" class="t-mute" data-mute="v2" title="Mute track">M</button>
-                </div>
-                <div class="t-lane">
-                  <button type="button" class="clip-block amber is-selected" style="left:0%;width:100%"
-                    data-clip-title="V2 · Cinema Grade &amp; Safe-Zone Typography"
-                    data-clip-desc="Custom Python + OpenCV Kodak Vision3 highlight halation, 24fps Rec.709 color transform, and Whisper word-timed captions pinned strictly inside TikTok/Reels safe zones.">
-                    Kodak Vision3 Halation · 24fps Cinema LUT · Safe-Zone Whisper Captions
-                  </button>
-                </div>
-              </div>
-
-              <div class="track-row" data-track="v1">
-                <div class="t-head">
-                  <span class="t-label">V1 · HERO</span>
-                  <button type="button" class="t-mute" data-mute="v1" title="Mute track">M</button>
-                </div>
-                <div class="t-lane">
-                  <button type="button" class="clip-block slate" style="left:0%;width:24%"
-                    data-clip-title="01 · Still-First Hook Lock (00:00–00:08)"
-                    data-clip-desc="Every spot starts by locking character face, wardrobe, packaging label, and sunlit/urban lighting in high-res stills so zero AI drift leaks into the opening scroll-stopper.">
-                    01 Hook Lock
-                  </button>
-                  <button type="button" class="clip-block slate" style="left:25%;width:26%"
-                    data-clip-title="02 · Muse 24fps Hero Motion (00:09–00:18)"
-                    data-clip-desc="Bespoke 24fps camera-directed takes generated with strict frame-by-frame motion QA — rejecting any take with duplicated limbs, jump cuts, or frozen tails.">
-                    02 Muse 24fps Hero
-                  </button>
-                  <button type="button" class="clip-block slate" style="left:52%;width:26%"
-                    data-clip-title="03 · Macro Product Proof (00:19–00:28)"
-                    data-clip-desc="Tactile close-up hero shots — earcup seals, puddle strikes, iced matcha pours, and beauty packshots engineered to hold eyes right into the CTA.">
-                    03 Macro Product
-                  </button>
-                  <button type="button" class="clip-block ember" style="left:79%;width:21%"
-                    data-clip-title="04 · Brand End Lockup (00:29–00:35)"
-                    data-clip-desc="Clean optical typography &amp; high-contrast CTA card mastered natively in both 16:9 widescreen cinema and 9:16 vertical paid-social.">
-                    04 End Lockup
-                  </button>
-                </div>
-              </div>
-
-              <div class="track-row" data-track="a1">
-                <div class="t-head">
-                  <span class="t-label">A1 · VOICE</span>
-                  <button type="button" class="t-mute" data-mute="a1" title="Mute track">M</button>
-                </div>
-                <div class="t-lane">
-                  <button type="button" class="clip-block mint" style="left:2%;width:92%"
-                    data-clip-title="A1 · Google AI Studio Expressive Voice Direction"
-                    data-clip-desc="Directed via Gemini 3.8 Flash TTS with real human expression cues (subtle sighs, warm chuckles, breaths, micro-pauses) — trimmed tight with zero dead air.">
-                    Google AI Studio (Gemini 3.8 Flash TTS) · Natural Breaths, Sighs &amp; Pauses
-                  </button>
-                </div>
-              </div>
-
-              <div class="track-row" data-track="a2">
-                <div class="t-head">
-                  <span class="t-label">A2 · FOLEY</span>
-                  <button type="button" class="t-mute" data-mute="a2" title="Mute track">M</button>
-                </div>
-                <div class="t-lane">
-                  <button type="button" class="clip-block teal" style="left:0%;width:48%"
-                    data-clip-title="A2 · Frame-Synced Native ASMR &amp; Foley"
-                    data-clip-desc="Native synced audio captured directly with motion — bamboo matcha whisking, ice clinks, wet-asphalt running footsteps, L-cut 120ms early across scene edits.">
-                    Muse Native Synced Foley (Steps / Whisk / Pour)
-                  </button>
-                  <button type="button" class="clip-block teal" style="left:49%;width:51%"
-                    data-clip-title="A2 · Studio Mixkit Impacts + SciPy Psychoacoustic DSP"
-                    data-clip-desc="Custom Python/SciPy sidechain ducking, 16 kHz → 200 Hz ANC frequency sweeps, cinematic risers, and broadcast loudness normalization to -14 LUFS.">
-                    Studio Mixkit Impacts + Python/SciPy DSP (-14 LUFS)
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Live Clip Inspector Strip -->
-        <div class="nle-inspector">
-          <div class="insp-tag">TRACK INSPECTOR</div>
-          <div class="insp-copy">
-            <strong id="insp-title">V2 · Cinema Grade &amp; Safe-Zone Typography</strong>
-            <span id="insp-desc">Click any clip block above to inspect exact studio specs — or hit Audition Master to hear live broadcast audio with real-time FFT spectrum &amp; DSP filters.</span>
-          </div>
-        </div>
-      </div>
-
-      <ol class="steps-grid">
-        <li class="sheen-card"><span>01</span><h3>Brief &amp; Hook</h3><p>Brand angle, target background, audience and 3–4 hook variations locked on one page.</p></li>
-        <li class="sheen-card"><span>02</span><h3>Still-First Lock</h3><p>Character &amp; packaging sheets lock exact faces, labels and lighting before animating.</p></li>
-        <li class="sheen-card"><span>03</span><h3>24fps Animate</h3><p>Bespoke clips directed in Muse, Google Flow (Omni), Nano Banana or Blender 3D.</p></li>
-        <li class="sheen-card"><span>04</span><h3>4-Layer Sound</h3><p>AI Studio expressive voices, synced native Foley, studio SFX and SciPy DSP sweeps.</p></li>
-        <li class="sheen-card"><span>05</span><h3>Code Render</h3><p>Custom Python, OpenCV &amp; FFmpeg pipelines assemble 16:9 and 9:16 masters cleanly.</p></li>
-        <li class="sheen-card"><span>06</span><h3>QA &amp; Ship</h3><p>Automated checks for frozen frames, loudness (-14 LUFS) and safe zones — then manual watch.</p></li>
-      </ol>
-    </section>
-
-    <!-- 04 — WHY BRANDS HIRE THIS STUDIO -->
-    <section class="pillars">
-      <div class="section-head">
-        <p class="kicker">04 — Commercial edge</p>
-        <h2>Cinema craft meets <em>direct-response speed.</em></h2>
-      </div>
-      <div class="pillar-grid">
-        <article class="pillar-card sheen-card">
-          <span class="pillar-num">ZERO DRIFT</span>
-          <h3>Locked presenters &amp; real worlds</h3>
-          <p>Character and product sheets keep the exact presenter, packaging and sunlit or urban background consistent across every shot — rejecting any take with AI-slop artifacts.</p>
-        </article>
-        <article class="pillar-card sheen-card">
-          <span class="pillar-num">-14 LUFS</span>
-          <h3>4-layer broadcast sound design</h3>
-          <p>Frame-synced native Foley, expressive Google AI Studio voices (breaths, sighs, chuckles), real studio SFX and custom psychoacoustic DSP make ads hit like TV spots on phone speakers.</p>
-        </article>
-        <article class="pillar-card sheen-card">
-          <span class="pillar-num">24–48 HRS</span>
-          <h3>Built for paid-social scale</h3>
-          <p>Fast first drafts delivered in both 16:9 and 9:16 with Whisper word-timed safe-zone captions and 3–4 hook variations per script so your team can test winners immediately.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 05 — INTERACTIVE PRODUCTION CALL-SHEET & BOOKING CONSOLE -->
-    <section class="hire" id="hire">
-      <div class="hire-shell sheen-card">
-        <div class="hire-left">
-          <p class="kicker">05 — Book the studio</p>
-          <h2>Let's direct your next <em>winning ad.</em></h2>
-          <p class="hire-lede">Configure your deliverables below to generate a live production call sheet — or email me directly. Part-time retainers and per-project commercial sprints available.</p>
-
-          <div class="picker-label">00 · YOUR BRAND OR PRODUCT (LIVE TREATMENT PREVIEW)</div>
-          <div class="brand-input-wrap">
-            <input type="text" id="brand-input" class="brand-input" maxlength="42" placeholder="Type your brand name (e.g. Aesop, Gymshark, Oatly)…" aria-label="Your brand or product name">
-            <span class="brand-input-hint">LIVE</span>
-          </div>
-
-          <div class="picker-label">01 · DELIVERABLE SCOPE</div>
-          <div class="scope-picker" role="group" aria-label="Select project scope">
-            <button type="button" class="scope-chip on" data-scope="Brand Spec / Hero Commercial">Brand Commercial</button>
-            <button type="button" class="scope-chip" data-scope="Original Short Film / Brand Film">Short Film / Brand Film</button>
-            <button type="button" class="scope-chip" data-scope="English DTC AI UGC">English AI UGC</button>
-            <button type="button" class="scope-chip" data-scope="3D Medical &amp; Brand Visualization">3D Medical &amp; Explainers</button>
-          </div>
-
-          <div class="picker-label">02 · ASPECT MASTER</div>
-          <div class="format-picker" role="group" aria-label="Select master aspect ratio">
-            <button type="button" class="fmt-chip on" data-fmt="Dual Master (16:9 + 9:16)">16:9 + 9:16 Dual</button>
-            <button type="button" class="fmt-chip" data-fmt="9:16 Vertical Paid-Social">9:16 Vertical Only</button>
-            <button type="button" class="fmt-chip" data-fmt="16:9 Cinema Widescreen">16:9 Cinema Only</button>
-          </div>
-
-          <div class="hire-actions">
-            <a class="btn-cinema primary big magnetic" id="hire-mailto" href="mailto:gil.aistudio@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Brand%20Spec%20%2F%20Hero%20Commercial">
-              <span>Launch Inquiry Email ↗</span>
-            </a>
-            <button class="btn-cinema ghost big" type="button" id="copy-brief-btn">
-              <span>Copy Call Sheet</span>
-              <span class="copy-tag" id="copy-brief-tag">Brief</span>
-            </button>
-            <button class="btn-cinema ghost big" type="button" id="copy-email-hire" data-email="gil.aistudio@gmail.com">
-              <span>Copy Email</span>
-              <span class="copy-tag" id="copy-hire-tag">gil.aistudio@gmail.com</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- LIVE GENERATED CALL SHEET -->
-        <div class="hire-right">
-          <div class="callsheet">
-            <div class="cs-head">
-              <span id="cs-title">CALL_SHEET · LIVE PREVIEW</span>
-              <span class="cs-badge" id="cs-studio-status">● OPEN FOR BOOKING</span>
-            </div>
-            <dl class="spec-sheet">
-              <div class="cs-pitch-row" id="cs-pitch-row" hidden><dt>Director's pitch</dt><dd id="cs-pitch"></dd></div>
-              <div><dt>Selected scope</dt><dd id="cs-scope">Brand Spec / Hero Commercial</dd></div>
-              <div><dt>Master format</dt><dd id="cs-format">Dual Master (16:9 + 9:16)</dd></div>
-              <div><dt>Audio spec</dt><dd>4-Layer Broadcast Mix (-14 LUFS) + Whisper Safe-Zone Captions</dd></div>
-              <div><dt>First draft</dt><dd>24–48 hours · 2 structured revision rounds</dd></div>
-              <div><dt>Manila studio</dt><dd id="cs-tz-live">GMT+8 · Overlaps AU hours, EU mornings &amp; US async</dd></div>
-              <div><dt>Studio stack</dt><dd>Muse 24fps, Google Flow (Omni), Google AI Studio (Gemini 3.8 Flash TTS), Nano Banana, Claude, Blender, Cutroom, Python + OpenCV/FFmpeg/SciPy</dd></div>
-            </dl>
-          </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>GIL.STUDIO · AI commercial director &amp; video producer · Started Sep 2026 · Philippines</p>
-    <p><a href="mailto:gil.aistudio@gmail.com">gil.aistudio@gmail.com</a> · <button type="button" class="foot-cmd" id="foot-cmd">⌘K Quick Jump</button> · <a href="#top">Back to top ↑</a></p>
-  </footer>
+  <footer class="site-foot" id="info">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="foot-label">Studio</p>
+          <p class="foot-about">Gil Studio directs brand commercials, short films, editorial DTC spots, and 3D medical visuals from Manila — delivered worldwide in widescreen and vertical masters.</p>
+        </div>
+        <div>
+          <p class="foot-label">Disciplines</p>
+          <ul class="foot-list">
+            <li>Brand &amp; Spec Commercials</li>
+            <li>Original Short Films</li>
+            <li>Editorial DTC &amp; UGC</li>
+            <li>3D Medical Visualization</li>
+            <li><a href="systems.html">Automated Channel Systems ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-label">Contact</p>
+          <div class="foot-contact">
+            <div class="foot-email-row">
+              <a class="foot-email" href="mailto:gil.aistudio@gmail.com">gil.aistudio@gmail.com</a>
+              <button type="button" class="copy-inline" data-copy="gil.aistudio@gmail.com">Copy</button>
+            </div>
+            <span>Manila, GMT+8 · 24–48h first drafts</span>
+            <span>Available for select projects</span>
+          </div>
+        </div>
+      </div>
 
-  <!-- FULL-SCREEN AMBILIGHT CINEMA THEATRE LIGHTBOX MODAL -->
-  <div class="theatre" id="theatre" hidden role="dialog" aria-modal="true" aria-labelledby="th-title">
-    <div class="theatre-backdrop" id="th-close-bg"></div>
-    <div class="theatre-box">
-      <div class="theatre-ambilight" id="th-ambilight" aria-hidden="true"></div>
-      <div class="theatre-top">
-        <div class="theatre-id">
-          <span class="rec-dot" aria-hidden="true"></span>
-          <span id="th-tag">SPEC COMMERCIAL</span>
-        </div>
-        <div class="theatre-nav">
-          <span class="th-tc" id="th-tc">00:00 / 00:00</span>
-          <button type="button" class="th-btn tool" id="th-safe-btn" aria-pressed="false" title="Overlay TikTok &amp; Reels UI safe zones">Safe Zones</button>
-          <button type="button" class="th-btn tool" id="th-scope-btn" aria-pressed="false" title="Toggle 2.39:1 anamorphic cinema scope bars">2.39:1</button>
-          <button type="button" class="th-btn" id="th-prev" aria-label="Previous video">← Prev</button>
-          <button type="button" class="th-btn" id="th-next" aria-label="Next video">Next →</button>
-          <button type="button" class="th-btn close" id="th-close" aria-label="Close theatre player">✕ Close</button>
-        </div>
-      </div>
-      <div class="theatre-stage" id="th-stage">
-        <div class="th-video-wrap" id="th-video-wrap">
-          <video id="th-video" controls playsinline></video>
-          <!-- 2.39:1 Anamorphic Cinema Matte Bars -->
-          <div class="th-scope-bars" aria-hidden="true"><span></span><span></span></div>
-          <!-- Authentic TikTok / IG Reels Safe-Zone Verification Overlay -->
-          <div class="th-safe-overlay" aria-hidden="true">
-            <div class="sz-top">SAFE ZONE · TOP STATUS / FOLLOWING BAR</div>
-            <div class="sz-rail">
-              <span>♡</span><span>💬</span><span>↗</span><span>♫</span>
-            </div>
-            <div class="sz-bot">
-              <div class="sz-line w1"></div>
-              <div class="sz-line w2"></div>
-              <small>TIKTOK / REELS UI OVERLAY BOUNDARY — CAPTIONS &amp; PRODUCT STAY CLEAR</small>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Director's Clickable Beat Markers (shown for flagship spots) -->
-      <div class="th-beats-bar" id="th-beats-bar" hidden>
-        <div class="th-beats" id="th-beats"></div>
-        <p class="th-beat-note" id="th-beat-note"></p>
-      </div>
-      <div class="theatre-info">
-        <div class="th-copy">
-          <h3 id="th-title"></h3>
-          <p id="th-desc"></p>
-        </div>
-        <div class="th-side">
-          <p class="th-tools" id="th-tools"></p>
-          <div class="th-actions">
-            <a class="th-ext-btn" id="th-ext-link" href="#" target="_blank" rel="noopener" hidden>Watch on YouTube ↗</a>
-            <button type="button" class="th-book-btn" id="th-book-similar">Book a spot like this ↗</button>
-          </div>
+      <div class="foot-base">
+        <span>© 2026 Gil Studio</span>
+        <div class="foot-base-links">
+          <a href="systems.html">Systems</a>
+          <a href="#top">Top ↑</a>
         </div>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <!-- DIRECTOR'S COMMAND PALETTE (⌘K / Ctrl+K) -->
-  <div class="cmd-modal" id="cmd-modal" hidden role="dialog" aria-modal="true" aria-label="Director Command Palette">
-    <div class="cmd-backdrop" id="cmd-close-bg"></div>
-    <div class="cmd-panel">
-      <div class="cmd-head">
-        <span class="cmd-icon" aria-hidden="true">⌘</span>
-        <input type="text" id="cmd-input" placeholder="Search reels (Sony, Nike, KOTO, STILL ON…), switch LUT, or jump…" autocomplete="off">
-        <button type="button" class="cmd-esc" id="cmd-close">ESC</button>
+  <!-- SCREENING LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lb-top">
+      <span id="lb-index">01 / 11</span>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lb-prev">Prev</button>
+        <button type="button" class="lb-btn" id="lb-next">Next</button>
+        <button type="button" class="lb-btn" id="lb-close">Close</button>
       </div>
-      <div class="cmd-list" id="cmd-list" role="listbox"></div>
-      <div class="cmd-foot">
-        <span><b>↑↓</b> Navigate</span>
-        <span><b>↵</b> Execute</span>
-        <span><b>ESC</b> Close</span>
+    </div>
+
+    <div class="lb-stage" id="lb-stage">
+      <video class="lb-video" id="lb-video" controls playsinline></video>
+      <div class="lb-stills" id="lb-stills" hidden></div>
+    </div>
+
+    <div class="lb-foot">
+      <div class="lb-copy">
+        <h2 id="lb-title"></h2>
+        <p id="lb-note"></p>
+      </div>
+      <div class="lb-actions">
+        <button type="button" class="lb-action" id="lb-toggle-stills" hidden>Still Plate</button>
+        <a class="lb-action" id="lb-ext" href="#" target="_blank" rel="noopener" hidden>Watch External ↗</a>
+        <a class="lb-action" id="lb-inquire" href="mailto:gil.aistudio@gmail.com">Inquire ↗</a>
       </div>
     </div>
   </div>
