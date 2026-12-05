@@ -15,8 +15,76 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) return;
+        var params = new URLSearchParams(window.location.search);
+        var force = params.get("intro") === "1";
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var isReload = nav && nav.type === "reload";
+        var seen = sessionStorage.getItem("gil_intro_seen") === "1";
+        if (force || isReload || !seen) {
+          document.documentElement.classList.add("intro-active");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body id="top">
+  <!-- EDITORIAL CINEMA SLATE & SPLIT-GATE INTRO -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="intro-half is-top"></div>
+    <div class="intro-half is-bot"></div>
+    <div class="intro-seam"></div>
+    <div class="intro-flash"></div>
+
+    <div class="intro-stage">
+      <div class="intro-slate">
+        <div class="intro-clapper-wrap">
+          <div class="intro-clapper-arm">
+            <div class="intro-clapper-stripes"></div>
+          </div>
+          <div class="intro-clapper-base">
+            <div class="intro-clapper-stripes is-base"></div>
+          </div>
+          <span class="intro-hinge"></span>
+        </div>
+        <div class="intro-slate-meta">
+          <span class="intro-tag">Gil Studio</span>
+          <span class="intro-sc" id="intro-sc">CUT 01 / 04</span>
+          <span class="intro-tc" id="intro-tc">00:00:00:00</span>
+        </div>
+      </div>
+
+      <div class="intro-gate">
+        <div class="intro-gate-inner">
+          <img class="intro-frame is-active" src="assets/v2/posters/leica-m.jpg" alt="" loading="eager" decoding="sync">
+          <img class="intro-frame" src="assets/v2/posters/sony-xm5.jpg" alt="" loading="eager" decoding="sync">
+          <img class="intro-frame" src="assets/v2/posters/nike-5am.jpg" alt="" loading="eager" decoding="sync">
+          <img class="intro-frame" src="assets/v2/posters/hero-reel-wide.jpg" alt="" loading="eager" decoding="sync">
+        </div>
+        <span class="intro-tick tl"></span>
+        <span class="intro-tick tr"></span>
+        <span class="intro-tick bl"></span>
+        <span class="intro-tick br"></span>
+        <div class="intro-progress"><span class="intro-progress-bar"></span></div>
+      </div>
+
+      <div class="intro-wordmark">
+        <div class="intro-mask">
+          <p class="intro-title">Gil Studio <em>— Selected Works</em></p>
+        </div>
+        <div class="intro-mask">
+          <p class="intro-sub">Manila · Commercial Direction &amp; Short Films</p>
+        </div>
+      </div>
+    </div>
+
+    <span class="intro-skip-hint">Click to enter</span>
+  </div>
+
   <header class="site-head">
     <div class="wrap head-inner">
       <a class="brand" href="index.html">Gil Studio</a>
@@ -47,7 +115,11 @@
         </div>
 
         <div class="hero-foot">
-          <span>Showreel — Selected Cuts</span>
+          <div class="hero-foot-left">
+            <span>Showreel — Selected Cuts</span>
+            <span class="foot-dot" aria-hidden="true">·</span>
+            <button type="button" class="replay-slate-btn" id="replay-intro">Replay Slate</button>
+          </div>
           <button type="button" class="text-btn" id="open-featured">Watch Sixteen Dawns ↗</button>
         </div>
       </div>
