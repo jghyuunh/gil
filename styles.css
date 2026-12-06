@@ -785,6 +785,8 @@ button {
 .piece[data-slot="wide-lg-r"] { grid-column: span 7; }
 .piece[data-slot="tall"]      { grid-column: span 4; }
 .piece[data-slot="tall-mid"]  { grid-column: span 4; margin-top: clamp(0px, 3vw, 44px); }
+.piece[data-slot="tall-q"]    { grid-column: span 3; }
+.piece[data-slot="tall-q-mid"] { grid-column: span 3; margin-top: clamp(0px, 3vw, 44px); }
 
 /* Clean uniform layout when filtered */
 .board.is-filtered .piece {
@@ -797,6 +799,10 @@ button {
 
 .board.is-filtered .piece[data-ratio="tall"] {
   grid-column: span 4;
+}
+
+.board.is-filtered .piece[data-cat="dtc"] {
+  grid-column: span 3;
 }
 
 .piece[hidden] {
@@ -1313,6 +1319,8 @@ button {
 
   .piece[data-slot="tall"],
   .piece[data-slot="tall-mid"],
+  .piece[data-slot="tall-q"],
+  .piece[data-slot="tall-q-mid"],
   .board.is-filtered .piece[data-ratio="tall"] {
     grid-column: span 3;
     margin-top: 0;
