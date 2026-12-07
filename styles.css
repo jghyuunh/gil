@@ -788,6 +788,8 @@ button {
 .piece[data-slot="tall-q"]    { grid-column: span 3; }
 .piece[data-slot="tall-q-mid"] { grid-column: span 3; margin-top: clamp(0px, 3vw, 44px); }
 .piece[data-slot="tall-center"] { grid-column: 5 / span 4; }
+.piece[data-slot="tall-pair-l"] { grid-column: 3 / span 4; }
+.piece[data-slot="tall-pair-r"] { grid-column: 7 / span 4; margin-top: clamp(0px, 3vw, 44px); }
 
 /* Clean uniform layout when filtered */
 .board.is-filtered .piece {
@@ -1323,6 +1325,8 @@ button {
   .piece[data-slot="tall-q"],
   .piece[data-slot="tall-q-mid"],
   .piece[data-slot="tall-center"],
+  .piece[data-slot="tall-pair-l"],
+  .piece[data-slot="tall-pair-r"],
   .board.is-filtered .piece[data-ratio="tall"] {
     grid-column: span 3;
     margin-top: 0;
