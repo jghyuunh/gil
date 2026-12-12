@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2ee">
-  <title>Systems — Gil Studio</title>
+  <meta name="theme-color" content="#101110">
+  <title>Channels — Gil Studio</title>
   <meta name="description" content="Automated short-form production systems built by Gil Studio — Behind the Verse, ChoiceBlox, ClearLedger, and two high-retention clip channels.">
-  <meta property="og:title" content="Systems — Gil Studio">
+  <meta property="og:title" content="Channels — Gil Studio">
   <meta property="og:description" content="Five autonomous short-form video pipelines across 4K explainers, Blender 3D, financial animation, and automated clip channels.">
   <meta property="og:image" content="https://jghyuunh.github.io/gil/assets/v2/og.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,48 +14,49 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261208">
+<style>
+:root{color-scheme:dark;--bg:#101110;--surface:#242521;--ink:#f4f1e9;--muted:#b3b1a9;--faint:#a9a69b;--line:#393a34;--accent:#ffba69;--max:1440px}
+.wrap{width:min(var(--max),92%)} .site-head{position:static;background:var(--bg);border:0}.head-inner{height:76px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:25px;font-weight:750;letter-spacing:-1.8px}.mark{width:25px;height:24px;background:repeating-linear-gradient(110deg,var(--accent) 0 4px,transparent 4px 8px);border-radius:50%;transform:rotate(-12deg)}.site-nav a{color:var(--ink);font-size:14px}.site-nav .project{border-radius:30px;padding:10px 16px;background:var(--ink);color:var(--bg);font-weight:650}.site-nav .project:hover{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.kicker,.caption .meta{font:600 12px/1.5 "Courier New",monospace;letter-spacing:.075em;text-transform:uppercase}.kicker{color:var(--accent);margin:0 0 12px}.mast{background:#1c1d19;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;min-height:320px}.mast-copy{padding:clamp(25px,4.5vw,72px);align-self:center}.mast h1,.channel-top h2{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.045em}.mast h1{font-size:clamp(54px,5.7vw,92px);margin:0 0 15px}.mast h1 em{color:#ffd49c;font-weight:400}.mast-copy>p:last-child{color:var(--muted);font-size:16px;max-width:43ch}.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;transform:skewX(-6deg);overflow:hidden;margin-right:-25px}.frames img{width:100%;height:100%;min-height:0;max-height:380px;object-fit:cover}
+.reach{margin:30px 0 10px;padding:clamp(20px,3vw,38px) 0;border-block:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:10px clamp(24px,4vw,64px)}
+.reach h2{font:400 clamp(52px,6vw,88px)/1.05 var(--serif);letter-spacing:-.045em}
+.reach h2 strong{color:var(--accent);font-weight:inherit}
+.reach p{font-size:16px}.reach p span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.sys-index{margin:0;padding:14px 0 30px;border:0;gap:8px}.sys-index a{border:1px solid #54564f;padding:9px 14px;border-radius:30px;color:var(--ink)}.sys-index a:hover{border-color:var(--accent)}.channel-block{padding:32px 0 44px;scroll-margin-top:16px}.channel-top h2{font-size:clamp(32px,3.2vw,54px)}.channel-top h2 span{display:block;margin:9px 0 0;font-family:var(--sans);letter-spacing:0;line-height:1.5}.ch-num{display:none}.channel-ext a{color:var(--accent)}.frame{border-radius:6px}.strip-grid .caption h3{font-size:16px}.strip-grid .caption .meta{color:var(--muted);font-size:11px}.channel-list{padding-bottom:10px}.site-foot{padding:24px 0}.channel-top,.channel-ext{flex-wrap:wrap}
+@media(max-width:720px){.mast{grid-template-columns:1fr}.frames{grid-row:1;height:145px;margin-right:0;transform:none}.frames img{height:145px;object-position:center 35%}.reach{align-items:flex-start;flex-direction:column;gap:8px}.mast-copy{padding:26px}.head-inner{height:auto;padding:13px 0;gap:8px}.brand{font-size:21px;gap:5px}.mark{width:18px;height:18px}.site-nav{display:flex;gap:10px}.site-nav a{display:inline-block;font-size:12px}.site-nav .project{padding:9px}.sys-index{padding-bottom:18px}.strip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.head-inner{flex-wrap:wrap}.mast-copy{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body id="top">
-  <header class="site-head">
-    <div class="wrap head-inner">
-      <a class="brand" href="./">Gil Studio</a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="./">Work</a>
-        <a href="systems" class="is-current">Systems</a>
-        <a href="./#info">Info</a>
-        <button type="button" class="nav-copy" data-copy="gil.aistudio@gmail.com">gil.aistudio@gmail.com</button>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="page-intro">
-      <div class="wrap">
-        <h1>Automated <em>content systems.</em></h1>
-        <p>Five autonomous short-form pipelines engineered for daily output — 4K illustrated explainers, scripted Blender 3D, financial animation, and two high-retention clip channels.</p>
-        <nav class="sys-index" aria-label="Channel index">
+  <header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Gil Studio</a>
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html#work">Work</a><a href="systems.html" class="is-current" aria-current="page">Channels</a><a class="project" href="index.html#info">Start a project ↗</a></nav></div></header>
+<main><div class="wrap"><section class="mast" aria-labelledby="channels-title"><div class="mast-copy"><p class="kicker">Gil Studio / Channels</p><h1 id="channels-title">Stories told<br><em>in series.</em></h1><p>Explore the illustrated explainers, animated originals and gaming edits we make for recurring short-form series.</p></div><div class="frames" aria-hidden="true"><img src="assets/v2/btv-peter.jpg" alt=""><img src="assets/channels/cb-ep011-lagmaster.jpg" alt=""><img src="assets/channels/cl-hl04-starbucks.jpg" alt=""></div></section>
+<section class="reach" aria-labelledby="reach-title">
+  <h2 id="reach-title"><strong>1M+</strong> views</h2>
+  <p>Across Facebook and YouTube<span>Studio-reported total</span></p>
+</section>
+<nav class="sys-index" aria-label="Channel index">
           <a href="#behind-the-verse"><span>01</span>Behind the Verse</a>
           <a href="#choiceblox"><span>02</span>ChoiceBlox</a>
           <a href="#clearledger"><span>03</span>ClearLedger</a>
           <a href="#vice-clipped"><span>04</span>Vice Clipped</a>
           <a href="#puro-vicio"><span>05</span>Puro Vicio</a>
-        </nav>
-      </div>
-    </section>
+        </nav></div>
 
     <section class="channel-list" aria-label="Automated channels">
       <div class="wrap">
         <!-- 01 BEHIND THE VERSE -->
         <div class="channel-block" id="behind-the-verse">
           <div class="channel-top">
-            <h2><i class="ch-num">01</i>Behind the Verse <span>4K Illustrated Explainers · 13 Episodes</span></h2>
+            <h2><i class="ch-num">01</i>Behind the Verse <span>Illustrated explainers · YouTube account linked as Quiet Minute With God</span></h2>
             <div class="channel-ext">
               <a href="https://www.youtube.com/channel/UCiZzHBTqQbxABcF0dCvZ_dA" target="_blank" rel="noopener">YouTube ↗</a>
               <a href="https://www.facebook.com/behindtheversestories" target="_blank" rel="noopener">Facebook ↗</a>
             </div>
           </div>
           <div class="strip-grid">
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Psalm 23 Isn't a Poem"
               data-meta="Behind the Verse · 0:43"
               data-note="Hand-drawn 4K elevation map reframing Psalm 23 as a Judean shepherd's seasonal climb."
@@ -71,7 +72,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Peter's Two Charcoal Fires"
               data-meta="Behind the Verse · 1:11"
               data-note="4K animated explainer linking John 18 and John 21 through the Greek word anthrakia."
@@ -88,7 +89,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Katalyma (Luke 2:7)"
               data-meta="Behind the Verse · 0:55"
               data-note="4K architectural cutaway of a first-century Bethlehem home."
@@ -104,7 +105,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Chased by Goodness"
               data-meta="Behind the Verse · 1:02"
               data-note="4K animated study connecting Psalm 23:6 and Exodus 14:9 via the Hebrew verb radaph."
@@ -120,7 +121,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="The Father Ran"
               data-meta="Behind the Verse · 1:04"
               data-note="First-century honor-culture story animated in 4K with cue-synced sound."
@@ -147,7 +148,7 @@
             </div>
           </div>
           <div class="strip-grid">
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="LagMaster — Username Came True"
               data-meta="ChoiceBlox · 1:15"
               data-note="Code-driven Blender 3D animation with full-cast character voices and original score."
@@ -164,7 +165,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="CoolGuy — Username Came True"
               data-meta="ChoiceBlox · 1:23"
               data-note="3D narrative episode with projected in-world dialogue bubbles and voiced cast."
@@ -181,7 +182,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Shopkeeper After Hours"
               data-meta="ChoiceBlox · 0:42"
               data-note="Midnight workshop 3D short with custom character rigging and multi-actor mix."
@@ -198,7 +199,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="5 Sneakiest Traps"
               data-meta="ChoiceBlox · 0:45"
               data-note="3D ranking episode with automated rank ladder and harmonic reveal cues."
@@ -215,7 +216,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Split or Steal"
               data-meta="ChoiceBlox · 0:45"
               data-note="Game-theory 3D short with expressive facial animation and script-locked captions."
@@ -243,13 +244,13 @@
             </div>
           </div>
           <div class="strip-grid">
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Delta's $8.2B Amex Deal"
               data-meta="ClearLedger · EP01"
               data-note="Why American Express paid Delta $8.2B in 2025 — more than Delta's entire $6.2B pre-tax profit."
               data-src="assets/channels/cl-hl01-delta.mp4"
               data-poster="assets/channels/cl-hl01-delta.jpg"
-              data-ext="https://youtu.be/_sS0LFaK34k">
+              >
               <div class="frame is-tall">
                 <img src="assets/channels/cl-hl01-delta.jpg" alt="ClearLedger Delta Amex animated explainer" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cl-hl01-delta.mp4"></video>
@@ -260,12 +261,12 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="AMC Popcorn vs. Tickets"
               data-meta="ClearLedger · EP02"
               data-note="48 cents of every ticket dollar goes to film costs; concessions cost 20 cents on the dollar."
               data-src="assets/channels/cl-hl02-popcorn.mp4"
-              data-poster="assets/channels/cl-hl02-popcorn.jpg">
+              data-poster="assets/channels/cl-hl02-popcorn.jpg" data-ext="https://youtu.be/_sS0LFaK34k">
               <div class="frame is-tall">
                 <img src="assets/channels/cl-hl02-popcorn.jpg" alt="ClearLedger AMC Popcorn economics explainer" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cl-hl02-popcorn.mp4"></video>
@@ -276,7 +277,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="McDonald's $10.4B Rent Ledger"
               data-meta="ClearLedger · EP03"
               data-note="Breaking down McDonald's $10.4B franchise rent revenue versus $6.0B in royalties."
@@ -292,7 +293,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Starbucks' $1.75B Card Balance"
               data-meta="ClearLedger · EP04"
               data-note="Coffee paid for before it is poured — $1.75B held in stored card and rewards balances."
@@ -308,7 +309,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Costco's $5.3B Membership Fees"
               data-meta="ClearLedger · EP05"
               data-note="How $5.3B in annual membership fees anchors Costco's $10.4B operating income."
@@ -331,15 +332,15 @@
           <div class="channel-top">
             <h2><i class="ch-num">04</i>Vice Clipped <span>Clip Channel 01 · English Gaming &amp; Retention</span></h2>
             <div class="channel-ext">
-              <a href="https://www.youtube.com/@viceclipped/shorts" target="_blank" rel="noopener">YouTube ↗</a>
+              <a href="https://www.youtube.com/channel/UCzqBPU-luiGpMU8oc3AN4mQ/shorts" target="_blank" rel="noopener">YouTube ↗</a>
               <a href="https://www.tiktok.com/@viceclips953" target="_blank" rel="noopener">TikTok ↗</a>
             </div>
           </div>
           <div class="strip-grid">
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Trusted a GTA 6 NPC With $2,800"
               data-meta="Vice Clipped · 0:26"
-              data-note="Automated 60fps facecam stack and timed freeze cuts — 9.3K+ views across TikTok and YouTube."
+              data-note="Automated 60fps facecam stack and timed freeze cuts."
               data-src="assets/channels/vc-foltyn-donnie.mp4"
               data-poster="assets/channels/vc-foltyn-donnie.jpg">
               <div class="frame is-tall">
@@ -348,11 +349,11 @@
               </div>
               <div class="caption">
                 <h3>Trusted a GTA 6 NPC</h3>
-                <span class="meta">0:26 · 9.3K+</span>
+                <span class="meta">0:26</span>
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Speed Tried To Hug Red Hulk"
               data-meta="Vice Clipped · 0:21"
               data-note="Automated 60fps stacked edit with freeze-zoom punchlines and timed captions."
@@ -368,7 +369,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Bro Doomed Himself in GTA 6"
               data-meta="Vice Clipped · 0:19"
               data-note="Automated comedy escalation cut with timed audio hits and payoff freeze."
@@ -384,7 +385,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Freed a Polar Bear in GTA 6"
               data-meta="Vice Clipped · 0:13"
               data-note="Rapid 13-second zero-dead-air retention edit with automated zoom beat."
@@ -400,7 +401,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Watch the Pink Boat in Vice City"
               data-meta="Vice Clipped · 0:24"
               data-note="Silence-trimmed vertical stack with dynamic zooms and synced captions."
@@ -428,7 +429,7 @@
             </div>
           </div>
           <div class="strip-grid">
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Rubius on Leonida Beach"
               data-meta="Puro Vicio · 0:17"
               data-note="Spanish-language auto-trimmed streamer clip with dynamic zooms and synced captions."
@@ -445,7 +446,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="22 Years of GTA in 20 Seconds"
               data-meta="Puro Vicio · 0:21"
               data-note="Automated split-screen comparison from 2004 San Andreas to current-gen gameplay."
@@ -461,7 +462,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Shopping Cart vs. GTA 6 Cop"
               data-meta="Puro Vicio · 0:20"
               data-note="Automated myth-test format with target zoom callout and verdict plate."
@@ -477,7 +478,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="The Detail on Lucia's Ankle"
               data-meta="Puro Vicio · 0:19"
               data-note="Frame-accurate trailer detail breakdown edited into a seamless loop."
@@ -493,7 +494,7 @@
               </div>
             </article>
 
-            <article class="piece" tabindex="0"
+            <article class="piece" role="button" tabindex="0"
               data-title="Top 5 GTA 6 Physics Details"
               data-meta="Puro Vicio · 0:34"
               data-note="Automated countdown HUD pairing world-simulation clips with narrated pacing."
@@ -519,7 +520,7 @@
       <div class="foot-base" style="border-top: 0; padding-top: 0;">
         <span>© 2026 Gil Studio · <a href="mailto:gil.aistudio@gmail.com">gil.aistudio@gmail.com</a></span>
         <div class="foot-base-links">
-          <a href="./">← Selected Works</a>
+          <a href="index.html#work">← Selected Works</a>
           <a href="#top">Top ↑</a>
         </div>
       </div>
