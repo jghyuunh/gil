@@ -24,7 +24,7 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:var(--serif);font-weight:400;letter-sp
 section[id]{scroll-margin-top:25px}.works{padding:clamp(55px,7vw,100px) 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px}h2{font-size:clamp(50px,5.4vw,82px);margin-bottom:10px}.section-head p,.contact p,.description{color:var(--muted)}.count{white-space:nowrap;color:var(--muted);margin-bottom:17px}.pills{flex-wrap:wrap;gap:8px;margin:13px 0 25px}.pills button,.outline{background:transparent;border:1px solid #51514a;border-radius:30px;color:var(--paper);font-size:14px;min-height:44px;padding:8px 15px}.pills [aria-pressed=true]{color:#17150f;background:var(--accent);border-color:var(--accent)}.pills button:hover,.outline:hover{border-color:var(--paper)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}.card{display:block}.shot{position:relative;aspect-ratio:16/10;background:#222;border-radius:5px;overflow:hidden}.shot img{height:100%;width:100%;object-fit:cover;transition:transform .35s}.portrait .shot{background:radial-gradient(ellipse at center,#393b34,#20211f 78%)}.portrait img{object-fit:contain}.card:hover img{transform:scale(1.025)}.watch{position:absolute;right:12px;bottom:12px;padding:5px 9px;background:#101110e8;color:white;border-radius:4px;font:12px var(--mono)}.card .meta{color:var(--accent);margin:16px 0 6px;font-size:11px}.card h3{font-size:clamp(20px,1.7vw,27px);line-height:1.15;letter-spacing:-.045em;margin-bottom:8px}.description{font-size:15px;line-height:1.5;margin:0}.more{display:block;margin:32px auto 0}
 .contact{border-block:1px solid var(--line);padding:clamp(35px,5vw,76px) 0;display:grid;grid-template-columns:1fr 1fr;gap:8vw}.contact h2{margin:0}.contact p{max-width:470px}.contact .overline{color:var(--accent)}.email{display:inline-block;color:var(--muted);font-size:14px;margin-top:16px}.email:hover{text-decoration:underline}footer{display:flex;justify-content:space-between;gap:12px;padding:20px 0 28px;font-size:13px;color:var(--muted)}
-dialog{color:var(--paper);background:#171816;border:1px solid #54564f;border-radius:10px;padding:0;width:min(940px,94vw);max-height:92dvh}dialog::backdrop{background:#050605e8}body:has(dialog[open]){overflow:hidden}.screen-top,.detail{padding:16px 22px}.screen-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.screen-top .meta{color:var(--accent)}dialog video{width:100%;height:min(47dvh,490px);background:#070807;display:block}dialog h2{font-size:clamp(32px,4vw,58px);line-height:1.05}.detail p{color:var(--muted);max-width:78ch}.references{margin:12px 0}.references img{max-width:100%;max-height:240px;margin:10px 8px 0 0}summary{cursor:pointer}.detail .actions{margin:14px 0 4px}
+dialog{color:var(--paper);background:#171816;border:1px solid #54564f;border-radius:10px;padding:0;width:min(940px,94vw);max-height:92dvh}dialog::backdrop{background:#050605e8}body:has(dialog[open]){overflow:hidden}.screen-top,.detail{padding:16px 22px}.screen-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.screen-top .meta{color:var(--accent)}dialog video{width:100%;height:min(47dvh,490px);background:#070807;display:block}dialog .sheet{display:block;width:100%;max-height:60dvh;object-fit:contain;background:#070807}dialog h2{font-size:clamp(32px,4vw,58px);line-height:1.05}.detail p{color:var(--muted);max-width:78ch}.references{margin:12px 0}.references img{max-width:100%;max-height:240px;margin:10px 8px 0 0}summary{cursor:pointer}.detail .actions{margin:14px 0 4px}
 [hidden]{display:none!important}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero>img{width:100%}.hero:before{background:linear-gradient(90deg,#100f0ef5,#100f0ea8 44%,transparent 92%),linear-gradient(0deg,#100f0edb,transparent 28%)}}
 @media(max-width:600px){.wrap{width:92%}header{gap:8px;padding:13px 0}.brand{font-size:22px}.mark{width:19px;height:19px}nav{gap:12px}nav a{font-size:13px}nav .btn{padding:7px 12px;font-size:12px}nav .systems{display:inline}.hero{align-items:end;min-height:600px}.hero>img{height:65%;object-position:center 42%}.hero:before{background:linear-gradient(0deg,#11110f 5%,#11110ff9 34%,#11110fcd 50%,transparent 76%)}.hero-body{padding:0 20px 77px}.hero-body>p:not(.overline){font-size:15px}.hero h1{font-size:clamp(52px,13vw,77px)}.film-foot{inset:auto 20px 14px}.film-foot .meta{font-size:10px}.section-head{display:block}.count{margin-bottom:8px}.pills{gap:7px}.grid{grid-template-columns:1fr;gap:28px}.card h3{font-size:24px}.contact{grid-template-columns:1fr;gap:19px}.detail,.screen-top{padding:12px 15px}footer{flex-wrap:wrap}.overline{font-size:10px}}
@@ -545,12 +545,18 @@ html.intro-active .hero>img{transition:transform .92s cubic-bezier(0.22,1,0.36,1
 <p>Brand films, launch reels and motion explainers for teams with a product to introduce or a story to tell.</p>
 <div class="actions"><a class="btn accent" href="#work">Explore the work ↓</a><a class="textlink" href="#info">Discuss a project ↗</a></div></div>
 <div class="film-foot"><span class="meta">In the screening room</span><a href="assets/v2/sixteen-dawns.mp4" id="feature"><span class="play">▶</span> Sixteen Dawns · 0:50</a></div></section>
-<section id="work" class="works" aria-labelledby="work-title"><div class="section-head"><div><h2 id="work-title">Find your kind of film.</h2><p>Choose the kind of project you have in mind.</p></div><span class="count" id="count" role="status">20 projects</span></div>
+<section id="work" class="works" aria-labelledby="work-title"><div class="section-head"><div><h2 id="work-title">Find your kind of film.</h2><p>Choose the kind of project you have in mind.</p></div><span class="count" id="count" role="status">23 projects</span></div>
 <div class="pills" role="group" aria-label="Browse projects by brief" hidden><button type="button" data-filter="picks" aria-pressed="true">Studio picks</button><button type="button" data-filter="launch" aria-pressed="false">Product launches</button><button type="button" data-filter="brand" aria-pressed="false">Brand films</button><button type="button" data-filter="explain" aria-pressed="false">Explainers & 3D</button><button type="button" data-filter="channel" aria-pressed="false">Channel edits</button><button type="button" data-filter="film" aria-pressed="false">Short films</button><button type="button" data-filter="all" aria-pressed="false">All work</button></div>
 <div class="grid"><article data-category="launch" data-refs="" data-note="Vertical launch reel made for WTR (shopwtr.com), built on live screen captures of their interactive boating map: water-route planning, satellite route view and statewide spot filters, cut with WTR's brand fonts and colors, text-behind-subject mattes, tracked callouts and a phone mockup.">
   <a class="card portrait" href="assets/v2/reel-wtr-boating-map.mp4" id="film-2">
     <div class="shot"><img loading="lazy" src="assets/v2/posters/wtr-boating-map.jpg" alt="WTR interactive boating map vertical reel"><span class="watch">▶ 0:27</span></div>
     <p class="meta">Product launch · WTR</p><h3>WTR — Interactive Boating Map</h3><p class="description">Real map captures, tracked labels and a phone mockup show boaters how to plan a water route.</p>
+  </a>
+</article>
+<article data-category="launch" data-refs="" data-note="Vertical TikTok product ad built for fast mobile viewing: tight product pacing, bold captions and a direct sell.">
+  <a class="card portrait" href="assets/sugar-dolls/sugar-dolls-lip-tint.mp4" id="film-3">
+    <div class="shot"><img loading="lazy" src="assets/sugar-dolls/poster.jpg" alt="Sugar Dolls Lip Tint TikTok product ad"><span class="watch">▶ 0:15</span></div>
+    <p class="meta">Vertical product ad</p><h3>Sugar Dolls — Lip Tint</h3><p class="description">Tight product shots and bold captions turn a lip tint demo into a 15-second TikTok spot.</p>
   </a>
 </article>
 <article data-category="brand" data-refs="assets/v2/ref-leica-camera.jpg" data-note="Golden-hour Lisbon street cinema frozen into monochrome stills on each shutter release.">
@@ -571,12 +577,6 @@ html.intro-active .hero>img{transition:transform .92s cubic-bezier(0.22,1,0.36,1
     <p class="meta">Independent brand concept</p><h3>Nike — 5:00 AM</h3><p class="description">A runner’s journey from a wet predawn street to a sunlit bridge, told in 35 seconds.</p>
   </a>
 </article>
-<article data-category="launch" data-refs="" data-note="Vertical TikTok product ad built for fast mobile viewing: tight product pacing, bold captions and a direct sell.">
-  <a class="card portrait" href="assets/sugar-dolls/sugar-dolls-lip-tint.mp4" id="film-3">
-    <div class="shot"><img loading="lazy" src="assets/sugar-dolls/poster.jpg" alt="Sugar Dolls Lip Tint TikTok product ad"><span class="watch">▶ 0:15</span></div>
-    <p class="meta">Vertical product ad</p><h3>Sugar Dolls — Lip Tint</h3><p class="description">Tight product shots and bold captions turn a lip tint demo into a 15-second TikTok spot.</p>
-  </a>
-</article>
 <article data-category="film" data-refs="assets/v2/ref-sixteen-dawns.jpg" data-note="Inside an orbital viewing bay, a solitary observer watches Earth's eclipsed horizon ignite into sunrise.">
   <a class="card " href="assets/v2/sixteen-dawns.mp4" id="film-9">
     <div class="shot"><img loading="lazy" src="assets/v2/posters/sixteen-dawns.jpg" alt="Sixteen Dawns short film"><span class="watch">▶ 0:50</span></div>
@@ -589,10 +589,22 @@ html.intro-active .hero>img{transition:transform .92s cubic-bezier(0.22,1,0.36,1
     <p class="meta">Original short film</p><h3>Foil Breach</h3><p class="description">A cracked holographic card opens across anime, clay, mirror cosmos and caldera before something follows him home.</p>
   </a>
 </article>
+<article data-category="film" data-refs="" data-note="Episode 10 of an original Filipino vertical drama series made with AI-generated scenes and characters. Four characters stay consistent across a flooded garage, a private study, a shipping yard and a glass sky bridge, with Tagalog dialogue, subtitles and one continuous colour look.">
+  <a class="card portrait" href="assets/v2/drama-walang-pader-ep10.mp4" id="film-21">
+    <div class="shot"><img loading="lazy" src="assets/v2/posters/walang-pader-ep10.jpg" alt="Walang Pader episode 10 AI vertical drama"><span class="watch">▶ 3:00</span></div>
+    <p class="meta">Original AI drama series</p><h3>Walang Pader — Episode 10</h3><p class="description">A half-billion-peso secret pulls two heirs into the same trap in a three-minute Tagalog episode.</p>
+  </a>
+</article>
 <article data-category="channel" data-refs="" data-note="Talking-head reel rebuilt from a 61-second raw take: cut 18 seconds of dead air and filler to sharpen the hook and conflict turn, layered with beat-synced motion graphics (12,000+ counter, eBay-to-Amazon flow card, $100K+ profit curve, split collage, error-alert cascade and kinetic typography), dynamic A/B-cam punch-ins, film-burn glitch transitions, vocal polish and 28 timed SFX.">
   <a class="card portrait" href="assets/v2/reel-e2a-talking-head.mp4" id="film-7">
     <div class="shot"><img loading="lazy" src="assets/v2/posters/e2a-talking-head.jpg" alt="E2A Flipping talking-head motion graphics vertical reel"><span class="watch">▶ 0:44</span></div>
     <p class="meta">Talking-head edit</p><h3>E2A Flipping — Talking-Head Edit</h3><p class="description">A 61-second take becomes a 44-second reel with a tighter hook, animated charts and a polished vocal track.</p>
+  </a>
+</article>
+<article data-category="channel" data-refs="" data-note="Independent edit of public NASA footage, not affiliated with NASA: one minute cut from a 20-minute space station Q&amp;A with astronaut Mark Vande Hei. Pauses removed across 34 pieces, face-tracked from 16:9 to vertical, photo B-roll matched to his words, word-by-word captions and a grade that drains and returns with the story.">
+  <a class="card portrait" href="assets/v2/reel-355-days-in-space.mp4" id="film-20">
+    <div class="shot"><img loading="lazy" src="assets/v2/posters/355-days-in-space.jpg" alt="355 Days in Space vertical talking-head edit"><span class="watch">▶ 1:01</span></div>
+    <p class="meta">Independent talking-head edit</p><h3>355 Days in Space</h3><p class="description">A 20-minute astronaut Q&amp;A becomes a one-minute story about handling the bad days.</p>
   </a>
 </article>
 <article data-category="channel" data-refs="" data-note="Editor trial for AI System Club's Instagram Reels: a one-minute talking-head on making designer-made slide decks with Claude. Every line is shown with a real screen recording of the Claude desktop app, torn-paper labels in the channel's own font, a numbered card for each of five skills, 8-bit crab cutaways, a live before-and-after deck and word-by-word captions, all kept below the speaker's face.">
@@ -661,17 +673,23 @@ html.intro-active .hero>img{transition:transform .92s cubic-bezier(0.22,1,0.36,1
     <p class="meta">Long-form YouTube edit</p><h3>VALORANT — Stop Blaming Aim</h3><p class="description">Pro match footage, chapter cards and map annotations illustrate five competitive habits.</p>
   </a>
 </article>
+<article data-category="channel" data-refs="" data-note="Thumbnails made for two GTA 6 clip channels, one in English and one in Spanish. Each keeps the same system: the streamer's reaction on the left, the moment on the right, and a short headline with one word in colour.">
+  <a class="card " href="assets/v2/thumbnails-gta6-clips.jpg" id="film-22">
+    <div class="shot"><img loading="lazy" src="assets/v2/posters/thumbnails-gta6-clips.jpg" alt="Four YouTube thumbnails for GTA 6 clip channels"><span class="watch">View 4</span></div>
+    <p class="meta">YouTube thumbnails</p><h3>Vice Clipped &amp; Puro Vicio — Thumbnails</h3><p class="description">One layout, two languages: a clear reaction, the key moment and a headline you can read on a phone.</p>
+  </a>
+</article>
 <article data-category="explain" data-refs="" data-note="Anatomical study of myocardial contraction, valve mechanics, and arterial circulation.">
   <a class="card portrait" href="assets/v2/med-heart-valves.mp4" id="film-15">
     <div class="shot"><img loading="lazy" src="assets/v2/posters/med-heart-valves.jpg" alt="Cardiac Valves and Arterial Flow 3D medical visual"><span class="watch">▶ 0:10</span></div>
     <p class="meta">3D medical study</p><h3>Cardiac Valves &amp; Flow</h3><p class="description">A close-up animation follows the opening of cardiac valves and the movement of blood.</p>
   </a>
-</article></div><button class="outline more" hidden>Browse all 20 projects ↓</button></section>
+</article></div><button class="outline more" hidden>Browse all 23 projects ↓</button></section>
 <section id="info" class="contact" aria-labelledby="contact-title"><div><p class="overline">Work with Gil Studio</p><h2 id="contact-title">What are you<br><em>working on?</em></h2></div>
 <div><p>Tell me what you’re making, who it’s for and where it will play. If something here feels close, send the film title along with your timing and any footage you already have.</p>
 <a class="btn accent" href="mailto:gil.aistudio@gmail.com?subject=Project%20inquiry&amp;body=Hi%20Gil%2C%0A%0AWe%27re%20making%3A%20%0AAudience%20and%20platform%3A%20%0ATarget%20date%3A%20%0AReference%20or%20footage%3A%20">Email a project brief ↗</a><br><a class="email" href="mailto:gil.aistudio@gmail.com">gil.aistudio@gmail.com</a></div></section></main>
 <footer><span>© Gil Studio · Manila, GMT+8</span><a href="systems.html">Explore our channels ↗</a><a href="#top">Back to top ↑</a></footer></div>
-<dialog aria-labelledby="film-title"><div class="screen-top"><span class="meta" id="film-type"></span><button type="button" class="outline" id="close">Close ×</button></div><video controls playsinline preload="none"></video><div class="detail"><h2 id="film-title"></h2><p id="film-note"></p><details class="references" hidden><summary>Production stills</summary><div></div></details><div class="actions"><a class="btn accent" id="inquire">Discuss a similar project ↗</a><a class="textlink" id="direct">Open video file ↗</a></div></div></dialog>
+<dialog aria-labelledby="film-title"><div class="screen-top"><span class="meta" id="film-type"></span><button type="button" class="outline" id="close">Close ×</button></div><video controls playsinline preload="none"></video><img class="sheet" alt="" hidden><div class="detail"><h2 id="film-title"></h2><p id="film-note"></p><details class="references" hidden><summary>Production stills</summary><div></div></details><div class="actions"><a class="btn accent" id="inquire">Discuss a similar project ↗</a><a class="textlink" id="direct">Open video file ↗</a></div></div></dialog>
 <script>
 const grid = document.querySelector('.grid');
 const cards = [...grid.querySelectorAll('article')];
@@ -703,6 +721,7 @@ more.addEventListener('click', () => {
 showCategory('picks');
 const dialog = document.querySelector('dialog');
 const video = dialog.querySelector('video');
+const sheet = dialog.querySelector('.sheet');
 const refs = dialog.querySelector('details');
 let opener;
 function screenFilm(event, card) {
@@ -728,11 +747,20 @@ function screenFilm(event, card) {
     gallery.append(still);
   });
   video.setAttribute('aria-label', title + '. ' + description);
-  video.poster = card.querySelector('img').src;
-  video.src = link.href;
+  const isImage = /\.(jpe?g|png|webp)$/i.test(link.href);
+  video.hidden = isImage;
+  sheet.hidden = !isImage;
+  document.querySelector('#direct').textContent = isImage ? 'Open full image ↗' : 'Open video file ↗';
+  if (isImage) {
+    sheet.src = link.href;
+    sheet.alt = title;
+  } else {
+    video.poster = card.querySelector('img').src;
+    video.src = link.href;
+  }
   dialog.showModal();
   document.querySelector('#close').focus();
-  video.play().catch(() => {});
+  if (!isImage) video.play().catch(() => {});
 }
 cards.forEach(card => card.querySelector('a').addEventListener('click', event => screenFilm(event, card)));
 document.querySelector('#feature').addEventListener('click', event => screenFilm(event, document.querySelector('#film-9').closest('article')));
