@@ -12,42 +12,27 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
   <link rel="stylesheet" href="styles.css?v=20261208">
-<style>
-:root{color-scheme:dark;--bg:#101110;--surface:#242521;--ink:#f4f1e9;--muted:#b3b1a9;--faint:#a9a69b;--line:#393a34;--accent:#ffba69;--max:1440px}
-.wrap{width:min(var(--max),92%)} .site-head{position:static;background:var(--bg);border:0}.head-inner{height:76px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:25px;font-weight:750;letter-spacing:-1.8px}.mark{width:25px;height:24px;background:repeating-linear-gradient(110deg,var(--accent) 0 4px,transparent 4px 8px);border-radius:50%;transform:rotate(-12deg)}.site-nav a{color:var(--ink);font-size:14px}.site-nav .project{border-radius:30px;padding:10px 16px;background:var(--ink);color:var(--bg);font-weight:650}.site-nav .project:hover{background:var(--accent);color:var(--bg)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.kicker,.caption .meta{font:600 12px/1.5 "Courier New",monospace;letter-spacing:.075em;text-transform:uppercase}.kicker{color:var(--accent);margin:0 0 12px}.mast{background:#1c1d19;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;min-height:320px}.mast-copy{padding:clamp(25px,4.5vw,72px);align-self:center}.mast h1,.channel-top h2{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.045em}.mast h1{font-size:clamp(54px,5.7vw,92px);margin:0 0 15px}.mast h1 em{color:#ffd49c;font-weight:400}.mast-copy>p:last-child{color:var(--muted);font-size:16px;max-width:43ch}.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;transform:skewX(-6deg);overflow:hidden;margin-right:-25px}.frames img{width:100%;height:100%;min-height:0;max-height:380px;object-fit:cover}
-.reach{margin:30px 0 10px;padding:clamp(20px,3vw,38px) 0;border-block:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:10px clamp(24px,4vw,64px)}
-.reach h2{font:400 clamp(52px,6vw,88px)/1.05 var(--serif);letter-spacing:-.045em}
-.reach h2 strong{color:var(--accent);font-weight:inherit}
-.reach p{font-size:16px}.reach p span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
-.sys-index{margin:0;padding:14px 0 30px;border:0;gap:8px}.sys-index a{border:1px solid #54564f;padding:9px 14px;border-radius:30px;color:var(--ink)}.sys-index a:hover{border-color:var(--accent)}.channel-block{padding:32px 0 44px;scroll-margin-top:16px}.channel-top h2{font-size:clamp(32px,3.2vw,54px)}.channel-top h2 span{display:block;margin:9px 0 0;font-family:var(--sans);letter-spacing:0;line-height:1.5}.ch-num{display:none}.channel-ext a{color:var(--accent)}.frame{border-radius:6px}.strip-grid .caption h3{font-size:16px}.strip-grid .caption .meta{color:var(--muted);font-size:11px}.channel-list{padding-bottom:10px}.site-foot{padding:24px 0}.channel-top,.channel-ext{flex-wrap:wrap}
-@media(max-width:720px){.mast{grid-template-columns:1fr}.frames{grid-row:1;height:145px;margin-right:0;transform:none}.frames img{height:145px;object-position:center 35%}.reach{align-items:flex-start;flex-direction:column;gap:8px}.mast-copy{padding:26px}.head-inner{height:auto;padding:13px 0;gap:8px}.brand{font-size:21px;gap:5px}.mark{width:18px;height:18px}.site-nav{display:flex;gap:10px}.site-nav a{display:inline-block;font-size:12px}.site-nav .project{padding:9px}.sys-index{padding-bottom:18px}.strip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:360px){.head-inner{flex-wrap:wrap}.mast-copy{padding:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-</style>
+<link rel="stylesheet" href="channels.css">
 </head>
 <body id="top">
-  <header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Gil Studio</a>
-<nav class="site-nav" aria-label="Main navigation"><a href="index.html#work">Work</a><a href="systems.html" class="is-current" aria-current="page">Channels</a><a class="project" href="index.html#info">Start a project ↗</a></nav></div></header>
-<main><div class="wrap"><section class="mast" aria-labelledby="channels-title"><div class="mast-copy"><p class="kicker">Gil Studio / Channels</p><h1 id="channels-title">Stories told<br><em>in series.</em></h1><p>Explore the illustrated explainers, animated originals and gaming edits we make for recurring short-form series.</p></div><div class="frames" aria-hidden="true"><img src="assets/v2/btv-peter.jpg" alt=""><img src="assets/channels/cb-ep011-lagmaster.jpg" alt=""><img src="assets/channels/cl-hl04-starbucks.jpg" alt=""></div></section>
-<section class="reach" aria-labelledby="reach-title">
-  <h2 id="reach-title"><strong>1M+</strong> views</h2>
-  <p>Across Facebook and YouTube<span>Studio-reported total</span></p>
-</section>
+  <header><a class="brand" href="index.html">Gil Studio</a>
+<nav aria-label="Main"><a href="index.html#work">Films</a><a href="systems.html" aria-current="page">Channels</a><a href="index.html#info">Start a project</a></nav></header>
+<main><div class="wrap"><section class="mast" aria-labelledby="channels-title"><h1 id="channels-title">Stories told in series</h1>
+<div><p class="big"><strong>1M+ views</strong> across Facebook and YouTube<span>Studio-reported total</span></p><p>Illustrated explainers, animated originals and gaming edits, made as recurring short-form series.</p></div></section>
 <nav class="sys-index" aria-label="Channel index">
-          <a href="#behind-the-verse"><span>01</span>Behind the Verse</a>
-          <a href="#choiceblox"><span>02</span>ChoiceBlox</a>
-          <a href="#clearledger"><span>03</span>ClearLedger</a>
-          <a href="#vice-clipped"><span>04</span>Vice Clipped</a>
-          <a href="#puro-vicio"><span>05</span>Puro Vicio</a>
+          <a href="#behind-the-verse">Behind the Verse</a>
+          <a href="#choiceblox">ChoiceBlox</a>
+          <a href="#clearledger">ClearLedger</a>
+          <a href="#vice-clipped">Vice Clipped</a>
+          <a href="#puro-vicio">Puro Vicio</a>
         </nav></div>
 
     <section class="channel-list" aria-label="Automated channels">
       <div class="wrap">
         <!-- 01 BEHIND THE VERSE -->
-        <div class="channel-block" id="behind-the-verse">
+        <div class="channel-block" id="behind-the-verse" data-room="oklch(.86 .08 80)">
           <div class="channel-top">
             <h2><i class="ch-num">01</i>Behind the Verse <span>Illustrated explainers · YouTube account linked as Quiet Minute With God</span></h2>
             <div class="channel-ext">
@@ -62,7 +47,7 @@
               data-note="Hand-drawn 4K elevation map reframing Psalm 23 as a Judean shepherd's seasonal climb."
               data-src="assets/v2/btv-psalm23.mp4"
               data-poster="assets/v2/btv-psalm23.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/v2/btv-psalm23.jpg&quot;)" class="frame is-tall">
                 <img src="assets/v2/btv-psalm23.jpg" alt="Behind the Verse Psalm 23 4K explainer" loading="eager">
                 <video muted loop playsinline preload="none" data-src="assets/v2/btv-psalm23.mp4"></video>
               </div>
@@ -79,7 +64,7 @@
               data-src="assets/v2/btv-peter.mp4"
               data-poster="assets/v2/btv-peter.jpg"
               data-ext="https://www.facebook.com/reel/1136122645853820/">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/v2/btv-peter.jpg&quot;)" class="frame is-tall">
                 <img src="assets/v2/btv-peter.jpg" alt="Behind the Verse Peter's Two Charcoal Fires" loading="eager">
                 <video muted loop playsinline preload="none" data-src="assets/v2/btv-peter.mp4"></video>
               </div>
@@ -95,7 +80,7 @@
               data-note="4K architectural cutaway of a first-century Bethlehem home."
               data-src="assets/channels/btv-ep03-katalyma.mp4"
               data-poster="assets/channels/btv-ep03-katalyma.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/btv-ep03-katalyma.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/btv-ep03-katalyma.jpg" alt="Behind the Verse Katalyma cutaway" loading="eager">
                 <video muted loop playsinline preload="none" data-src="assets/channels/btv-ep03-katalyma.mp4"></video>
               </div>
@@ -111,7 +96,7 @@
               data-note="4K animated study connecting Psalm 23:6 and Exodus 14:9 via the Hebrew verb radaph."
               data-src="assets/channels/btv-ep08-radaph.mp4"
               data-poster="assets/channels/btv-ep08-radaph.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/btv-ep08-radaph.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/btv-ep08-radaph.jpg" alt="Behind the Verse Radaph 4K explainer" loading="eager">
                 <video muted loop playsinline preload="none" data-src="assets/channels/btv-ep08-radaph.mp4"></video>
               </div>
@@ -127,7 +112,7 @@
               data-note="First-century honor-culture story animated in 4K with cue-synced sound."
               data-src="assets/channels/btv-ep13-father-ran.mp4"
               data-poster="assets/channels/btv-ep13-father-ran.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/btv-ep13-father-ran.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/btv-ep13-father-ran.jpg" alt="Behind the Verse The Father Ran" loading="eager">
                 <video muted loop playsinline preload="none" data-src="assets/channels/btv-ep13-father-ran.mp4"></video>
               </div>
@@ -140,7 +125,7 @@
         </div>
 
         <!-- 02 CHOICEBLOX -->
-        <div class="channel-block" id="choiceblox">
+        <div class="channel-block" id="choiceblox" data-room="oklch(.84 .08 235)">
           <div class="channel-top">
             <h2><i class="ch-num">02</i>ChoiceBlox <span>Scripted Blender 3D Shorts</span></h2>
             <div class="channel-ext">
@@ -155,7 +140,7 @@
               data-src="assets/channels/cb-ep011-lagmaster.mp4"
               data-poster="assets/channels/cb-ep011-lagmaster.jpg"
               data-ext="https://youtu.be/HOFDWAQSdjc">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/cb-ep011-lagmaster.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/cb-ep011-lagmaster.jpg" alt="ChoiceBlox LagMaster 3D episode" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cb-ep011-lagmaster.mp4"></video>
               </div>
@@ -172,7 +157,7 @@
               data-src="assets/v2/choiceblox-ep010.mp4"
               data-poster="assets/v2/choiceblox-ep010.jpg"
               data-ext="https://youtube.com/shorts/nFVvWnIRd5k">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/v2/choiceblox-ep010.jpg&quot;)" class="frame is-tall">
                 <img src="assets/v2/choiceblox-ep010.jpg" alt="ChoiceBlox CoolGuy 3D episode" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/v2/choiceblox-ep010.mp4"></video>
               </div>
@@ -189,7 +174,7 @@
               data-src="assets/channels/cb-ep009-shopkeeper.mp4"
               data-poster="assets/channels/cb-ep009-shopkeeper.jpg"
               data-ext="https://youtube.com/shorts/WeARR389EZg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/cb-ep009-shopkeeper.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/cb-ep009-shopkeeper.jpg" alt="ChoiceBlox Shopkeeper 3D episode" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cb-ep009-shopkeeper.mp4"></video>
               </div>
@@ -206,7 +191,7 @@
               data-src="assets/channels/cb-ep008-top5-traps.mp4"
               data-poster="assets/channels/cb-ep008-top5-traps.jpg"
               data-ext="https://youtube.com/shorts/-fC_R0MX9UM">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/cb-ep008-top5-traps.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/cb-ep008-top5-traps.jpg" alt="ChoiceBlox Top 5 Traps 3D episode" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cb-ep008-top5-traps.mp4"></video>
               </div>
@@ -223,7 +208,7 @@
               data-src="assets/channels/cb-ep007-trust-trap.mp4"
               data-poster="assets/channels/cb-ep007-trust-trap.jpg"
               data-ext="https://youtube.com/shorts/kb7LFztyOwY">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/cb-ep007-trust-trap.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/cb-ep007-trust-trap.jpg" alt="ChoiceBlox Split or Steal 3D episode" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cb-ep007-trust-trap.mp4"></video>
               </div>
@@ -236,7 +221,7 @@
         </div>
 
         <!-- 03 CLEARLEDGER -->
-        <div class="channel-block" id="clearledger">
+        <div class="channel-block" id="clearledger" data-room="oklch(.86 .09 160)">
           <div class="channel-top">
             <h2><i class="ch-num">03</i>ClearLedger <span>Animated Finance Explainers · The Hidden Ledger</span></h2>
             <div class="channel-ext">
@@ -251,7 +236,7 @@
               data-src="assets/channels/cl-hl01-delta.mp4"
               data-poster="assets/channels/cl-hl01-delta.jpg"
               >
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/cl-hl01-delta.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/cl-hl01-delta.jpg" alt="ClearLedger Delta Amex animated explainer" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cl-hl01-delta.mp4"></video>
               </div>
@@ -267,7 +252,7 @@
               data-note="48 cents of every ticket dollar goes to film costs; concessions cost 20 cents on the dollar."
               data-src="assets/channels/cl-hl02-popcorn.mp4"
               data-poster="assets/channels/cl-hl02-popcorn.jpg" data-ext="https://youtu.be/_sS0LFaK34k">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/cl-hl02-popcorn.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/cl-hl02-popcorn.jpg" alt="ClearLedger AMC Popcorn economics explainer" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cl-hl02-popcorn.mp4"></video>
               </div>
@@ -283,7 +268,7 @@
               data-note="Breaking down McDonald's $10.4B franchise rent revenue versus $6.0B in royalties."
               data-src="assets/channels/cl-hl03-mcdonalds.mp4"
               data-poster="assets/channels/cl-hl03-mcdonalds.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/cl-hl03-mcdonalds.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/cl-hl03-mcdonalds.jpg" alt="ClearLedger McDonald's rent ledger explainer" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cl-hl03-mcdonalds.mp4"></video>
               </div>
@@ -299,7 +284,7 @@
               data-note="Coffee paid for before it is poured — $1.75B held in stored card and rewards balances."
               data-src="assets/channels/cl-hl04-starbucks.mp4"
               data-poster="assets/channels/cl-hl04-starbucks.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/cl-hl04-starbucks.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/cl-hl04-starbucks.jpg" alt="ClearLedger Starbucks stored card balance explainer" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cl-hl04-starbucks.mp4"></video>
               </div>
@@ -315,7 +300,7 @@
               data-note="How $5.3B in annual membership fees anchors Costco's $10.4B operating income."
               data-src="assets/channels/cl-hl05-costco.mp4"
               data-poster="assets/channels/cl-hl05-costco.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/cl-hl05-costco.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/cl-hl05-costco.jpg" alt="ClearLedger Costco membership fees explainer" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/cl-hl05-costco.mp4"></video>
               </div>
@@ -328,7 +313,7 @@
         </div>
 
         <!-- 04 VICE CLIPPED (CLIP CHANNEL 01) -->
-        <div class="channel-block" id="vice-clipped">
+        <div class="channel-block" id="vice-clipped" data-room="oklch(.82 .1 340)">
           <div class="channel-top">
             <h2><i class="ch-num">04</i>Vice Clipped <span>Clip Channel 01 · English Gaming &amp; Retention</span></h2>
             <div class="channel-ext">
@@ -343,7 +328,7 @@
               data-note="Automated 60fps facecam stack and timed freeze cuts."
               data-src="assets/channels/vc-foltyn-donnie.mp4"
               data-poster="assets/channels/vc-foltyn-donnie.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/vc-foltyn-donnie.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/vc-foltyn-donnie.jpg" alt="Vice Clipped GTA 6 NPC clip" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/vc-foltyn-donnie.mp4"></video>
               </div>
@@ -359,7 +344,7 @@
               data-note="Automated 60fps stacked edit with freeze-zoom punchlines and timed captions."
               data-src="assets/channels/vc-speed-hulk.mp4"
               data-poster="assets/channels/vc-speed-hulk.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/vc-speed-hulk.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/vc-speed-hulk.jpg" alt="Vice Clipped Red Hulk clip" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/vc-speed-hulk.mp4"></video>
               </div>
@@ -375,7 +360,7 @@
               data-note="Automated comedy escalation cut with timed audio hits and payoff freeze."
               data-src="assets/channels/vc-arthur-doomed.mp4"
               data-poster="assets/channels/vc-arthur-doomed.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/vc-arthur-doomed.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/vc-arthur-doomed.jpg" alt="Vice Clipped GTA 6 clip" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/vc-arthur-doomed.mp4"></video>
               </div>
@@ -391,7 +376,7 @@
               data-note="Rapid 13-second zero-dead-air retention edit with automated zoom beat."
               data-src="assets/channels/vc-foltyn-bear.mp4"
               data-poster="assets/channels/vc-foltyn-bear.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/vc-foltyn-bear.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/vc-foltyn-bear.jpg" alt="Vice Clipped Polar Bear clip" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/vc-foltyn-bear.mp4"></video>
               </div>
@@ -408,7 +393,7 @@
               data-src="assets/channels/vc-mikkaa-boat.mp4"
               data-poster="assets/channels/vc-mikkaa-boat.jpg"
               data-ext="https://youtu.be/W4V6bZYHqQ4">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/vc-mikkaa-boat.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/vc-mikkaa-boat.jpg" alt="Vice Clipped Pink Boat clip" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/vc-mikkaa-boat.mp4"></video>
               </div>
@@ -421,7 +406,7 @@
         </div>
 
         <!-- 05 PURO VICIO (CLIP CHANNEL 02) -->
-        <div class="channel-block" id="puro-vicio">
+        <div class="channel-block" id="puro-vicio" data-room="oklch(.83 .1 45)">
           <div class="channel-top">
             <h2><i class="ch-num">05</i>Puro Vicio <span>Clip Channel 02 · Spanish Gaming &amp; Storytelling</span></h2>
             <div class="channel-ext">
@@ -436,7 +421,7 @@
               data-src="assets/channels/pv-rubius-avioneta.mp4"
               data-poster="assets/channels/pv-rubius-avioneta.jpg"
               data-ext="https://youtu.be/sadEVHFH2ho">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/pv-rubius-avioneta.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/pv-rubius-avioneta.jpg" alt="Puro Vicio Rubius Leonida Beach clip" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/pv-rubius-avioneta.mp4"></video>
               </div>
@@ -452,7 +437,7 @@
               data-note="Automated split-screen comparison from 2004 San Andreas to current-gen gameplay."
               data-src="assets/channels/pv-22-anos-gta.mp4"
               data-poster="assets/channels/pv-22-anos-gta.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/pv-22-anos-gta.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/pv-22-anos-gta.jpg" alt="Puro Vicio 22 Years of GTA clip" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/pv-22-anos-gta.mp4"></video>
               </div>
@@ -468,7 +453,7 @@
               data-note="Automated myth-test format with target zoom callout and verdict plate."
               data-src="assets/channels/pv-carrito-mito.mp4"
               data-poster="assets/channels/pv-carrito-mito.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/pv-carrito-mito.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/pv-carrito-mito.jpg" alt="Puro Vicio Shopping Cart myth test" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/pv-carrito-mito.mp4"></video>
               </div>
@@ -484,7 +469,7 @@
               data-note="Frame-accurate trailer detail breakdown edited into a seamless loop."
               data-src="assets/channels/pv-tobillo-lucia.mp4"
               data-poster="assets/channels/pv-tobillo-lucia.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/pv-tobillo-lucia.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/pv-tobillo-lucia.jpg" alt="Puro Vicio Lucia ankle detail" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/pv-tobillo-lucia.mp4"></video>
               </div>
@@ -500,7 +485,7 @@
               data-note="Automated countdown HUD pairing world-simulation clips with narrated pacing."
               data-src="assets/channels/pv-top5-fisica.mp4"
               data-poster="assets/channels/pv-top5-fisica.jpg">
-              <div class="frame is-tall">
+              <div style="--p:url(&quot;assets/channels/pv-top5-fisica.jpg&quot;)" class="frame is-tall">
                 <img src="assets/channels/pv-top5-fisica.jpg" alt="Puro Vicio Top 5 Physics Details" loading="lazy">
                 <video muted loop playsinline preload="none" data-src="assets/channels/pv-top5-fisica.mp4"></video>
               </div>
@@ -557,5 +542,9 @@
   </div>
 
   <script src="main.js"></script>
+<script>
+(() => { const seen = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) document.documentElement.style.setProperty('--room', e.target.dataset.room); }), { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('[data-room]').forEach(b => seen.observe(b)); })();
+</script>
 </body>
 </html>
