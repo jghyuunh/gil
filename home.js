@@ -3,14 +3,17 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const url = new URL(location.href), root = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const MAIL = 'gil.aistudio@gmail.com', KB = 6;
 const mailto = (subject, body) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-const setUrl = (k, v) => { v ? url.searchParams.set(k, v) : url.searchParams.delete(k); history.replaceState(null, '', url); };
+const setUrl = (k, v, push) => { const u = new URL(location.href); v ? u.searchParams.set(k, v) : u.searchParams.delete(k); history[push ? 'pushState' : 'replaceState'](push ? { player: true } : history.state, '', u); };
 
 /* ---- pick a job type ----  a link like ?for=long-form opens on that type */
 const cards = $$('.card'), grid = $('#grid');
 const PICK = { start: ['', 'that show the range'], ads: ['product ads', 'in product ads'], 'talking-head': ['talking heads and podcasts', 'cut from people talking'], 'long-form': ['long-form YouTube', 'of longer storytelling'],
   explainers: ['explainers and courses', 'that explain something'], ai: ['AI video and drama', 'made with AI or 3D'], thumbnails: ['thumbnails', 'of stills and brand rules'], all: ['', 'in total'] };
+const headline = k => $('#hero-for').replaceChildren(...(PICK[k][0] || 'ads, reels and YouTube').split(/(long-form)/).map(s => s === 'long-form' ? Object.assign(document.createElement('span'), { className: 'whole', textContent: s }) : s));
 function pick(k, first) {
   const run = () => {
+    const row = $('.picks'), y = row.getBoundingClientRect().top; headline(k);
+    if (!first) scrollBy({ top: row.getBoundingClientRect().top - y, behavior: 'instant' });
     root.dataset.pick = k; let n = 0;
     cards.forEach(c => { c.hidden = 'unlisted' in c.dataset || (k !== 'all' && !c.dataset.for.split(' ').includes(k)); n += !c.hidden; });
     // the closest match leads: videos made for this job type come before ones that only touch it
@@ -24,8 +27,7 @@ function pick(k, first) {
 }
 function rank(c, k) { const f = c.dataset.for.split(' ').filter(x => x !== 'start'); return cards.indexOf(c) + (k === 'start' || k === 'all' || f[0] === k ? 0 : 100); }
 $('.picks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.pick); });
-const asked = PICK[url.searchParams.get('for')] ? url.searchParams.get('for') : 'start';
-if (PICK[asked][0]) $('#hero-for').replaceChildren(...PICK[asked][0].split(/(long-form)/).map(s => s === 'long-form' ? Object.assign(document.createElement('span'), { className: 'whole', textContent: s }) : s));
+const asked = Object.hasOwn(PICK, url.searchParams.get('for')) ? url.searchParams.get('for') : 'start';
 pick(asked, true);
 
 /* ---- the film made of code ----  a link like ?to=Acme makes it greet that company */
@@ -50,25 +52,27 @@ new ResizeObserver(size).observe(box);
 Promise.all([document.fonts.load('800 100px Anybody'), document.fonts.load('600 30px "Instrument Sans"')]).catch(() => {}).then(() => { size(); requestAnimationFrame(tick); });
 
 /* ---- player ----  a link like ?watch=valorant opens straight on that video */
-const dlg = $('#player'), vid = $('#p-video'), img = $('#p-image'), full = $('#p-full'); let now;
+const dlg = $('#player'), vid = $('#p-video'), img = $('#p-image'), full = $('#p-full'); let now, arriving = false;
 function open(c) {
-  now = c; const a = c.querySelector('a'), src = a.getAttribute('href'), title = c.querySelector('strong').textContent, isVideo = src.endsWith('.mp4');
+  now = c; const a = c.querySelector('a'), src = a.dataset.preview || a.getAttribute('href'), title = c.querySelector('strong').textContent, isVideo = src.endsWith('.mp4');
   $('#p-title').textContent = title; $('#p-kind').textContent = c.querySelector('.kind').textContent; $('#p-note').textContent = c.querySelector('.note').textContent;
   vid.hidden = !isVideo; img.hidden = isVideo; vid.pause();
   if (isVideo) { vid.style.setProperty('--ar', c.style.getPropertyValue('--ar')); vid.poster = c.querySelector('img').src; vid.src = src; vid.setAttribute('aria-label', title); } else { vid.removeAttribute('src'); img.src = src; img.alt = title; }
   const len = c.querySelector('.dur').textContent, link = c.dataset.full;
   full.hidden = $('#p-part').hidden = !link; if (link) { full.href = link; full.textContent = `Watch all ${len} on Google Drive`; $('#p-part').textContent = 'You are watching the opening.'; }
   $('#p-ask').href = mailto(`Something like ${title}`, `Hi Gil,\n\nI watched ${title} and need something similar.\n\nWhat the video is for: \nWhen I need it: `);
-  if (!dlg.open) dlg.showModal(); setUrl('watch', c.dataset.slug); if (isVideo) vid.play().catch(() => {});
+  const fresh = !dlg.open; if (fresh) dlg.showModal(); setUrl('watch', c.dataset.slug, fresh && !arriving); if (isVideo) vid.play().catch(() => {});
 }
-const step = n => { const l = cards.filter(c => !c.hidden).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1); open(l[(l.indexOf(now) + n + l.length) % l.length] || l[0]); };
-grid.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a.closest('.card')); });
+const step = n => { const l = cards.filter(c => !c.hidden || c === now).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1); open(l[(l.indexOf(now) + n + l.length) % l.length] || l[0]); };
+grid.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || !dlg.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a.closest('.card')); });
 $('#p-prev').onclick = () => step(-1); $('#p-next').onclick = () => step(1); $('#p-close').onclick = () => dlg.close();
 full.addEventListener('click', () => vid.pause());
-dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); setUrl('watch', ''); });
-const wanted = cards.find(c => c.dataset.slug === url.searchParams.get('watch')); if (wanted) open(wanted);
+dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); if (history.state?.player) history.back(); else setUrl('watch', ''); });
+addEventListener('popstate', () => { const c = cards.find(x => x.dataset.slug === new URL(location.href).searchParams.get('watch')); if (c) { arriving = true; open(c); arriving = false; } else if (dlg.open) dlg.close(); });
+const wanted = cards.find(c => c.dataset.slug === url.searchParams.get('watch')); if (wanted && dlg.showModal) { arriving = true; open(wanted); arriving = false; }
 
 /* ---- small things ---- */
 $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(MAIL); b.textContent = 'Copied'; } catch { b.textContent = 'Could not copy'; } setTimeout(() => b.textContent = 'Copy address', 2000); });
 const diff = (480 + new Date().getTimezoneOffset()) / 60, hrs = `${Math.abs(diff)} hour${Math.abs(diff) === 1 ? '' : 's'}`;
-$('#clock').textContent = `It's ${new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit' })} in Manila` + (diff ? `, ${hrs} ${diff > 0 ? 'ahead of' : 'behind'} you.` : ', the same time as you.');
+const clock = () => { $('#clock').textContent = `It's ${new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit' })} in Manila` + (diff ? `, ${hrs} ${diff > 0 ? 'ahead of' : 'behind'} you.` : ', the same time as you.'); };
+clock(); setInterval(clock, 30000);

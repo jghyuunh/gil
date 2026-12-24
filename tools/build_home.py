@@ -16,9 +16,10 @@ def card(f):
     dur = clock(d) if video else 'Image'
     off = '' if 'start' in f['for'].split() else ' hidden'
     extra = f' data-full="{esc(f["full"])}"' if f.get('full') else ''
+    prev = f' data-preview="{f["src"]}"' if f.get('full') else ''
     strip = f'<img class="strip" src="assets/cards/{s}-strip.webp" alt="" loading="lazy" width="1000" height="32">' if video else ''
     return (f'    <li class="card" style="--ar:{ar:.4f}" data-slug="{s}" data-for="{f["for"]}"{" data-unlisted" if f.get("hidden") else ""}{extra}{off}>\n'
-            f'      <a href="{f["src"]}"><span class="pic"><img src="assets/cards/{s}.webp" alt="" loading="lazy" width="{im.width}" height="{im.height}"><span class="dur">{dur}</span></span>{strip}<strong>{esc(f["title"])}</strong></a>\n'
+            f'      <a href="{esc(f.get("full") or f["src"])}"{prev}><span class="pic"><img src="assets/cards/{s}.webp" alt="" loading="lazy" width="{im.width}" height="{im.height}"><span class="dur">{dur}</span></span>{strip}<strong>{esc(f["title"])}</strong></a>\n'
             f'      <p class="kind">{esc(f["kind"])}</p><p class="note">{esc(f["note"])}</p>\n    </li>')
 n = sum('start' in f['for'].split() for f in films)
 page = open('tools/home.template.html', encoding='utf8').read()
