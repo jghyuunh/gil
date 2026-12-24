@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gil, video editor for ads, reels and YouTube</title>
+<meta name="description" content="Video editor in Manila for product ads, talking-head reels, long-form YouTube, explainers and AI video. First draft in 24 to 48 hours.">
+<meta name="theme-color" content="#f1c48f">
+<meta property="og:title" content="Gil, video editor for ads, reels and YouTube"><meta property="og:description" content="Pick the kind of video you need and watch the closest matches. First draft in 24 to 48 hours."><meta property="og:image" content="https://jghyuunh.github.io/gil/assets/cards/og-home.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="intro.css"><link rel="stylesheet" href="home.css">
+<script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) return;
+        if (/[?&]watch=/.test(window.location.search)) return;
+        var params = new URLSearchParams(window.location.search);
+        var force = params.get("intro") === "1";
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var isReload = nav && nav.type === "reload";
+        var seen = sessionStorage.getItem("gil_intro_seen") === "1";
+        if (force || isReload || !seen) {
+          document.documentElement.classList.add("intro-active");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<!-- Made by tools/build_home.py from tools/home.template.html and tools/films.json. Edit those, then run it. -->
+<body id="top">
+  <!-- EDITORIAL CINEMA SLATE & SPLIT-GATE INTRO -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="intro-half is-top"></div>
+    <div class="intro-half is-bot"></div>
+    <div class="intro-seam"></div>
+    <div class="intro-flash"></div>
+
+    <div class="intro-stage">
+      <div class="intro-slate">
+        <div class="intro-clapper-wrap">
+          <div class="intro-clapper-arm">
+            <div class="intro-clapper-stripes"></div>
+          </div>
+          <div class="intro-clapper-base">
+            <div class="intro-clapper-stripes is-base"></div>
+          </div>
+          <span class="intro-hinge"></span>
+        </div>
+        <div class="intro-slate-meta">
+          <span class="intro-tag">Gil Studio</span>
+          <span class="intro-sc" id="intro-sc">CUT 01 / 04</span>
+          <span class="intro-tc" id="intro-tc">00:00:00:00</span>
+        </div>
+      </div>
+
+      <div class="intro-gate">
+        <div class="intro-gate-inner">
+          <img class="intro-frame is-active" src="assets/v2/posters/leica-m.jpg" alt="" loading="eager" decoding="sync">
+          <img class="intro-frame" src="assets/v2/posters/sony-xm5.jpg" alt="" loading="eager" decoding="sync">
+          <img class="intro-frame" src="assets/v2/posters/tomford-oudwood.jpg" alt="" loading="eager" decoding="sync">
+          <img class="intro-frame" src="assets/v2/posters/hero-reel-wide.jpg" alt="" loading="eager" decoding="sync">
+        </div>
+        <span class="intro-tick tl"></span>
+        <span class="intro-tick tr"></span>
+        <span class="intro-tick bl"></span>
+        <span class="intro-tick br"></span>
+        <div class="intro-progress"><span class="intro-progress-bar"></span></div>
+      </div>
+
+      <div class="intro-wordmark">
+        <div class="intro-mask">
+          <p class="intro-title">Gil Studio <em>— Selected Works</em></p>
+        </div>
+        <div class="intro-mask">
+          <p class="intro-sub">Manila · Commercial Direction &amp; Short Films</p>
+        </div>
+      </div>
+    </div>
+
+    <span class="intro-skip-hint">Click to enter</span>
+  </div>
+
+<a href="#work" class="skip">Skip to the videos</a>
+<header><a class="brand" href="#top">Gil Studio</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="systems.html">Channels</a><a href="#info">Contact</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Video editor for <span id="hero-for">ads, reels and YouTube</span></h1>
+    <p class="lede">I'm Gil, in Manila. I have 3 years of editing behind me, and I make AI video when there is no footage to cut.</p>
+    <div class="actions"><a class="btn" href="#work">Watch my work</a><a class="btn is-line" data-mail href="mailto:gil.aistudio@gmail.com">Email me</a></div>
+  </div>
+  <figure class="film">
+    <div class="film-box" data-shape="1"><canvas id="film" role="img" aria-label="A short animated introduction: Hi, I'm Gil. 61 seconds of raw take become 44 seconds worth keeping. Reels, feed ads and YouTube videos. First draft in 24 to 48 hours. Send me the footage."></canvas></div>
+    <figcaption><button type="button" id="film-play" aria-pressed="false">Pause</button>
+      <span class="shapes" role="group" aria-label="Shape of the film"><button type="button" data-shape="0.5625" aria-pressed="false">9:16</button><button type="button" data-shape="1" aria-pressed="true">1:1</button><button type="button" data-shape="1.7778" aria-pressed="false">16:9</button></span></figcaption>
+  </figure>
+</section>
+
+<section id="work" class="work" aria-labelledby="work-title">
+  <h2 id="work-title">What do you need edited?</h2>
+  <div class="picks" role="group" aria-label="Type of video">
+%PICKS%
+  </div>
+  <div class="work-line"><p id="count" role="status">%COUNT%</p><p class="key"><img src="assets/cards/e2a-talking-head-strip.webp" alt="" width="120" height="14">The strip under each video is the whole edit, start to finish. Every hard edge is a cut.</p></div>
+  <ul class="grid" id="grid">
+%FILMS%
+  </ul>
+</section>
+
+<section class="terms" aria-labelledby="terms-title">
+  <h2 id="terms-title">How a job goes</h2>
+  <dl>
+    <div><dt>You send</dt><dd>Raw footage, product photos, or only a script.</dd></div>
+    <div><dt>First draft</dt><dd>In 24 to 48 hours.</dd></div>
+    <div><dt>Changes</dt><dd>Two rounds of revisions.</dd></div>
+    <div><dt>Setup</dt><dd>Per video, or a set number of videos each week.</dd></div>
+    <div><dt>Tools</dt><dd>DaVinci Resolve, CapCut, Blender, ElevenLabs, Google Flow, Nano Banana, Claude, and my own render scripts.</dd></div>
+  </dl>
+</section>
+
+<section class="blocks" aria-labelledby="blocks-title">
+  <a href="blocks.html"><img src="assets/cards/blocks-page.webp" alt="" loading="lazy" width="1400" height="820"><span><strong id="blocks-title">See the films cut open</strong><span>The same work as solid 3D blocks you can slice at any second. Best on a computer.</span></span></a>
+</section>
+
+<section id="info" class="info" aria-labelledby="info-title">
+  <h2 id="info-title">Tell me about the video</h2>
+  <p>What it's for, roughly how long, and when you need it. A link to a video you like helps.</p>
+  <p class="mail-line"><a class="mail" data-mail href="mailto:gil.aistudio@gmail.com">gil.aistudio@gmail.com</a><button type="button" id="copy">Copy address</button></p>
+  <p id="clock">Manila is GMT+8.</p>
+</section>
+</main>
+<footer><span>Gil Studio, Manila</span><button type="button" id="replay-intro">Replay the slate</button><a href="#top">Back to top</a></footer>
+
+<dialog id="player" aria-labelledby="p-title">
+  <div class="p-top"><button type="button" id="p-prev">Previous</button><button type="button" id="p-next">Next</button><button type="button" id="p-close">Close</button></div>
+  <div class="p-body"><div class="p-screen"><video id="p-video" controls playsinline></video><img id="p-image" alt="" hidden></div>
+  <div class="p-info"><h2 id="p-title" tabindex="-1" autofocus></h2><p id="p-kind"></p><p id="p-note"></p>
+    <p id="p-part" hidden></p>
+    <p class="actions"><a class="btn" id="p-full" target="_blank" rel="noopener" hidden></a><a class="btn is-line" id="p-ask">Ask for one like this</a></p></div></div>
+</dialog>
+<script src="intro.js"></script>
+<script type="module" src="home.js"></script>
+</body></html>

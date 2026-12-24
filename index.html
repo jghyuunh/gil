@@ -2,19 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gil Studio: films, cut open</title>
-<meta name="description" content="Brand films, product launch reels, motion explainers and channel edits by Gil Studio in Manila. Every film is shown as a solid block you can cut open at any second.">
-<meta name="theme-color" content="#101110">
-<meta property="og:title" content="Gil Studio: films, cut open"><meta property="og:description" content="Every film is a solid block, frame after frame. Cut one open at any second and it plays from there."><meta property="og:image" content="https://jghyuunh.github.io/gil/assets/v2/og.jpg"><meta property="og:type" content="website">
+<title>Gil, video editor for ads, reels and YouTube</title>
+<meta name="description" content="Video editor in Manila for product ads, talking-head reels, long-form YouTube, explainers and AI video. First draft in 24 to 48 hours.">
+<meta name="theme-color" content="#f1c48f">
+<meta property="og:title" content="Gil, video editor for ads, reels and YouTube"><meta property="og:description" content="Pick the kind of video you need and watch the closest matches. First draft in 24 to 48 hours."><meta property="og:image" content="https://jghyuunh.github.io/gil/assets/cards/og-home.jpg"><meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
-<link rel="stylesheet" href="intro.css"><link rel="stylesheet" href="cut.css"><link rel="preload" href="assets/cut/blocks.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="intro.css"><link rel="stylesheet" href="home.css">
 <script>document.documentElement.classList.add('js')</script>
   <script>
     (function () {
       try {
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduced) return;
+        if (/[?&]watch=/.test(window.location.search)) return;
         var params = new URLSearchParams(window.location.search);
         var force = params.get("intro") === "1";
         var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
@@ -27,6 +28,7 @@
     })();
   </script>
 </head>
+<!-- Made by tools/build_home.py from tools/home.template.html and tools/films.json. Edit those, then run it. -->
 <body id="top">
   <!-- EDITORIAL CINEMA SLATE & SPLIT-GATE INTRO -->
   <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
@@ -80,239 +82,187 @@
     <span class="intro-skip-hint">Click to enter</span>
   </div>
 
-<a href="#work" class="skip">Skip to the films</a>
-<canvas id="stage" aria-hidden="true"></canvas>
+<a href="#work" class="skip">Skip to the videos</a>
 <header><a class="brand" href="#top">Gil Studio</a>
-<nav aria-label="Main"><a href="#work">Films</a><a href="systems.html">Channels</a><a href="#info">Start a project</a></nav></header>
+<nav aria-label="Main"><a href="#work">Work</a><a href="systems.html">Channels</a><a href="#info">Contact</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <h1 id="hero-title">Films, cut <span class="word-open">open.</span></h1>
+    <h1 id="hero-title">Video editor for <span id="hero-for">ads, reels and YouTube</span></h1>
+    <p class="lede">I'm Gil, in Manila. I have 3 years of editing behind me, and I make AI video when there is no footage to cut.</p>
+    <div class="actions"><a class="btn" href="#work">Watch my work</a><a class="btn is-line" data-mail href="mailto:gil.aistudio@gmail.com">Email me</a></div>
   </div>
-  <div class="hero-beam" tabindex="0" role="button" aria-label="Ten films joined end to end. Left and right arrows change film, Enter plays it."><div class="hero-mark" aria-hidden="true"><b></b><span></span></div></div>
-  <div class="hero-side"><p>Each block here is one finished film, every frame stacked in order. Cut it at any second and it plays from there.</p>
-    <p>Brand films, launch reels, explainers and channel edits, made in Manila for teams anywhere.</p></div>
-  <img class="poster hero-poster" src="assets/v2/posters/foil-breach.jpg" alt="">
-  <video id="hero-clip" src="assets/cut/hero-cuts.mp4" muted playsinline preload="none" hidden></video>
+  <figure class="film">
+    <div class="film-box" data-shape="1"><canvas id="film" role="img" aria-label="A short animated introduction: Hi, I'm Gil. 61 seconds of raw take become 44 seconds worth keeping. Reels, feed ads and YouTube videos. First draft in 24 to 48 hours. Send me the footage."></canvas></div>
+    <figcaption><button type="button" id="film-play" aria-pressed="false">Pause</button>
+      <span class="shapes" role="group" aria-label="Shape of the film"><button type="button" data-shape="0.5625" aria-pressed="false">9:16</button><button type="button" data-shape="1" aria-pressed="true">1:1</button><button type="button" data-shape="1.7778" aria-pressed="false">16:9</button></span></figcaption>
+  </figure>
 </section>
 
 <section id="work" class="work" aria-labelledby="work-title">
-  <div class="work-head"><h2 id="work-title">The whole stack, to scale</h2><p id="count" role="status"></p></div>
-  <div class="pills" role="group" aria-label="Filter films by type"><button type="button" data-filter="all" aria-pressed="true">Everything</button><button type="button" data-filter="launch" aria-pressed="false">Product launches</button><button type="button" data-filter="brand" aria-pressed="false">Brand films</button><button type="button" data-filter="explain" aria-pressed="false">Explainers and 3D</button><button type="button" data-filter="channel" aria-pressed="false">Channel edits</button><button type="button" data-filter="film" aria-pressed="false">Short films</button></div>
-  <div class="stack"><ul class="stack-rows">
-      <li class="film" data-category="launch" data-room="0.85 0.075 225" data-cut="0.3" data-poster="assets/v2/posters/wtr-boating-map.jpg" data-refs="" data-note="Vertical launch reel made for WTR (shopwtr.com), built on live screen captures of their interactive boating map: water-route planning, satellite route view and statewide spot filters, cut with WTR's brand fonts and colors, text-behind-subject mattes, tracked callouts and a phone mockup.">
-        <a href="assets/v2/reel-wtr-boating-map.mp4" id="film-2"><h3>WTR: Interactive Boating Map</h3></a>
-        <span class="kind">Product launch · WTR</span><span class="dur">0:27</span>
-        <p class="about">Real map captures, tracked labels and a phone mockup show boaters how to plan a water route.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/wtr-boating-map.jpg" alt="WTR interactive boating map vertical reel">
-      </li>
-      <li class="film" data-category="launch" data-room="0.85 0.07 15" data-cut="0.45" data-poster="assets/sugar-dolls/poster.jpg" data-refs="" data-note="Vertical TikTok product ad built for fast mobile viewing: tight product pacing, bold captions and a direct sell.">
-        <a href="assets/sugar-dolls/sugar-dolls-lip-tint.mp4" id="film-3"><h3>Sugar Dolls: Lip Tint</h3></a>
-        <span class="kind">Vertical product ad</span><span class="dur">0:15</span>
-        <p class="about">Tight product shots and bold captions turn a lip tint demo into a 15-second TikTok spot.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/sugar-dolls/poster.jpg" alt="Sugar Dolls Lip Tint TikTok product ad">
-      </li>
-      <li class="film" data-category="brand" data-room="0.85 0.09 72" data-cut="0.6" data-poster="assets/v2/posters/leica-m.jpg" data-refs="assets/v2/ref-leica-camera.jpg" data-note="Golden-hour Lisbon street cinema frozen into monochrome stills on each shutter release.">
-        <a href="assets/v2/ad-leica-m.mp4" id="film-11"><h3>Leica M: Hold the Light</h3></a>
-        <span class="kind">Independent brand concept</span><span class="dur">0:38</span>
-        <p class="about">Each shutter click turns a moving Lisbon street into a monochrome photograph.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/leica-m.jpg" alt="Leica M Hold the Light spec commercial">
-      </li>
-      <li class="film" data-category="explain" data-room="0.87 0.1 155" data-cut="0.55" data-poster="assets/v2/posters/gmi-lp-bonds.jpg" data-refs="assets/v2/ref-gmi-launchpad.jpg|assets/v2/ref-gmi-architecture.jpg" data-note="Partner-facing B2B 2D product explainer for GonnaMakeIt (gonnamakeit.com) built in a clean Stripe/Linear dark fintech aesthetic with zero stock footage: real inline GMI SVG brand assets, interactive 3-step Launchpad minting flow, dual-track 20-year Uniswap V3 lock &amp; tradeable Bond NFT marketplace architecture, compliance-checked simple-interest APR tier graphs, live Global Stats dual charts and synced web .srt captions.">
-        <a href="assets/v2/ad-gmi-lp-bonds.mp4" id="film-8"><h3>GMI: LP Bonds Explainer</h3></a>
-        <span class="kind">Partner explainer · GMI</span><span class="dur">1:12</span>
-        <p class="about">A three-step animation walks partners through the minting flow, from the launchpad to the bond marketplace.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/gmi-lp-bonds.jpg" alt="GonnaMakeIt GMI LP Bonds 2D product explainer motion design">
-      </li>
-      <li class="film" data-category="brand" data-room="0.84 0.08 48" data-cut="0.42" data-poster="assets/v2/posters/nike-5am.jpg" data-refs="assets/v2/ref-nike.jpg" data-note="One runner from rain-slicked predawn streets to a golden sunrise bridge.">
-        <a href="assets/v2/ad-nike-5am.mp4" id="film-0"><h3>Nike: 5:00 AM</h3></a>
-        <span class="kind">Independent brand concept</span><span class="dur">0:35</span>
-        <p class="about">A runner’s journey from a wet predawn street to a sunlit bridge, told in 35 seconds.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/nike-5am.jpg" alt="Nike 5:00 AM spec commercial">
-      </li>
-      <li class="film" data-category="film" data-room="0.82 0.08 245" data-cut="0.47" data-poster="assets/v2/posters/sixteen-dawns.jpg" data-refs="assets/v2/ref-sixteen-dawns.jpg" data-note="Inside an orbital viewing bay, a solitary observer watches Earth's eclipsed horizon ignite into sunrise.">
-        <a href="assets/v2/sixteen-dawns.mp4" id="film-9"><h3>Sixteen Dawns</h3></a>
-        <span class="kind">Original short film</span><span class="dur">0:50</span>
-        <p class="about">An observer, an orbital window and the moment Earth’s horizon catches the sun.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/sixteen-dawns.jpg" alt="Sixteen Dawns short film">
-      </li>
-      <li class="film" data-category="film" data-room="0.8 0.09 305" data-cut="0.155" data-poster="assets/v2/posters/foil-breach.jpg" data-refs="assets/v2/ref-foil-breach-sheets.jpg|assets/v2/ref-foil-breach-caldera.jpg" data-note="A 45-second multiverse short built from locked character sheets, creature turnarounds and a single midnight bedroom plate. The camera dives through a holographic dragon card across 90s cel anime, stop-motion clay, a shattered mirror cosmos and a volcanic caldera clash before returning to the exact opening room, upscaled locally to 1080p with native sound design.">
-        <a href="assets/v2/film-foil-breach.mp4" id="film-19"><h3>Foil Breach</h3></a>
-        <span class="kind">Original short film</span><span class="dur">0:45</span>
-        <p class="about">A cracked holographic card opens across anime, clay, mirror cosmos and caldera before something follows him home.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/foil-breach.jpg" alt="Foil Breach multiverse short film">
-      </li>
-      <li class="film" data-category="film" data-room="0.83 0.05 195" data-cut="0.4" data-poster="assets/v2/posters/walang-pader-ep10.jpg" data-refs="" data-note="Episode 10 of an original Filipino vertical drama series made with AI-generated scenes and characters. Four characters stay consistent across a flooded garage, a private study, a shipping yard and a glass sky bridge, with Tagalog dialogue, subtitles and one continuous colour look.">
-        <a href="assets/v2/drama-walang-pader-ep10.mp4" id="film-21"><h3>Walang Pader: Episode 10</h3></a>
-        <span class="kind">Original AI drama series</span><span class="dur">3:00</span>
-        <p class="about">A half-billion-peso secret pulls two heirs into the same trap in a three-minute Tagalog episode.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/walang-pader-ep10.jpg" alt="Walang Pader episode 10 AI vertical drama">
-      </li>
-      <li class="film" data-category="channel" data-room="0.8 0.09 265" data-cut="0.3" data-poster="assets/v2/posters/this-is-my-country.jpg" data-refs="" data-note="Ten-minute talking-head story edited for the Making Sense YouTube channel; the channel did not release it. Retakes, pauses and off-camera glances are trimmed out, and the narrator shares the screen with moving photos, articles, place and date labels. Twelve credited interview clips with captions, chapter cards between acts, and music that turns with the story.">
-        <a href="assets/v2/longform-this-is-my-country.mp4" id="film-27"><h3>Making Sense: This Is My Country</h3></a>
-        <span class="kind">Long-form talking head · Unreleased cut</span><span class="dur">10:04</span>
-        <p class="about">A raw on-camera recording becomes a ten-minute story with matched visuals, captioned interviews and chapter cards.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/this-is-my-country.jpg" alt="Narrator beside a portrait in a split-screen long-form YouTube edit">
-      </li>
-      <li class="film" data-category="channel" data-room="0.8 0.1 25" data-cut="0.35" data-poster="assets/v2/posters/who-taught-them-this.jpg" data-refs="" data-note="Eight-minute talking-head commentary edited for the Making Sense YouTube channel; the channel did not release it. Repeated takes and stumbles are cut out, posts and articles appear as the narrator discusses them, quotes get their own cards, and faces and strong language in the source clips are covered.">
-        <a href="assets/v2/longform-who-taught-them-this.mp4" id="film-28"><h3>Making Sense: Who Taught Them This</h3></a>
-        <span class="kind">Long-form talking head · Unreleased cut</span><span class="dur">8:31</span>
-        <p class="about">Source posts, articles and quote cards follow the narrator point by point through an eight-minute commentary.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/who-taught-them-this.jpg" alt="Narrator beside a quote card in a split-screen long-form YouTube edit">
-      </li>
-      <li class="film" data-category="channel" data-room="0.8 0.1 290" data-cut="0.4" data-poster="assets/v2/posters/e2a-talking-head.jpg" data-refs="" data-note="Talking-head reel rebuilt from a 61-second raw take: cut 18 seconds of dead air and filler to sharpen the hook and conflict turn, layered with beat-synced motion graphics (12,000+ counter, eBay-to-Amazon flow card, $100K+ profit curve, split collage, error-alert cascade and kinetic typography), dynamic A/B-cam punch-ins, film-burn glitch transitions, vocal polish and 28 timed SFX.">
-        <a href="assets/v2/reel-e2a-talking-head.mp4" id="film-7"><h3>E2A Flipping: Talking-Head Edit</h3></a>
-        <span class="kind">Talking-head edit</span><span class="dur">0:44</span>
-        <p class="about">A 61-second take becomes a 44-second reel with a tighter hook, animated charts and a polished vocal track.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/e2a-talking-head.jpg" alt="E2A Flipping talking-head motion graphics vertical reel">
-      </li>
-      <li class="film" data-category="explain" data-room="0.88 0.11 112" data-cut="0.4" data-poster="assets/v2/posters/popular-kids.jpg" data-refs="" data-note="Editor trial for a comedy explainer channel: 32 seconds built from a supplied script and voiceover. Stick figures animated over real photographs, reaction cutouts and one-word black cards timed to the punchlines. No AI images.">
-        <a href="assets/v2/explainer-popular-kids.mp4" id="film-26"><h3>The Popular Kids</h3></a>
-        <span class="kind">Editor trial · Comedy explainer</span><span class="dur">0:32</span>
-        <p class="about">Stick figures, real school photos and fast punchline cuts turn a voiceover into a 32-second comedy explainer.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/popular-kids.jpg" alt="Stick figure in sunglasses beside a reaction cutout outside a school">
-      </li>
-      <li class="film" data-category="explain" data-room="0.84 0.1 60" data-cut="0.05" data-poster="assets/v2/posters/flying-on-mars.jpg" data-refs="" data-note="Independent sample on public NASA footage, not affiliated with NASA. One answer from a 14-minute podcast, rebuilt as a one-minute course lesson: a goal at the start, side notes that draw each idea as the guest says it, clean subtitles, chapter ticks and a quick check at the end.">
-        <a href="assets/v2/lesson-flying-on-mars.mp4" id="film-23"><h3>How to Fly Where There Is Almost No Air</h3></a>
-        <span class="kind">Online course lesson</span><span class="dur">1:01</span>
-        <p class="about">A podcast answer becomes a one-minute lesson with animated diagrams and a quick check.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/flying-on-mars.jpg" alt="Flying on Mars online course lesson">
-      </li>
-      <li class="film" data-category="channel" data-room="0.82 0.11 42" data-cut="0.3" data-poster="assets/v2/posters/7-minutes-of-terror.jpg" data-refs="" data-note="Independent sample on public NASA footage, not affiliated with NASA. Forty-one seconds cut from the same episode. The hook lands in the first second, a five-step checklist tracks the story, and the edit ends on the guest and host laughing.">
-        <a href="assets/v2/short-7-minutes-of-terror.mp4" id="film-24"><h3>7 Minutes of Terror</h3></a>
-        <span class="kind">Podcast to Short</span><span class="dur">0:41</span>
-        <p class="about">A 14-minute podcast becomes a 41-second Short with a checklist that keeps people watching.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/7-minutes-of-terror.jpg" alt="7 Minutes of Terror vertical podcast Short">
-      </li>
-      <li class="film" data-category="channel" data-room="0.9 0.05 92" data-cut="0.35" data-poster="assets/v2/posters/brand-and-thumbnails.jpg" data-refs="" data-note="Independent sample on public NASA footage, not affiliated with NASA. A one-page brand sheet made for a sample course brand, then two episode thumbnails and a lesson thumbnail that follow it.">
-        <a href="assets/v2/brand-and-thumbnails.jpg" id="film-25"><h3>Plain Orbit: Brand Sheet</h3></a>
-        <span class="kind">Brand sheet and thumbnails</span><span class="dur">1 frame</span>
-        <p class="about">Colors, type and layout rules first, then three thumbnails built from them.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/brand-and-thumbnails.jpg" alt="Brand sheet and three YouTube thumbnails">
-      </li>
-      <li class="film" data-category="channel" data-room="0.84 0.07 228" data-cut="0.3" data-poster="assets/v2/posters/355-days-in-space.jpg" data-refs="" data-note="Independent edit of public NASA footage, not affiliated with NASA: one minute cut from a 20-minute space station Q&amp;A with astronaut Mark Vande Hei. Pauses removed across 34 pieces, face-tracked from 16:9 to vertical, photo B-roll matched to his words, word-by-word captions and a grade that drains and returns with the story.">
-        <a href="assets/v2/reel-355-days-in-space.mp4" id="film-20"><h3>355 Days in Space</h3></a>
-        <span class="kind">Independent talking-head edit</span><span class="dur">1:01</span>
-        <p class="about">A 20-minute astronaut Q&amp;A becomes a one-minute story about handling the bad days.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/355-days-in-space.jpg" alt="355 Days in Space vertical talking-head edit">
-      </li>
-      <li class="film" data-category="channel" data-room="0.86 0.06 35" data-cut="0.35" data-poster="assets/v2/posters/cindy-designer-decks.jpg" data-refs="" data-note="Editor trial for AI System Club's Instagram Reels: a one-minute talking-head on making designer-made slide decks with Claude. Every line is shown with a real screen recording of the Claude desktop app, torn-paper labels in the channel's own font, a numbered card for each of five skills, 8-bit crab cutaways, a live before-and-after deck and word-by-word captions, all kept below the speaker's face.">
-        <a href="assets/v2/reel-cindy-designer-decks.mp4" id="film-17"><h3>Designer-Made Decks with Claude</h3></a>
-        <span class="kind">Editor trial · AI System Club</span><span class="dur">1:00</span>
-        <p class="about">Real app recordings, paper labels and numbered skill cards walk viewers through five Claude skills in one minute.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/cindy-designer-decks.jpg" alt="Designer-made presentations with Claude talking-head Instagram Reel edit">
-      </li>
-      <li class="film" data-category="brand" data-room="0.82 0.06 240" data-cut="0.25" data-poster="assets/v2/posters/sony-xm5.jpg" data-refs="assets/v2/ref-sony.jpg" data-note="Rush-hour Tokyo noise collapsing into acoustic stillness around a studio product orbit.">
-        <a href="assets/v2/ad-sony-xm5.mp4" id="film-1"><h3>Sony WH-1000XM5</h3></a>
-        <span class="kind">Independent brand concept</span><span class="dur">0:42</span>
-        <p class="about">The sound of a Tokyo commute falls away as the headphones take over the frame.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/sony-xm5.jpg" alt="Sony WH-1000XM5 spec commercial">
-      </li>
-      <li class="film" data-category="channel" data-room="0.81 0.1 32" data-cut="0.355" data-poster="assets/v2/posters/knoedler-forgeries.jpg" data-refs="" data-note="A scene for a long-form history channel: the forged paintings sold by one of New York's oldest galleries. A dark gallery wall built and lit in 3D, artist titles, a rolling price counter with red sold stickers, and a provenance list struck out word by word, all cut and scored to the narration.">
-        <a href="assets/v2/doc-knoedler-forgeries.mp4" id="film-12"><h3>The Knoedler Forgeries</h3></a>
-        <span class="kind">Documentary scene</span><span class="dur">0:31</span>
-        <p class="about">A gallery built in 3D lets the narration trace forged paintings, sale prices and disputed provenance.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/knoedler-forgeries.jpg" alt="The Knoedler Forgeries history documentary edit">
-      </li>
-      <li class="film" data-category="explain" data-room="0.84 0.09 22" data-cut="0.6" data-poster="assets/v2/posters/med-skin-collagen.jpg" data-refs="" data-note="Dermatological macro dive from surface absorption into dermal collagen regeneration.">
-        <a href="assets/v2/med-skin-collagen.mp4" id="film-14"><h3>Epidermis &amp; Collagen</h3></a>
-        <span class="kind">3D medical study</span><span class="dur">0:10</span>
-        <p class="about">A macro-to-microscopic move takes the viewer from the skin surface into the dermis.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/med-skin-collagen.jpg" alt="Epidermis and Collagen 3D medical visual">
-      </li>
-      <li class="film" data-category="launch" data-room="0.87 0.11 132" data-cut="0.4" data-poster="assets/v2/posters/ozzi-gear.jpg" data-refs="" data-note="Animated song ad made as a trial task for Ozzi Gear's outdoor chair: a cold sideline morning turns golden once one sport mum brings her own chair. Locked character sheets, the real chair photos used as references in every chair shot, an original pop-country track, Australian spoken lines and sound-off captions kept inside the safe zones.">
-        <a href="assets/v2/ad-ozzi-gear.mp4" id="film-4"><h3>Ozzi Gear: What's Your Secret?</h3></a>
-        <span class="kind">Brand trial · Ozzi Gear</span><span class="dur">1:29</span>
-        <p class="about">An animated sideline story brings an outdoor chair into the action, with an original song and sound-off captions.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/ozzi-gear.jpg" alt="Ozzi Gear What's Your Secret animated outdoor chair ad">
-      </li>
-      <li class="film" data-category="channel" data-room="0.82 0.07 10" data-cut="0.2" data-poster="assets/v2/posters/the-way-morality.jpg" data-refs="" data-note="Prestige short-form spec edit cut from @TheWaywithBrianDavila's 4K roundtable: tightened a 44-second exchange down to 33.5 seconds by removing a 7.7-second mid-argument stumble, then scored and layered with custom Caravaggio chiaroscuro fine art (Nietzsche archival etching, marble bust &amp; brass scales, golden silhouette halo and primal wolf iceberg diagram), an animated moral equation collapse, 4K-to-9:16 multi-cam reframing onto the guest's concession, serif kinetic captions and an orchestral sound mix.">
-        <a href="assets/v2/reel-the-way-morality.mp4" id="film-6"><h3>The Way: Morality &amp; God</h3></a>
-        <span class="kind">Independent editorial edit</span><span class="dur">0:36</span>
-        <p class="about">A roundtable debate becomes a focused vertical clip with illustrated cutaways and kinetic captions.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/the-way-morality.jpg" alt="The Way with Brian Davila Morality and God vertical short-form edit">
-      </li>
-      <li class="film" data-category="launch" data-room="0.85 0.09 350" data-cut="0.6" data-poster="assets/v2/posters/clone-sweatpants-recut.jpg" data-refs="" data-note="Editor trial: a 15-minute raw shoot recut to match a reference TikTok. Three takes of one creator are matted frame by frame into a single shot so the clones stand side by side, then the skit hands off to product B-roll of the sweatpants with fit notes, size captions, a censor sound gag and punch-in zooms timed to the voice.">
-        <a href="assets/v2/reel-clone-sweatpants-recut.mp4" id="film-18"><h3>Three Clones: Sweatpants Recut</h3></a>
-        <span class="kind">Editor trial · TikTok product skit</span><span class="dur">1:00</span>
-        <p class="about">One creator split into three in a single shot, cut from 15 minutes of raw footage into a one-minute product skit.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/clone-sweatpants-recut.jpg" alt="Three-clone sweatpants TikTok product skit recut">
-      </li>
-      <li class="film" data-category="brand" data-room="0.83 0.11 76" data-cut="0.63" data-poster="assets/v2/posters/tomford-oudwood.jpg" data-refs="assets/v2/ref-tomford-flacon.jpg" data-note="Cold architectural rain dissolving through charred cedarwood smoke into backlit smoked-glass amber caustics.">
-        <a href="assets/v2/ad-tomford-oudwood.mp4" id="film-10"><h3>Tom Ford: Oud Wood</h3></a>
-        <span class="kind">Independent brand concept</span><span class="dur">0:37</span>
-        <p class="about">Rain, cedar smoke and amber light build a visual language for a fragrance spot.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/tomford-oudwood.jpg" alt="Tom Ford Oud Wood spec commercial">
-      </li>
-      <li class="film" data-category="launch" data-room="0.83 0.08 258" data-cut="0.12" data-poster="assets/v2/posters/marlowe-estates.jpg" data-refs="" data-note="Luxury real-estate Instagram Reel: type set behind the agent with a frame-by-frame matte, scene-tracked property callouts and beat-synced zoom, whip and flash transitions.">
-        <a href="assets/v2/reel-marlowe-estates.mp4" id="film-5"><h3>Marlowe Estates: Aegean Villa</h3></a>
-        <span class="kind">Independent property concept</span><span class="dur">0:21</span>
-        <p class="about">Tracked property details and type behind the agent guide viewers through a villa in 21 seconds.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/marlowe-estates.jpg" alt="Marlowe Estates luxury real-estate Instagram Reel spec edit">
-      </li>
-      <li class="film" data-category="film" data-room="0.79 0.12 28" data-cut="0.69" data-poster="assets/v2/posters/living-computer.jpg" data-refs="" data-note="A one-minute science short about living neurons grown on a computer chip. Photoreal AI lab footage blends into coded 3D point-cloud transitions, a floating data stack and a particle-brain finale, all graded in one dark studio look.">
-        <a href="assets/v2/film-living-computer.mp4" id="film-16"><h3>The Living Computer: Director's Cut</h3></a>
-        <span class="kind">Science short film</span><span class="dur">1:00</span>
-        <p class="about">AI-generated lab imagery and 3D particle transitions introduce a computer chip grown with living neurons.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/living-computer.jpg" alt="The Living Computer science short film">
-      </li>
-      <li class="film" data-category="channel" data-room="0.81 0.1 18" data-cut="0.35" data-poster="assets/v2/posters/valorant-stop-blaming-aim.jpg" data-refs="" data-note="A four-minute VALORANT breakdown: five habits that separate Gold from Radiant, shown through VCT 2026 pro plays. Cut from tournament footage at 60 fps with chapter cards, map callouts, play cards, word-by-word captions and a closing recap.">
-        <a href="assets/v2/longform-valorant-stop-blaming-aim.mp4" id="film-13"><h3>VALORANT: Stop Blaming Aim</h3></a>
-        <span class="kind">Long-form YouTube edit</span><span class="dur">4:13</span>
-        <p class="about">Pro match footage, chapter cards and map annotations illustrate five competitive habits.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/valorant-stop-blaming-aim.jpg" alt="VALORANT Stop Blaming Aim long-form YouTube edit">
-      </li>
-      <li class="film" data-category="channel" data-room="0.82 0.1 325" data-cut="0.35" data-poster="assets/v2/posters/thumbnails-gta6-clips.jpg" data-refs="" data-note="Thumbnails made for two GTA 6 clip channels, one in English and one in Spanish. Each keeps the same system: the streamer's reaction on the left, the moment on the right, and a short headline with one word in colour.">
-        <a href="assets/v2/thumbnails-gta6-clips.jpg" id="film-22"><h3>Vice Clipped &amp; Puro Vicio: Thumbnails</h3></a>
-        <span class="kind">YouTube thumbnails</span><span class="dur">View 4</span>
-        <p class="about">One layout, two languages: a clear reaction, the key moment and a headline you can read on a phone.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/thumbnails-gta6-clips.jpg" alt="Four YouTube thumbnails for GTA 6 clip channels">
-      </li>
-      <li class="film" data-category="explain" data-room="0.8 0.1 14" data-cut="0.4" data-poster="assets/v2/posters/med-heart-valves.jpg" data-refs="" data-note="Anatomical study of myocardial contraction, valve mechanics, and arterial circulation.">
-        <a href="assets/v2/med-heart-valves.mp4" id="film-15"><h3>Cardiac Valves &amp; Flow</h3></a>
-        <span class="kind">3D medical study</span><span class="dur">0:10</span>
-        <p class="about">A close-up animation follows the opening of cardiac valves and the movement of blood.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/med-heart-valves.jpg" alt="Cardiac Valves and Arterial Flow 3D medical visual">
-      </li>
-      <li class="cue-row" aria-hidden="true" role="presentation"><span class="cue"></span></li>
-  </ul></div>
+  <h2 id="work-title">What do you need edited?</h2>
+  <div class="picks" role="group" aria-label="Type of video">
+    <button type="button" data-pick="start" aria-pressed="true">Start here</button>
+    <button type="button" data-pick="ads" aria-pressed="false">Product ads</button>
+    <button type="button" data-pick="talking-head" aria-pressed="false">Talking head and podcasts</button>
+    <button type="button" data-pick="long-form" aria-pressed="false">Long-form YouTube</button>
+    <button type="button" data-pick="explainers" aria-pressed="false">Explainers and courses</button>
+    <button type="button" data-pick="ai" aria-pressed="false">AI video and drama</button>
+    <button type="button" data-pick="thumbnails" aria-pressed="false">Thumbnails</button>
+    <button type="button" data-pick="all" aria-pressed="false">Everything</button>
+  </div>
+  <div class="work-line"><p id="count" role="status">9 pieces that show the range</p><p class="key"><img src="assets/cards/e2a-talking-head-strip.webp" alt="" width="120" height="14">The strip under each video is the whole edit, start to finish. Every hard edge is a cut.</p></div>
+  <ul class="grid" id="grid">
+    <li class="card" style="--ar:0.5625" data-slug="wtr-boating-map" data-for="start ads explainers">
+      <a href="assets/v2/reel-wtr-boating-map.mp4"><span class="pic"><img src="assets/cards/wtr-boating-map.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:27</span></span><img class="strip" src="assets/cards/wtr-boating-map-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>WTR boating map</strong></a>
+      <p class="kind">Product launch reel</p><p class="note">Screen captures of the real map, tracked labels and a phone mockup show boaters how to plan a route.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="this-is-my-country" data-for="start long-form talking-head" data-full="https://drive.google.com/file/d/1KQxVmbUzbOSWREYD_mMfnVkngO72oEss/view">
+      <a href="assets/v2/opening-this-is-my-country.mp4"><span class="pic"><img src="assets/cards/this-is-my-country.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">10:04</span></span><img class="strip" src="assets/cards/this-is-my-country-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>This Is My Country</strong></a>
+      <p class="kind">10-minute YouTube story, unreleased cut</p><p class="note">Retakes and pauses came out. Photos, captioned interviews and chapter cards went in, matched to the narration.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="sugar-dolls" data-for="start ads">
+      <a href="assets/sugar-dolls/sugar-dolls-lip-tint.mp4"><span class="pic"><img src="assets/cards/sugar-dolls.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:15</span></span><img class="strip" src="assets/cards/sugar-dolls-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Sugar Dolls lip tint</strong></a>
+      <p class="kind">Vertical product ad</p><p class="note">A lip tint demo cut to 15 seconds, with tight product shots and bold captions.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="e2a-talking-head" data-for="start talking-head">
+      <a href="assets/v2/reel-e2a-talking-head.mp4"><span class="pic"><img src="assets/cards/e2a-talking-head.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:44</span></span><img class="strip" src="assets/cards/e2a-talking-head-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>E2A Flipping</strong></a>
+      <p class="kind">Talking-head reel</p><p class="note">A 61-second take became 44 seconds, with a tighter hook, animated charts and a cleaned-up voice.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="gmi-lp-bonds" data-for="start explainers">
+      <a href="assets/v2/ad-gmi-lp-bonds.mp4"><span class="pic"><img src="assets/cards/gmi-lp-bonds.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">1:12</span></span><img class="strip" src="assets/cards/gmi-lp-bonds-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>GMI LP bonds</strong></a>
+      <p class="kind">Animated product explainer</p><p class="note">Three animated steps take partners from the launchpad to the bond marketplace. No stock footage.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="cindy-designer-decks" data-for="start talking-head">
+      <a href="assets/v2/reel-cindy-designer-decks.mp4"><span class="pic"><img src="assets/cards/cindy-designer-decks.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:00</span></span><img class="strip" src="assets/cards/cindy-designer-decks-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Designer-made decks</strong></a>
+      <p class="kind">Instagram reel, editor trial</p><p class="note">Five AI skills in one minute, each shown with a real screen recording and a numbered card.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="walang-pader" data-for="start ai" data-full="https://drive.google.com/file/d/1SBuf7NpZS-MzRAeED39eK4WRSdX58XkF/view">
+      <a href="assets/v2/opening-walang-pader.mp4"><span class="pic"><img src="assets/cards/walang-pader.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">3:00</span></span><img class="strip" src="assets/cards/walang-pader-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Walang Pader, episode 10</strong></a>
+      <p class="kind">AI drama series, Tagalog</p><p class="note">Four AI characters stay recognizable across a flooded garage, a study, a shipping yard and a sky bridge.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="vera-skincare" data-for="start ads ai">
+      <a href="assets/v2/ad-vera-skincare.mp4"><span class="pic"><img src="assets/cards/vera-skincare.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:32</span></span><img class="strip" src="assets/cards/vera-skincare-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>VERA skincare</strong></a>
+      <p class="kind">AI UGC-style ad, concept brand</p><p class="note">An AI presenter goes from irritated to calm skin, in English, with captions and a clean product shot.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="flying-on-mars" data-for="start explainers">
+      <a href="assets/v2/lesson-flying-on-mars.mp4"><span class="pic"><img src="assets/cards/flying-on-mars.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">1:01</span></span><img class="strip" src="assets/cards/flying-on-mars-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>How to Fly on Mars</strong></a>
+      <p class="kind">Online course lesson, NASA footage</p><p class="note">A podcast answer rebuilt as a lesson, with drawn side notes, chapter marks and a quick check at the end.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="355-days" data-for="talking-head" hidden>
+      <a href="assets/v2/reel-355-days-in-space.mp4"><span class="pic"><img src="assets/cards/355-days.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:01</span></span><img class="strip" src="assets/cards/355-days-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>355 Days in Space</strong></a>
+      <p class="kind">Interview to reel, NASA footage</p><p class="note">One minute found inside a 20-minute astronaut Q&amp;A, reframed to vertical and captioned word by word.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="clone-sweatpants" data-for="ads" hidden>
+      <a href="assets/v2/reel-clone-sweatpants-recut.mp4"><span class="pic"><img src="assets/cards/clone-sweatpants.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:00</span></span><img class="strip" src="assets/cards/clone-sweatpants-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Three clones, one sweatpants ad</strong></a>
+      <p class="kind">TikTok product skit, editor trial</p><p class="note">Fifteen minutes of raw footage became one minute, with one creator playing three people in the same shot.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="7-minutes" data-for="talking-head" hidden>
+      <a href="assets/v2/short-7-minutes-of-terror.mp4"><span class="pic"><img src="assets/cards/7-minutes.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:41</span></span><img class="strip" src="assets/cards/7-minutes-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>7 Minutes of Terror</strong></a>
+      <p class="kind">Podcast to Short, NASA footage</p><p class="note">The hook lands in the first second, and a five-step checklist carries the story to the end.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="mingming" data-for="ads ai" hidden>
+      <a href="assets/v2/ad-mingming.mp4"><span class="pic"><img src="assets/cards/mingming.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:27</span></span><img class="strip" src="assets/cards/mingming-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Mingming at 3 AM</strong></a>
+      <p class="kind">AI story ad, Tagalog</p><p class="note">A hungry cat wakes its owner at 3 AM, and the treat that settles it becomes the ad.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="tumbler" data-for="ads ai" hidden>
+      <a href="assets/v2/ad-tumbler.mp4"><span class="pic"><img src="assets/cards/tumbler.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:22</span></span><img class="strip" src="assets/cards/tumbler-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Lukewarm by noon</strong></a>
+      <p class="kind">AI presenter ad, Tagalog</p><p class="note">A TikTok Shop ad that opens on the problem: your cold water is lukewarm before lunch.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="valorant" data-for="long-form" data-full="https://drive.google.com/file/d/1-W0il1vnYTy37POcydg7nDbUcmZRA6ww/view" hidden>
+      <a href="assets/v2/opening-valorant.mp4"><span class="pic"><img src="assets/cards/valorant.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">4:13</span></span><img class="strip" src="assets/cards/valorant-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Stop Blaming Aim</strong></a>
+      <p class="kind">4-minute gaming essay</p><p class="note">Match footage, map cards and on-screen labels turn a coaching script into something you can follow.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="the-way-morality" data-for="talking-head" hidden>
+      <a href="assets/v2/reel-the-way-morality.mp4"><span class="pic"><img src="assets/cards/the-way-morality.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:36</span></span><img class="strip" src="assets/cards/the-way-morality-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Morality and God</strong></a>
+      <p class="kind">Debate clip, independent edit</p><p class="note">A roundtable argument cut down to its turning point, with illustrated cutaways and moving captions.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="marlowe-estates" data-for="ads" hidden>
+      <a href="assets/v2/reel-marlowe-estates.mp4"><span class="pic"><img src="assets/cards/marlowe-estates.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:21</span></span><img class="strip" src="assets/cards/marlowe-estates-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Marlowe Estates</strong></a>
+      <p class="kind">Real estate reel, concept brand</p><p class="note">Type sits behind the agent and labels stay pinned to the villa as the camera moves.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="knoedler" data-for="long-form explainers" hidden>
+      <a href="assets/v2/doc-knoedler-forgeries.mp4"><span class="pic"><img src="assets/cards/knoedler.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">0:31</span></span><img class="strip" src="assets/cards/knoedler-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>The Knoedler Forgeries</strong></a>
+      <p class="kind">History documentary scene</p><p class="note">A gallery built in 3D, where sale prices climb and the false paper trail is struck out word by word.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="psalm-23" data-for="explainers" hidden>
+      <a href="assets/v2/btv-psalm23.mp4"><span class="pic"><img src="assets/cards/psalm-23.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:43</span></span><img class="strip" src="assets/cards/psalm-23-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Psalm 23 Isn&#x27;t a Poem</strong></a>
+      <p class="kind">Hand-drawn explainer, own channel</p><p class="note">A drawn map turns a familiar psalm into a shepherd&#x27;s climb through the seasons.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="ozzi-gear" data-for="ads ai" hidden>
+      <a href="assets/v2/ad-ozzi-gear.mp4"><span class="pic"><img src="assets/cards/ozzi-gear.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:29</span></span><img class="strip" src="assets/cards/ozzi-gear-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Ozzi Gear, What&#x27;s Your Secret?</strong></a>
+      <p class="kind">Animated song ad, brand trial</p><p class="note">An outdoor chair wins a cold sideline morning, with an original song and captions for sound-off viewing.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="leica-m" data-for="ads ai" hidden>
+      <a href="assets/v2/ad-leica-m.mp4"><span class="pic"><img src="assets/cards/leica-m.webp" alt="" loading="lazy" width="1000" height="425"><span class="dur">0:38</span></span><img class="strip" src="assets/cards/leica-m-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Leica M, Hold the Light</strong></a>
+      <p class="kind">Brand film, independent concept</p><p class="note">Each press of the shutter turns a moving Lisbon street into a black-and-white photograph.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="skin-collagen" data-for="explainers" hidden>
+      <a href="assets/v2/med-skin-collagen.mp4"><span class="pic"><img src="assets/cards/skin-collagen.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:10</span></span><img class="strip" src="assets/cards/skin-collagen-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Epidermis and collagen</strong></a>
+      <p class="kind">3D medical visual</p><p class="note">One continuous move from the surface of the skin down into the dermis.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="choiceblox" data-for="ai explainers" hidden>
+      <a href="assets/v2/choiceblox-ep010.mp4"><span class="pic"><img src="assets/cards/choiceblox.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:23</span></span><img class="strip" src="assets/cards/choiceblox-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>CoolGuy, Username Came True</strong></a>
+      <p class="kind">3D animated story, own channel</p><p class="note">A scripted Blender episode with voiced characters and speech bubbles placed inside the scene.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="popular-kids" data-for="explainers" hidden>
+      <a href="assets/v2/explainer-popular-kids.mp4"><span class="pic"><img src="assets/cards/popular-kids.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">0:32</span></span><img class="strip" src="assets/cards/popular-kids-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>The Popular Kids</strong></a>
+      <p class="kind">Comedy explainer, editor trial</p><p class="note">Stick figures over real school photos, with every cut placed on a punchline. No AI images.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="sixteen-dawns" data-for="ai" hidden>
+      <a href="assets/v2/sixteen-dawns.mp4"><span class="pic"><img src="assets/cards/sixteen-dawns.webp" alt="" loading="lazy" width="1000" height="425"><span class="dur">0:50</span></span><img class="strip" src="assets/cards/sixteen-dawns-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Sixteen Dawns</strong></a>
+      <p class="kind">Original AI short film</p><p class="note">One person, one window in orbit, and the moment the sun comes round the Earth.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="foil-breach" data-for="ai" hidden>
+      <a href="assets/v2/film-foil-breach.mp4"><span class="pic"><img src="assets/cards/foil-breach.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">0:45</span></span><img class="strip" src="assets/cards/foil-breach-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Foil Breach</strong></a>
+      <p class="kind">Original AI short film</p><p class="note">A trading card cracks open into anime, clay and a mirror world, then back to the exact same bedroom.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="brand-sheet" data-for="thumbnails" hidden>
+      <a href="assets/v2/brand-and-thumbnails.jpg"><span class="pic"><img src="assets/cards/brand-sheet.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">Image</span></span><strong>Plain Orbit brand sheet</strong></a>
+      <p class="kind">Brand rules and three thumbnails</p><p class="note">Colors, type and layout rules first, then three thumbnails that follow them.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="gta6-thumbnails" data-for="thumbnails" hidden>
+      <a href="assets/v2/thumbnails-gta6-clips.jpg"><span class="pic"><img src="assets/cards/gta6-thumbnails.webp" alt="" loading="lazy" width="960" height="546"><span class="dur">Image</span></span><strong>GTA 6 clip thumbnails</strong></a>
+      <p class="kind">Set of four, own channels</p><p class="note">English and Spanish thumbnails for two streamer-clip channels, built to read at phone size.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="who-taught-them-this" data-for="" data-unlisted data-full="https://drive.google.com/file/d/1JdEpQRktdkvoDQ8L8x8R0XHiiTJfcgsu/view" hidden>
+      <a href="assets/v2/opening-who-taught-them-this.mp4"><span class="pic"><img src="assets/cards/who-taught-them-this.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">8:31</span></span><img class="strip" src="assets/cards/who-taught-them-this-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Who Taught Them This</strong></a>
+      <p class="kind">8-minute YouTube commentary, unreleased cut</p><p class="note">Posts, articles and quote cards follow the narrator point by point.</p>
+    </li>
+  </ul>
 </section>
 
-<section class="apart" data-step="0" aria-labelledby="apart-title">
-  <div class="apart-pin"><div class="apart-note"><h2 id="apart-title">Foil Breach, taken apart</h2>
-    <p class="s0">45 seconds of film. 1,073 frames in one block.</p><p class="s1">Here are 48 of them, in the order they play.</p><p class="s2">Laid flat, you can read the whole edit at once.</p></div></div>
+<section class="terms" aria-labelledby="terms-title">
+  <h2 id="terms-title">How a job goes</h2>
+  <dl>
+    <div><dt>You send</dt><dd>Raw footage, product photos, or only a script.</dd></div>
+    <div><dt>First draft</dt><dd>In 24 to 48 hours.</dd></div>
+    <div><dt>Changes</dt><dd>Two rounds of revisions.</dd></div>
+    <div><dt>Setup</dt><dd>Per video, or a set number of videos each week.</dd></div>
+    <div><dt>Tools</dt><dd>DaVinci Resolve, CapCut, Blender, ElevenLabs, Google Flow, Nano Banana, Claude, and my own render scripts.</dd></div>
+  </dl>
 </section>
 
-<section class="channels" aria-labelledby="ch-title">
-  <h2 id="ch-title">We run our own channels too</h2>
-  <p>Five recurring series, with 1M+ views across Facebook and YouTube.</p>
-  <ul><li><a href="systems.html#behind-the-verse">Behind the Verse <span>Illustrated explainers</span></a></li><li><a href="systems.html#choiceblox">ChoiceBlox <span>Scripted 3D Shorts</span></a></li><li><a href="systems.html#clearledger">ClearLedger <span>Animated finance</span></a></li><li><a href="systems.html#vice-clipped">Vice Clipped <span>Gaming clips, English</span></a></li><li><a href="systems.html#puro-vicio">Puro Vicio <span>Gaming clips, Spanish</span></a></li></ul>
+<section class="blocks" aria-labelledby="blocks-title">
+  <a href="blocks.html"><img src="assets/cards/blocks-page.webp" alt="" loading="lazy" width="1400" height="820"><span><strong id="blocks-title">See the films cut open</strong><span>The same work as solid 3D blocks you can slice at any second. Best on a computer.</span></span></a>
 </section>
 
 <section id="info" class="info" aria-labelledby="info-title">
-  <div class="info-copy"><h2 id="info-title">This one is still blank</h2>
-    <p>Set the length and shape of the film you need. The email fills itself in, and you add the rest.</p>
-    <form class="brief" onsubmit="return false">
-      <label for="len">Length <output id="len-out" for="len">0:30</output></label>
-      <input type="range" id="len" min="0" max="14" step="1" value="4">
-      <fieldset><legend>Shape</legend><label><input type="radio" name="shape" value="widescreen" checked><span>Widescreen</span></label><label><input type="radio" name="shape" value="vertical"><span>Vertical</span></label><label><input type="radio" name="shape" value="square"><span>Square</span></label></fieldset>
-      <a class="btn" id="send" href="mailto:gil.aistudio@gmail.com">Email this brief</a>
-      <a class="mail" href="mailto:gil.aistudio@gmail.com">gil.aistudio@gmail.com</a>
-    </form></div>
-  <div class="blank" aria-hidden="true"></div>
+  <h2 id="info-title">Tell me about the video</h2>
+  <p>What it's for, roughly how long, and when you need it. A link to a video you like helps.</p>
+  <p class="mail-line"><a class="mail" data-mail href="mailto:gil.aistudio@gmail.com">gil.aistudio@gmail.com</a><button type="button" id="copy">Copy address</button></p>
+  <p id="clock">Manila is GMT+8.</p>
 </section>
 </main>
-<footer><span>Gil Studio, Manila (GMT+8)</span><button type="button" id="replay-intro">Replay the slate</button><a href="#top">Back to top</a></footer>
+<footer><span>Gil Studio, Manila</span><button type="button" id="replay-intro">Replay the slate</button><a href="#top">Back to top</a></footer>
 
-<dialog id="screen" tabindex="-1" aria-labelledby="s-title">
-  <div class="screen">
-    <div class="s-top"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="close">Close</button></div>
-    <div class="theatre"><div class="shell"><video id="film" playsinline preload="auto"></video><img id="still" alt="" hidden></div></div>
-    <div class="controls"><div class="bar" id="bar" role="slider" tabindex="0" aria-label="Position in film" aria-valuemin="0"><i class="bar-head"></i></div>
-      <div class="keys"><button type="button" id="play">Pause</button><button type="button" id="mute">Sound off</button><button type="button" id="full">Full screen</button><span id="bar-time"></span></div></div>
-    <div class="s-info"><div><h2 id="s-title"></h2><p id="s-kind"></p></div><div><p id="s-note"></p><details id="s-refs" hidden><summary>Production stills</summary><div></div></details><a class="btn" id="s-ask">Ask for something like this</a></div></div>
-  </div>
+<dialog id="player" aria-labelledby="p-title">
+  <div class="p-top"><button type="button" id="p-prev">Previous</button><button type="button" id="p-next">Next</button><button type="button" id="p-close">Close</button></div>
+  <div class="p-body"><div class="p-screen"><video id="p-video" controls playsinline></video><img id="p-image" alt="" hidden></div>
+  <div class="p-info"><h2 id="p-title" tabindex="-1" autofocus></h2><p id="p-kind"></p><p id="p-note"></p>
+    <p id="p-part" hidden></p>
+    <p class="actions"><a class="btn" id="p-full" target="_blank" rel="noopener" hidden></a><a class="btn is-line" id="p-ask">Ask for one like this</a></p></div></div>
 </dialog>
 <script src="intro.js"></script>
-<script type="module" src="cut.js"></script>
+<script type="module" src="home.js"></script>
 </body></html>

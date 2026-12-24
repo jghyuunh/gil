@@ -1,7 +1,7 @@
 """Turn each film into a space-time block for the site.
-usage: python tools/bake_blocks.py            bakes every film in index.html that has no block yet
+usage: python tools/bake_blocks.py            bakes every film in blocks.html that has no block yet
        python tools/bake_blocks.py film-29    re-bakes one
-To add a film: copy an <li class="film"> in index.html, set data-room (OKLCH: lightness chroma hue) and data-cut (0-1), then run this.
+To add a film: copy an <li class="film"> in blocks.html, set data-room (OKLCH: lightness chroma hue) and data-cut (0-1), then run this.
 writes assets/cut/<id>-skin.webp  2048 x 768 : 4 stacked strips (front, back, top, bottom), time runs left to right
        assets/cut/<id>-core.webp  48 frames in a grid (6 x 8 wide, 8 x 6 vertical)
        assets/cut/blocks.json     per-film crop, length, orientation
@@ -13,7 +13,7 @@ from PIL import Image
 T, S, N = 2048, 192, 48
 def page_films():
     out = []
-    for li in re.findall(r'<li class="film".*?</li>', open('index.html', encoding='utf8').read(), re.S):
+    for li in re.findall(r'<li class="film".*?</li>', open('blocks.html', encoding='utf8').read(), re.S):
         src, fid = re.search(r'<a href="(.*?)" id="(.*?)"', li).groups()
         f = dict(id=fid, src=src, title=re.search(r'<h3>(.*?)</h3>', li)[1])
         if src.endswith('.mp4'):

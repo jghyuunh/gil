@@ -6,7 +6,7 @@ http.createServer((q,r)=>{
   let p; try { p = path.join(root, decodeURIComponent(q.url.split('?')[0])); } catch { return r.writeHead(400).end(); } 
   if (p !== root && !p.startsWith(root + path.sep)) return r.writeHead(403).end();
   if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p,'index.html');
-  if (!fs.existsSync(p)) return r.writeHead(404).end();
+  if (!fs.existsSync(p)) return r.writeHead(404,{'content-type':'text/html'}).end(q.method==='HEAD'?'':fs.readFileSync(path.join(root,'404.html')));
   const size = fs.statSync(p).size, h = {'content-type':types[p.split('.').pop()]||'application/octet-stream','accept-ranges':'bytes','cache-control':'no-cache'};
   const m = /bytes=(\d*)-(\d*)/.exec(q.headers.range||'');
   let s=0,e=size-1,c=200; if (m){ s=+m[1]||0; e=m[2]?+m[2]:e; c=206; h['content-range']=`bytes ${s}-${e}/${size}`; }

@@ -419,6 +419,7 @@ const dialog = $('#screen'), vid = $('#film'), still = $('#still'), bar = $('#ba
 function screenFilm(f, t = 0, rect = null) {
   stopLive(); now = f; from = document.activeElement === document.body ? f.a : document.activeElement;
   $('#s-title').textContent = f.title; $('#s-kind').textContent = f.meta; $('#s-note').textContent = f.note || f.text;
+  const full = $('#s-full'); full.hidden = !f.el.dataset.full; if (f.el.dataset.full) { full.href = f.el.dataset.full; full.textContent = `Watch all ${f.el.dataset.length} on Google Drive`; }
   $('#s-ask').href = 'mailto:gil.aistudio@gmail.com?subject=' + encodeURIComponent('Something like ' + f.title) + '&body=' + encodeURIComponent(`Hi Gil,\n\nI watched ${f.title} and have a similar project in mind.\n\nWhat we're making: \nTarget date: `);
   const refs = $('#s-refs'); refs.hidden = !f.refs; refs.open = false; $('div', refs).replaceChildren(...(f.refs ? f.refs.split('|') : []).map((src, i) => Object.assign(new Image(), { src, loading: 'lazy', alt: `${f.title}, production still ${i + 1}` })));
   dialog.classList.toggle('is-sheet', f.sheet); dialog.classList.toggle('is-tall', f.tall); still.hidden = !f.sheet; vid.hidden = f.sheet;
