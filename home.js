@@ -17,13 +17,22 @@ function pick(k, first) {
     root.dataset.pick = k; let n = 0;
     cards.forEach(c => { c.hidden = 'unlisted' in c.dataset || (k !== 'all' && !c.dataset.for.split(' ').includes(k)); n += !c.hidden; });
     // the closest match leads: videos made for this job type come before ones that only touch it
-    [...cards].sort((a, b) => rank(a, k) - rank(b, k)).forEach(c => grid.append(c));
+    pair([...cards].sort((a, b) => a.hidden - b.hidden || rank(a, k) - rank(b, k))).forEach(c => grid.append(c));
     $$('[data-pick]').forEach(b => b.tagName === 'BUTTON' && b.setAttribute('aria-pressed', b.dataset.pick === k));
     $('#count').textContent = `${n} piece${n === 1 ? '' : 's'} ${PICK[k][1]}`;
   };
   !first && !still && document.startViewTransition ? document.startViewTransition(run) : run();
   if (!first) setUrl('for', k === 'start' ? '' : k);
   const job = PICK[k][0]; $$('[data-mail]').forEach(a => a.href = mailto(job ? `Video job: ${job}` : 'Video job', "Hi Gil,\n\nWhat the video is for: \nLength: \nWhen I need it: \nA video I like: "));
+}
+// tall videos sit in twos, so a phone screen never shows one beside an empty space
+function pair(list) {
+  const wide = c => +c.style.getPropertyValue('--ar') > 1, out = []; let talls = 0;
+  while (list.length) {
+    let i = 0; if (talls % 2 && wide(list[0])) { const j = list.findIndex(c => !c.hidden && !wide(c)); if (j > 0) i = j; }
+    const [c] = list.splice(i, 1); talls = wide(c) ? 0 : talls + 1; out.push(c);
+  }
+  return out;
 }
 function rank(c, k) { const f = c.dataset.for.split(' ').filter(x => x !== 'start'); return cards.indexOf(c) + (k === 'start' || k === 'all' || f[0] === k ? 0 : 100); }
 $('.picks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.pick); });
