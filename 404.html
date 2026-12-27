@@ -2,8 +2,11 @@
 <script>
 // Full-length videos live on Google Drive now. Links already sent to people keep working: they open the same video in the player.
 var moved = {'longform-this-is-my-country.mp4':'this-is-my-country','longform-who-taught-them-this.mp4':'who-taught-them-this','longform-valorant-stop-blaming-aim.mp4':'valorant','drama-walang-pader-ep10.mp4':'walang-pader'};
+// Removed films: old links open the ads page instead of a dead end.
+var gone = {'ad-mingming.mp4':1,'ad-vera-skincare.mp4':1};
 var base = location.pathname.indexOf('/gil/') === 0 ? '/gil/' : '/', file = location.pathname.split('/').pop(), slug = Object.prototype.hasOwnProperty.call(moved, file) && moved[file];
 if (slug) location.replace(base + '?watch=' + slug);
+else if (Object.prototype.hasOwnProperty.call(gone, file)) location.replace(base + '?for=ads');
 </script>
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;background:#f1c48f;color:#0f1214;font:20px/1.45 "Instrument Sans",Arial,sans-serif}h1{margin:0;font-size:clamp(34px,6vw,72px);line-height:1}a{color:inherit}</style></head>
 <body><h1>Nothing at this address</h1><p>The video or page may have moved. <a href="/gil/">See all the work</a>, or email gil.aistudio@gmail.com.</p></body></html>
