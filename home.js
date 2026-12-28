@@ -7,7 +7,7 @@ const setUrl = (k, v, push) => { const u = new URL(location.href); v ? u.searchP
 
 /* ---- pick a job type ----  a link like ?for=long-form opens on that type */
 const cards = $$('.card'), grid = $('#grid');
-const PICK = { start: ['', 'that show the range'], ads: ['product ads', 'in product ads'], 'talking-head': ['talking heads and podcasts', 'cut from people talking'], 'long-form': ['long-form YouTube', 'of longer storytelling'],
+const PICK = { start: ['', 'that show the range'], ugc: ['UGC and AI presenter ads', 'in UGC style'], ads: ['product ads', 'in product ads'], 'talking-head': ['talking heads and podcasts', 'cut from people talking'], 'long-form': ['long-form YouTube', 'of longer storytelling'],
   explainers: ['explainers and courses', 'that explain something'], ai: ['AI video and drama', 'made with AI or 3D'], thumbnails: ['thumbnails', 'of stills and brand rules'], all: ['', 'in total'] };
 const headline = k => $('#hero-for').replaceChildren(...(PICK[k][0] || 'ads, reels and YouTube').split(/(long-form)/).map(s => s === 'long-form' ? Object.assign(document.createElement('span'), { className: 'whole', textContent: s }) : s));
 function pick(k, first) {
@@ -25,13 +25,16 @@ function pick(k, first) {
   if (!first) setUrl('for', k === 'start' ? '' : k);
   const job = PICK[k][0]; $$('[data-mail]').forEach(a => a.href = mailto(job ? `Video job: ${job}` : 'Video job', "Hi Gil,\n\nWhat the video is for: \nLength: \nWhen I need it: \nA video I like: "));
 }
-// tall videos sit in twos, so a phone screen never shows one beside an empty space
+// a wide video is followed by two tall ones while there are any: on a phone no tall one sits beside an empty space, on a computer no wide one does
 function pair(list) {
   const wide = c => +c.style.getPropertyValue('--ar') > 1, out = []; let talls = 0;
   while (list.length) {
-    let i = 0; if (talls % 2 && wide(list[0])) { const j = list.findIndex(c => !c.hidden && !wide(c)); if (j > 0) i = j; }
+    let i = 0; if (out.length && (talls < 2 || talls % 2) && wide(list[0])) { const j = list.findIndex(c => !c.hidden && !wide(c)); if (j > 0) i = j; }
     const [c] = list.splice(i, 1); talls = wide(c) ? 0 : talls + 1; out.push(c);
   }
+  // wide ones left without tall ones share a row in twos
+  let run = []; const flush = () => { run.forEach((c, i) => c.classList.toggle('duo', i < run.length - run.length % 2)); run = []; };
+  out.forEach(c => { c.classList.remove('duo'); !c.hidden && wide(c) ? run.push(c) : flush(); }); flush();
   return out;
 }
 function rank(c, k) { const f = c.dataset.for.split(' ').filter(x => x !== 'start'); return cards.indexOf(c) + (k === 'start' || k === 'all' || f[0] === k ? 0 : 100); }
@@ -78,7 +81,7 @@ $('#p-prev').onclick = () => step(-1); $('#p-next').onclick = () => step(1); $('
 full.addEventListener('click', () => vid.pause());
 dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); if (history.state?.player) history.back(); else setUrl('watch', ''); });
 addEventListener('popstate', () => { const c = cards.find(x => x.dataset.slug === new URL(location.href).searchParams.get('watch')); if (c) { arriving = true; open(c); arriving = false; } else if (dlg.open) dlg.close(); });
-const wanted = cards.find(c => c.dataset.slug === url.searchParams.get('watch')); if (wanted && dlg.showModal) { arriving = true; open(wanted); arriving = false; }
+const MOVED = { tumbler: 'still-ice', 'skin-collagen': 'one-drop' }, watch = url.searchParams.get('watch'), wanted = cards.find(c => c.dataset.slug === (MOVED[watch] || watch)); if (wanted && dlg.showModal) { arriving = true; open(wanted); arriving = false; }
 
 /* ---- small things ---- */
 $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(MAIL); b.textContent = 'Copied'; } catch { b.textContent = 'Could not copy'; } setTimeout(() => b.textContent = 'Copy address', 2000); });

@@ -4,7 +4,7 @@ To add a video: 1) add an entry to tools/films.json  2) python tools/bake_cards.
 """
 import json, html, subprocess, os
 from PIL import Image
-PICKS = [('start','Start here'),('ads','Product ads'),('talking-head','Talking head and podcasts'),('long-form','Long-form YouTube'),
+PICKS = [('start','Start here'),('ugc','UGC ads'),('ads','Product ads'),('talking-head','Talking head and podcasts'),('long-form','Long-form YouTube'),
          ('explainers','Explainers and courses'),('ai','AI video and drama'),('thumbnails','Thumbnails'),('all','Everything')]
 films = json.load(open('tools/films.json', encoding='utf8')); esc = lambda s: html.escape(s, quote=True)
 clock = lambda s: f'{int(s+.5)//60}:{int(s+.5)%60:02d}'
