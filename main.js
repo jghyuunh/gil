@@ -5,7 +5,7 @@
 (() => {
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pieces = Array.from(document.querySelectorAll(".piece"));
+  const pieces = Array.from(document.querySelectorAll(".piece:not(a)"));
 
   // ---------- EDITORIAL CINEMA SLATE & SPLIT-GATE INTRO ----------
   const introCurtain = document.getElementById("intro-curtain");

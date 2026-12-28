@@ -9,14 +9,14 @@ PICKS = [('start','Start here'),('ugc','UGC ads'),('ads','Product ads'),('talkin
 films = json.load(open('tools/films.json', encoding='utf8')); esc = lambda s: html.escape(s, quote=True)
 clock = lambda s: f'{int(s+.5)//60}:{int(s+.5)%60:02d}'
 def card(f):
-    s = f['slug']; im = Image.open(f'assets/cards/{s}.webp'); video = f['src'].endswith('.mp4')
+    s = f['slug']; im = Image.open(f'assets/cards/{s}.webp'); link = bool(f.get('link')); video = link or f['src'].endswith('.mp4')      # "link": true = no video on the site, the card opens Drive or YouTube
     ar = 9/16 if im.height > im.width else 16/9
     if video:
         d = f.get('length') or float(subprocess.run(['ffprobe','-v','0','-show_entries','format=duration','-of','csv=p=0',f['src']],capture_output=True,text=True).stdout)
-    dur = clock(d) if video else 'Image'
+    dur = clock(d) + ((' on YouTube' if 'youtu' in f['full'] else ' on Drive') if link else '') if video else 'Image'
     off = '' if 'start' in f['for'].split() else ' hidden'
     extra = f' data-full="{esc(f["full"])}"' if f.get('full') else ''
-    prev = f' data-preview="{f["src"]}"' if f.get('full') else ''
+    prev = f' data-preview="{f["src"]}"' if f.get('full') and not link else ' data-link target="_blank" rel="noopener"' if link else ''
     strip = f'<img class="strip" src="assets/cards/{s}-strip.webp" alt="" loading="lazy" width="1000" height="32">' if video else ''
     return (f'    <li class="card" style="--ar:{ar:.4f}" data-slug="{s}" data-for="{f["for"]}"{" data-unlisted" if f.get("hidden") else ""}{extra}{off}>\n'
             f'      <a href="{esc(f.get("full") or f["src"])}"{prev}><span class="pic"><img src="assets/cards/{s}.webp" alt="" loading="lazy" width="{im.width}" height="{im.height}"><span class="dur">{dur}</span></span>{strip}<strong>{esc(f["title"])}</strong></a>\n'

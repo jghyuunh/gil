@@ -22,6 +22,12 @@
         var seen = sessionStorage.getItem("gil_intro_seen") === "1";
         if (force || isReload || !seen) {
           document.documentElement.classList.add("intro-active");
+          // Safety: a slow or missing intro.js must never keep the page covered. Not started after 1.8 s = skip the intro.
+          setTimeout(function () {
+            var c = document.getElementById("intro-curtain");
+            if (!c || !c.classList.contains("is-open")) document.documentElement.classList.remove("intro-active");
+          }, 1800);
+          setTimeout(function () { document.documentElement.classList.remove("intro-active", "intro-revealed"); }, 4500);
         }
       } catch (e) {}
     })();
@@ -100,21 +106,45 @@
   <div class="work-head"><h2 id="work-title">The whole stack, to scale</h2><p id="count" role="status"></p></div>
   <div class="pills" role="group" aria-label="Filter films by type"><button type="button" data-filter="all" aria-pressed="true">Everything</button><button type="button" data-filter="launch" aria-pressed="false">Product launches</button><button type="button" data-filter="brand" aria-pressed="false">Brand films</button><button type="button" data-filter="explain" aria-pressed="false">Explainers and 3D</button><button type="button" data-filter="channel" aria-pressed="false">Channel edits</button><button type="button" data-filter="film" aria-pressed="false">Short films</button></div>
   <div class="stack"><ul class="stack-rows">
+      <li class="film" data-category="film" data-room="0.85 0.085 29" data-cut="0.58" data-poster="assets/v2/posters/loud-since-four.jpg" data-refs="" data-note="Original one-minute film. The radio dies at four in the morning, so the bakery makes its own music out of dough, spoons and eggs. Every beat you hear is something you see.">
+        <a href="assets/v2/film-loud-since-four.mp4" id="film-50"><h3>Loud Since Four</h3></a>
+        <span class="kind">AI short film, original music</span><span class="dur">0:57</span>
+        <p class="about">The radio dies at four in the morning, so the bakery becomes the band.</p><span class="at" aria-hidden="true"></span>
+        <img class="poster" loading="lazy" src="assets/v2/posters/loud-since-four.jpg" alt="Loud Since Four">
+      </li>
+      <li class="film" data-category="brand" data-room="0.85 0.085 29" data-cut="0.06" data-poster="assets/v2/posters/biscuit.jpg" data-refs="" data-note="Spec ad for an invented stain remover, played as a courtroom drama. The choir sings the verdict, and the dog eats the evidence.">
+        <a href="assets/v2/ugc-people-v-biscuit.mp4" id="film-51"><h3>The People v. Biscuit</h3></a>
+        <span class="kind">Stain remover ad, spec, AI video, original song</span><span class="dur">0:41</span>
+        <p class="about">A basset hound stands trial for one meatball. The choir believes him. He eats the evidence.</p><span class="at" aria-hidden="true"></span>
+        <img class="poster" loading="lazy" src="assets/v2/posters/biscuit.jpg" alt="The People v. Biscuit">
+      </li>
+      <li class="film" data-category="brand" data-room="0.85 0.085 239" data-cut="0.22" data-poster="assets/v2/posters/deep-end.jpg" data-refs="" data-note="Spec ad for invented jeans with real pockets, told as a deep-sea documentary. The narrator never breaks, and the remote is at the very bottom.">
+        <a href="assets/v2/ugc-deep-end.mp4" id="film-52"><h3>Deep End</h3></a>
+        <span class="kind">Jeans ad as a deep-sea documentary, spec, AI video, original music</span><span class="dur">0:43</span>
+        <p class="about">A tiny submarine explores the pocket of a pair of women&#x27;s jeans. Nobody has ever been this deep.</p><span class="at" aria-hidden="true"></span>
+        <img class="poster" loading="lazy" src="assets/v2/posters/deep-end.jpg" alt="Deep End">
+      </li>
+      <li class="film" data-category="brand" data-room="0.85 0.085 359" data-cut="0.12" data-poster="assets/v2/posters/one-trip.jpg" data-refs="" data-note="Spec ad for an invented bag handle. Two commentators call eleven shopping bags like a cup final, with a replay, a video check and extra time.">
+        <a href="assets/v2/ugc-one-trip.mp4" id="film-53"><h3>One Trip</h3></a>
+        <span class="kind">Bag handle ad, spec, AI video, original chant</span><span class="dur">0:39</span>
+        <p class="about">Eleven shopping bags, one door, two commentators. Called like a cup final, with extra time for the milk.</p><span class="at" aria-hidden="true"></span>
+        <img class="poster" loading="lazy" src="assets/v2/posters/one-trip.jpg" alt="One Trip">
+      </li>
+      <li class="film" data-category="brand" data-room="0.85 0.085 29" data-cut="0.47" data-poster="assets/v2/posters/the-chirp.jpg" data-refs="" data-note="Spec ad for an invented smoke alarm, cut as a horror trailer. The monster is the battery beep that everybody knows.">
+        <a href="assets/v2/ugc-the-chirp.mp4" id="film-54"><h3>The Chirp</h3></a>
+        <span class="kind">Smoke alarm ad as a horror trailer, spec, AI video</span><span class="dur">0:41</span>
+        <p class="about">You know that sound at 3 a.m. Now it has its own horror film. The last chirp may be yours.</p><span class="at" aria-hidden="true"></span>
+        <img class="poster" loading="lazy" src="assets/v2/posters/the-chirp.jpg" alt="The Chirp">
+      </li>
       <li class="film" data-category="brand" data-room="0.85 0.085 29" data-cut="0.12" data-poster="assets/v2/posters/hair-oil.jpg" data-refs="" data-note="UGC-style ad for an invented rosemary hair oil. One woman, one bathroom, one honest joke. The hook, the brush and the product all land in the first five seconds, and the same edit exists in Spanish and German.">
         <a href="assets/v2/ugc-hair-oil.mp4" id="film-40"><h3>One morning, one brush</h3></a>
-        <span class="kind">UGC ad, spec, AI presenter</span><span class="dur">0:19</span>
+        <span class="kind">UGC ad, spec, AI presenter</span><span class="dur">0:22</span>
         <p class="about">A brush full of hair, a rosemary oil and a husband who smells dinner. The product shows up in the first five seconds.</p><span class="at" aria-hidden="true"></span>
         <img class="poster" loading="lazy" src="assets/v2/posters/hair-oil.jpg" alt="One morning, one brush">
       </li>
-      <li class="film" data-category="film" data-room="0.85 0.085 29" data-cut="0.86" data-poster="assets/v2/posters/third-call.jpg" data-refs="" data-note="Original two-minute film in Tagalog, made with AI video. The third call is a sound you already know from the start of the film.">
-        <a href="assets/v2/film-third-call.mp4" id="film-41"><h3>Third Call</h3></a>
-        <span class="kind">AI short film, Tagalog with English subtitles</span><span class="dur">2:04</span>
-        <p class="about">On this shore, a person calls your name three times. His missing son has called twice.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/third-call.jpg" alt="Third Call">
-      </li>
       <li class="film" data-category="brand" data-room="0.85 0.085 29" data-cut="0.45" data-poster="assets/v2/posters/jar-sauce.jpg" data-refs="" data-note="UGC taste test for an invented pasta sauce. The grandmother is never told it comes from a jar, and the ending gives the answer without a word.">
         <a href="assets/v2/ugc-jar-sauce.mp4" id="film-42"><h3>She doesn&#x27;t know it&#x27;s from a jar</h3></a>
-        <span class="kind">UGC taste test, spec, AI presenter</span><span class="dur">0:22</span>
+        <span class="kind">UGC taste test, spec, AI presenter</span><span class="dur">0:23</span>
         <p class="about">A grandmother tries a jar sauce without being told. Her verdict comes at night, in the dark kitchen.</p><span class="at" aria-hidden="true"></span>
         <img class="poster" loading="lazy" src="assets/v2/posters/jar-sauce.jpg" alt="She doesn&#x27;t know it&#x27;s from a jar">
       </li>
@@ -126,7 +156,7 @@
       </li>
       <li class="film" data-category="brand" data-room="0.85 0.085 29" data-cut="0.4" data-poster="assets/v2/posters/still-ice.jpg" data-refs="" data-note="Spec ad for an invented steel bottle. Two in the afternoon, fresh asphalt, and the sound of ice does the selling.">
         <a href="assets/v2/ugc-still-ice.mp4" id="film-44"><h3>Is that ice?</h3></a>
-        <span class="kind">Bottle ad, spec, AI video</span><span class="dur">0:21</span>
+        <span class="kind">Bottle ad, spec, AI video</span><span class="dur">0:22</span>
         <p class="about">Two in the afternoon, fresh asphalt, 104 degrees. One man on the crew still has ice.</p><span class="at" aria-hidden="true"></span>
         <img class="poster" loading="lazy" src="assets/v2/posters/still-ice.jpg" alt="Is that ice?">
       </li>
@@ -150,7 +180,7 @@
       </li>
       <li class="film" data-category="brand" data-room="0.85 0.085 29" data-cut="0.4" data-poster="assets/v2/posters/two-dials.jpg" data-refs="" data-note="Podcast-style ad for an invented blanket with two dials. He tells a small truth about eleven years of marriage, the host cuts in, and the product is the punchline.">
         <a href="assets/v2/ugc-two-dials.mp4" id="film-48"><h3>Two dials</h3></a>
-        <span class="kind">Podcast clip ad, spec, AI presenters</span><span class="dur">0:25</span>
+        <span class="kind">Podcast clip ad, spec, AI presenters</span><span class="dur">0:28</span>
         <p class="about">Eleven years married, never one temperature. The blanket is the punchline, not the pitch.</p><span class="at" aria-hidden="true"></span>
         <img class="poster" loading="lazy" src="assets/v2/posters/two-dials.jpg" alt="Two dials">
       </li>
@@ -207,12 +237,6 @@
         <span class="kind">Original AI drama series</span><span class="dur">1:19</span>
         <p class="about">A seamstress who sees the threads between people learns that she once cut her own.</p><span class="at" aria-hidden="true"></span>
         <img class="poster" loading="lazy" src="assets/v2/posters/sinulid-ep01.jpg" alt="SINULID episode 1, a seamstress in a night market crossed by red threads">
-      </li>
-      <li class="film" data-full="https://drive.google.com/file/d/1KQxVmbUzbOSWREYD_mMfnVkngO72oEss/view" data-length="10:04" data-category="channel" data-room="0.8 0.09 265" data-cut="0.3" data-poster="assets/v2/posters/this-is-my-country.jpg" data-refs="" data-note="Ten-minute talking-head story edited for the Making Sense YouTube channel; the channel did not release it. Retakes, pauses and off-camera glances are trimmed out, and the narrator shares the screen with moving photos, articles, place and date labels. Twelve credited interview clips with captions, chapter cards between acts, and music that turns with the story.">
-        <a href="assets/v2/opening-this-is-my-country.mp4" id="film-27"><h3>Making Sense: This Is My Country</h3></a>
-        <span class="kind">Long-form talking head · Unreleased cut</span><span class="dur">0:46</span>
-        <p class="about">A raw on-camera recording becomes a ten-minute story with matched visuals, captioned interviews and chapter cards.</p><span class="at" aria-hidden="true"></span>
-        <img class="poster" loading="lazy" src="assets/v2/posters/this-is-my-country.jpg" alt="Narrator beside a portrait in a split-screen long-form YouTube edit">
       </li>
       <li class="film" data-full="https://drive.google.com/file/d/1JdEpQRktdkvoDQ8L8x8R0XHiiTJfcgsu/view" data-length="8:31" data-category="channel" data-room="0.8 0.1 25" data-cut="0.35" data-poster="assets/v2/posters/who-taught-them-this.jpg" data-refs="" data-note="Eight-minute talking-head commentary edited for the Making Sense YouTube channel; the channel did not release it. Repeated takes and stumbles are cut out, posts and articles appear as the narrator discusses them, quotes get their own cards, and faces and strong language in the source clips are covered.">
         <a href="assets/v2/opening-who-taught-them-this.mp4" id="film-28"><h3>Making Sense: Who Taught Them This</h3></a>
@@ -339,8 +363,8 @@
 
 <section class="channels" aria-labelledby="ch-title">
   <h2 id="ch-title">We run our own channels too</h2>
-  <p>Five recurring series, with 1M+ views across Facebook and YouTube.</p>
-  <ul><li><a href="systems.html#behind-the-verse">Behind the Verse <span>Illustrated explainers</span></a></li><li><a href="systems.html#choiceblox">ChoiceBlox <span>Scripted 3D Shorts</span></a></li><li><a href="systems.html#clearledger">ClearLedger <span>Animated finance</span></a></li><li><a href="systems.html#vice-clipped">Vice Clipped <span>Gaming clips, English</span></a></li><li><a href="systems.html#puro-vicio">Puro Vicio <span>Gaming clips, Spanish</span></a></li></ul>
+  <p>Six recurring series, with 1M+ views across Facebook and YouTube.</p>
+  <ul><li><a href="systems.html#behind-the-verse">Behind the Verse <span>Illustrated explainers</span></a></li><li><a href="systems.html#choiceblox">ChoiceBlox <span>Scripted 3D Shorts</span></a></li><li><a href="systems.html#clearledger">ClearLedger <span>Animated finance</span></a></li><li><a href="systems.html#vice-clipped">Vice Clipped <span>Gaming clips, English</span></a></li><li><a href="systems.html#puro-vicio">Puro Vicio <span>Gaming clips, Spanish</span></a></li><li><a href="systems.html#oddly-enough">Oddly Enough <span>Long-form compilations</span></a></li></ul>
 </section>
 
 <section id="info" class="info" aria-labelledby="info-title">

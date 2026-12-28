@@ -23,6 +23,12 @@
         var seen = sessionStorage.getItem("gil_intro_seen") === "1";
         if (force || isReload || !seen) {
           document.documentElement.classList.add("intro-active");
+          // Safety: a slow or missing intro.js must never keep the page covered. Not started after 1.8 s = skip the intro.
+          setTimeout(function () {
+            var c = document.getElementById("intro-curtain");
+            if (!c || !c.classList.contains("is-open")) document.documentElement.classList.remove("intro-active");
+          }, 1800);
+          setTimeout(function () { document.documentElement.classList.remove("intro-active", "intro-revealed"); }, 4500);
         }
       } catch (e) {}
     })();
@@ -112,15 +118,39 @@
     <button type="button" data-pick="thumbnails" aria-pressed="false">Thumbnails</button>
     <button type="button" data-pick="all" aria-pressed="false">Everything</button>
   </div>
-  <div class="work-line"><p id="count" role="status">17 pieces that show the range</p><p class="key"><img src="assets/cards/e2a-talking-head-strip.webp" alt="" width="120" height="14">The strip under each video is the whole edit, start to finish. Every hard edge is a cut.</p></div>
+  <div class="work-line"><p id="count" role="status">14 pieces that show the range</p><p class="key"><img src="assets/cards/e2a-talking-head-strip.webp" alt="" width="120" height="14">The strip under each video is the whole edit, start to finish. Every hard edge is a cut.</p></div>
   <ul class="grid" id="grid">
+    <li class="card" style="--ar:0.5625" data-slug="biscuit" data-for="start ugc ads ai">
+      <a href="assets/v2/ugc-people-v-biscuit.mp4"><span class="pic"><img src="assets/cards/biscuit.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:41</span></span><img class="strip" src="assets/cards/biscuit-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>The People v. Biscuit</strong></a>
+      <p class="kind">Stain remover ad, spec, AI video, original song</p><p class="note">A basset hound stands trial for one meatball. The choir believes him. He eats the evidence.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="plumber" data-for="start ugc ads ai">
+      <a href="assets/v2/ugc-plumber.mp4"><span class="pic"><img src="assets/cards/plumber.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:29</span></span><img class="strip" src="assets/cards/plumber-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>He is under a sink</strong></a>
+      <p class="kind">AI phone assistant ad, spec, AI presenter</p><p class="note">No free hands, so an assistant answers and books his jobs. Then his wife calls.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="deep-end" data-for="start ugc ads ai">
+      <a href="assets/v2/ugc-deep-end.mp4"><span class="pic"><img src="assets/cards/deep-end.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:43</span></span><img class="strip" src="assets/cards/deep-end-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Deep End</strong></a>
+      <p class="kind">Jeans ad as a deep-sea documentary, spec, AI video, original music</p><p class="note">A tiny submarine explores the pocket of a pair of women&#x27;s jeans. Nobody has ever been this deep.</p>
+    </li>
     <li class="card" style="--ar:0.5625" data-slug="hair-oil" data-for="start ugc ads ai">
-      <a href="assets/v2/ugc-hair-oil.mp4"><span class="pic"><img src="assets/cards/hair-oil.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:19</span></span><img class="strip" src="assets/cards/hair-oil-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>One morning, one brush</strong></a>
+      <a href="assets/v2/ugc-hair-oil.mp4"><span class="pic"><img src="assets/cards/hair-oil.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:22</span></span><img class="strip" src="assets/cards/hair-oil-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>One morning, one brush</strong></a>
       <p class="kind">UGC ad, spec, AI presenter</p><p class="note">A brush full of hair, a rosemary oil and a husband who smells dinner. The product shows up in the first five seconds.</p>
     </li>
+    <li class="card" style="--ar:0.5625" data-slug="one-trip" data-for="start ugc ads ai">
+      <a href="assets/v2/ugc-one-trip.mp4"><span class="pic"><img src="assets/cards/one-trip.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:39</span></span><img class="strip" src="assets/cards/one-trip-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>One Trip</strong></a>
+      <p class="kind">Bag handle ad, spec, AI video, original chant</p><p class="note">Eleven shopping bags, one door, two commentators. Called like a cup final, with extra time for the milk.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="loud-since-four" data-for="start ai">
+      <a href="assets/v2/film-loud-since-four.mp4"><span class="pic"><img src="assets/cards/loud-since-four.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:57</span></span><img class="strip" src="assets/cards/loud-since-four-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Loud Since Four</strong></a>
+      <p class="kind">AI short film, original music</p><p class="note">The radio dies at four in the morning, so the bakery becomes the band.</p>
+    </li>
     <li class="card" style="--ar:0.5625" data-slug="jar-sauce" data-for="start ugc ads ai">
-      <a href="assets/v2/ugc-jar-sauce.mp4"><span class="pic"><img src="assets/cards/jar-sauce.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:22</span></span><img class="strip" src="assets/cards/jar-sauce-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>She doesn&#x27;t know it&#x27;s from a jar</strong></a>
+      <a href="assets/v2/ugc-jar-sauce.mp4"><span class="pic"><img src="assets/cards/jar-sauce.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:23</span></span><img class="strip" src="assets/cards/jar-sauce-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>She doesn&#x27;t know it&#x27;s from a jar</strong></a>
       <p class="kind">UGC taste test, spec, AI presenter</p><p class="note">A grandmother tries a jar sauce without being told. Her verdict comes at night, in the dark kitchen.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="lot-41" data-for="start ugc ads ai">
+      <a href="assets/v2/ugc-lot-41.mp4"><span class="pic"><img src="assets/cards/lot-41.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:40</span></span><img class="strip" src="assets/cards/lot-41-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Lot 41</strong></a>
+      <p class="kind">Avocado keeper ad, spec, AI video, original score</p><p class="note">Millions are bid for an avocado that is ripe for eleven minutes. In the front row, a man opens a small green box.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="three-gyms" data-for="start ugc ads ai">
       <a href="assets/v2/ugc-three-gyms.mp4"><span class="pic"><img src="assets/cards/three-gyms.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:22</span></span><img class="strip" src="assets/cards/three-gyms-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>I pay for three gyms</strong></a>
@@ -130,28 +160,36 @@
       <a href="assets/v2/ugc-ozzi-musical.mp4"><span class="pic"><img src="assets/cards/ozzi-musical.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:44</span></span><img class="strip" src="assets/cards/ozzi-musical-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Ozzi Gear, the musical</strong></a>
       <p class="kind">Animated musical ad, AI video, original song</p><p class="note">Same song, new film. The whole wet sideline is jealous of one black chair.</p>
     </li>
-    <li class="card" style="--ar:1.7778" data-slug="third-call" data-for="start ai">
-      <a href="assets/v2/film-third-call.mp4"><span class="pic"><img src="assets/cards/third-call.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">2:04</span></span><img class="strip" src="assets/cards/third-call-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Third Call</strong></a>
-      <p class="kind">AI short film, Tagalog with English subtitles</p><p class="note">On this shore, a person calls your name three times. His missing son has called twice.</p>
+    <li class="card" style="--ar:0.5625" data-slug="the-chirp" data-for="start ugc ads ai">
+      <a href="assets/v2/ugc-the-chirp.mp4"><span class="pic"><img src="assets/cards/the-chirp.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:41</span></span><img class="strip" src="assets/cards/the-chirp-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>The Chirp</strong></a>
+      <p class="kind">Smoke alarm ad as a horror trailer, spec, AI video</p><p class="note">You know that sound at 3 a.m. Now it has its own horror film. The last chirp may be yours.</p>
     </li>
-    <li class="card" style="--ar:0.5625" data-slug="still-ice" data-for="start ugc ads ai">
-      <a href="assets/v2/ugc-still-ice.mp4"><span class="pic"><img src="assets/cards/still-ice.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:21</span></span><img class="strip" src="assets/cards/still-ice-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Is that ice?</strong></a>
+    <li class="card" style="--ar:0.5625" data-slug="tiptoe" data-for="ugc ads ai" hidden>
+      <a href="assets/v2/ugc-tiptoe.mp4"><span class="pic"><img src="assets/cards/tiptoe.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:31</span></span><img class="strip" src="assets/cards/tiptoe-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Tiptoe</strong></a>
+      <p class="kind">Baby sleep machine ad, spec, AI video</p><p class="note">A father leaves the nursery like a burglar. The third floorboard talks, and the machine hears it.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="nothing" data-for="ugc ads ai" hidden>
+      <a href="assets/v2/ugc-nothing.mp4"><span class="pic"><img src="assets/cards/nothing.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:34</span></span><img class="strip" src="assets/cards/nothing-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Nothing</strong></a>
+      <p class="kind">Bin bag ad as a perfume film, spec, AI video</p><p class="note">Black and white, wind, silk and a very serious question. Then the camera turns around.</p>
+    </li>
+    <li class="card" style="--ar:0.5625" data-slug="still-ice" data-for="ugc ads ai" hidden>
+      <a href="assets/v2/ugc-still-ice.mp4"><span class="pic"><img src="assets/cards/still-ice.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:22</span></span><img class="strip" src="assets/cards/still-ice-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Is that ice?</strong></a>
       <p class="kind">Bottle ad, spec, AI video</p><p class="note">Two in the afternoon, fresh asphalt, 104 degrees. One man on the crew still has ice.</p>
     </li>
-    <li class="card" style="--ar:0.5625" data-slug="lick-mat" data-for="start ugc ads ai">
-      <a href="assets/v2/ugc-lick-mat.mp4"><span class="pic"><img src="assets/cards/lick-mat.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:19</span></span><img class="strip" src="assets/cards/lick-mat-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Sir.</strong></a>
+    <li class="card" style="--ar:0.5625" data-slug="lick-mat" data-for="ugc ads ai" hidden>
+      <a href="assets/v2/ugc-lick-mat.mp4"><span class="pic"><img src="assets/cards/lick-mat.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:20</span></span><img class="strip" src="assets/cards/lick-mat-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Sir.</strong></a>
       <p class="kind">UGC ad, spec, AI video</p><p class="note">A dog sits on the delivery. The product inside buys five quiet minutes.</p>
     </li>
-    <li class="card" style="--ar:1.7778" data-slug="one-second" data-for="start ads ai">
+    <li class="card" style="--ar:1.7778" data-slug="one-second" data-for="ads ai" hidden>
       <a href="assets/v2/film-one-second.mp4"><span class="pic"><img src="assets/cards/one-second.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">0:34</span></span><img class="strip" src="assets/cards/one-second-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>One second</strong></a>
       <p class="kind">Watch film, spec, AI video</p><p class="note">Thirty seconds inside a single tick, and then the reason it mattered.</p>
     </li>
-    <li class="card" style="--ar:0.5625" data-slug="honest-house-tour" data-for="start ugc ads ai">
+    <li class="card" style="--ar:0.5625" data-slug="honest-house-tour" data-for="ugc ads ai" hidden>
       <a href="assets/v2/ugc-honest-house-tour.mp4"><span class="pic"><img src="assets/cards/honest-house-tour.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:24</span></span><img class="strip" src="assets/cards/honest-house-tour-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Honest house tour</strong></a>
       <p class="kind">Real estate reel, spec, AI presenter</p><p class="note">A realtor tells the truth in every room.</p>
     </li>
-    <li class="card" style="--ar:0.5625" data-slug="two-dials" data-for="start ugc ads talking-head ai">
-      <a href="assets/v2/ugc-two-dials.mp4"><span class="pic"><img src="assets/cards/two-dials.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:25</span></span><img class="strip" src="assets/cards/two-dials-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Two dials</strong></a>
+    <li class="card" style="--ar:0.5625" data-slug="two-dials" data-for="ugc ads talking-head ai" hidden>
+      <a href="assets/v2/ugc-two-dials.mp4"><span class="pic"><img src="assets/cards/two-dials.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:28</span></span><img class="strip" src="assets/cards/two-dials-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Two dials</strong></a>
       <p class="kind">Podcast clip ad, spec, AI presenters</p><p class="note">Eleven years married, never one temperature. The blanket is the punchline, not the pitch.</p>
     </li>
     <li class="card" style="--ar:1.7778" data-slug="sixteen-dawns" data-for="ai" hidden>
@@ -159,7 +197,7 @@
       <p class="kind">AI short film, original</p><p class="note">An astronaut sees sixteen sunrises a day and says good morning to her daughter at every one.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="drawer-tray" data-for="ugc ads ai" hidden>
-      <a href="assets/v2/ugc-drawer-tray.mp4"><span class="pic"><img src="assets/cards/drawer-tray.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:25</span></span><img class="strip" src="assets/cards/drawer-tray-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>She opens drawers</strong></a>
+      <a href="assets/v2/ugc-drawer-tray.mp4"><span class="pic"><img src="assets/cards/drawer-tray.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:26</span></span><img class="strip" src="assets/cards/drawer-tray-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>She opens drawers</strong></a>
       <p class="kind">UGC ad, spec, AI video</p><p class="note">A mother-in-law arrives in ten minutes. One bamboo tray has to save one drawer.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="pillow" data-for="ugc ads ai" hidden>
@@ -179,15 +217,15 @@
       <p class="kind">Skincare film, spec, AI video</p><p class="note">A drop of serum travels down through the skin, and the film tells you honestly where it stops.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="hair-oil-hooks" data-for="ugc ads ai" hidden>
-      <a href="assets/v2/ugc-hair-oil-hooks.mp4"><span class="pic"><img src="assets/cards/hair-oil-hooks.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:21</span></span><img class="strip" src="assets/cards/hair-oil-hooks-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Same ad, three openings</strong></a>
+      <a href="assets/v2/ugc-hair-oil-hooks.mp4"><span class="pic"><img src="assets/cards/hair-oil-hooks.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:24</span></span><img class="strip" src="assets/cards/hair-oil-hooks-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Same ad, three openings</strong></a>
       <p class="kind">Hook test, spec, AI presenter</p><p class="note">Three different first five seconds on one body, ready to test against each other.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="hair-oil-spanish" data-for="ugc ads ai" hidden>
-      <a href="assets/v2/ugc-hair-oil-es.mp4"><span class="pic"><img src="assets/cards/hair-oil-spanish.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:23</span></span><img class="strip" src="assets/cards/hair-oil-spanish-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>One morning, in Spanish</strong></a>
+      <a href="assets/v2/ugc-hair-oil-es.mp4"><span class="pic"><img src="assets/cards/hair-oil-spanish.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:24</span></span><img class="strip" src="assets/cards/hair-oil-spanish-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>One morning, in Spanish</strong></a>
       <p class="kind">Localized UGC ad, spec, AI presenter</p><p class="note">The same woman and the same script, spoken in Spanish.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="hair-oil-german" data-for="ugc ads ai" hidden>
-      <a href="assets/v2/ugc-hair-oil-de.mp4"><span class="pic"><img src="assets/cards/hair-oil-german.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:21</span></span><img class="strip" src="assets/cards/hair-oil-german-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>One morning, in German</strong></a>
+      <a href="assets/v2/ugc-hair-oil-de.mp4"><span class="pic"><img src="assets/cards/hair-oil-german.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:22</span></span><img class="strip" src="assets/cards/hair-oil-german-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>One morning, in German</strong></a>
       <p class="kind">Localized UGC ad, spec, AI presenter</p><p class="note">The same woman and the same script, spoken in German.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="wtr-boating-map" data-for="start ads explainers">
@@ -198,15 +236,27 @@
       <a href="assets/sugar-dolls/sugar-dolls-lip-tint.mp4"><span class="pic"><img src="assets/cards/sugar-dolls.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:15</span></span><img class="strip" src="assets/cards/sugar-dolls-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Sugar Dolls lip tint</strong></a>
       <p class="kind">Vertical product ad</p><p class="note">A lip tint demo cut to 15 seconds, with tight product shots and bold captions.</p>
     </li>
-    <li class="card" style="--ar:1.7778" data-slug="this-is-my-country" data-for="start long-form talking-head" data-full="https://drive.google.com/file/d/1KQxVmbUzbOSWREYD_mMfnVkngO72oEss/view">
-      <a href="https://drive.google.com/file/d/1KQxVmbUzbOSWREYD_mMfnVkngO72oEss/view" data-preview="assets/v2/opening-this-is-my-country.mp4"><span class="pic"><img src="assets/cards/this-is-my-country.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">10:04</span></span><img class="strip" src="assets/cards/this-is-my-country-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>This Is My Country</strong></a>
+    <li class="card" style="--ar:1.7778" data-slug="maga-got-what-they-voted-for" data-for="long-form" data-full="https://youtu.be/qeKWavuHEic" hidden>
+      <a href="https://youtu.be/qeKWavuHEic" data-link target="_blank" rel="noopener"><span class="pic"><img src="assets/cards/maga-got-what-they-voted-for.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">4:55 on YouTube</span></span><img class="strip" src="assets/cards/maga-got-what-they-voted-for-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>MAGA Voters Who Got What They Voted For</strong></a>
+      <p class="kind">5-minute YouTube compilation, own channel</p><p class="note">25K views on a new channel. Real TikTok clips, sorted into short stories, with ballot cards and narration between them.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="this-is-my-country" data-for="long-form talking-head" data-full="https://drive.google.com/file/d/1KQxVmbUzbOSWREYD_mMfnVkngO72oEss/view" hidden>
+      <a href="https://drive.google.com/file/d/1KQxVmbUzbOSWREYD_mMfnVkngO72oEss/view" data-link target="_blank" rel="noopener"><span class="pic"><img src="assets/cards/this-is-my-country.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">10:04 on Drive</span></span><img class="strip" src="assets/cards/this-is-my-country-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>This Is My Country</strong></a>
       <p class="kind">10-minute YouTube story, unreleased cut</p><p class="note">Retakes and pauses came out. Photos, captioned interviews and chapter cards went in, matched to the narration.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="maga-say-sorry" data-for="long-form" data-full="https://youtu.be/wI8oRjvzQGI" hidden>
+      <a href="https://youtu.be/wI8oRjvzQGI" data-link target="_blank" rel="noopener"><span class="pic"><img src="assets/cards/maga-say-sorry.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">8:14 on YouTube</span></span><img class="strip" src="assets/cards/maga-say-sorry-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>MAGA Voters Say Sorry</strong></a>
+      <p class="kind">8-minute YouTube compilation, own channel</p><p class="note">Eight minutes built from vertical phone clips for a wide screen, with captions, story cards and a narrator who links them.</p>
+    </li>
+    <li class="card" style="--ar:1.7778" data-slug="maga-epstein-veto" data-for="long-form" data-full="https://youtu.be/iE3dyMu7GZA" hidden>
+      <a href="https://youtu.be/iE3dyMu7GZA" data-link target="_blank" rel="noopener"><span class="pic"><img src="assets/cards/maga-epstein-veto.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">8:31 on YouTube</span></span><img class="strip" src="assets/cards/maga-epstein-veto-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>MAGA Voters and the Vetoed Bill</strong></a>
+      <p class="kind">9-minute YouTube compilation, own channel</p><p class="note">One news story told through viewers&#x27; own reactions. Each clip gets a card, a caption and a reason to be there.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="e2a-talking-head" data-for="start talking-head">
       <a href="assets/v2/reel-e2a-talking-head.mp4"><span class="pic"><img src="assets/cards/e2a-talking-head.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">0:44</span></span><img class="strip" src="assets/cards/e2a-talking-head-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>E2A Flipping</strong></a>
       <p class="kind">Talking-head reel</p><p class="note">A 61-second take became 44 seconds, with a tighter hook, animated charts and a cleaned-up voice.</p>
     </li>
-    <li class="card" style="--ar:0.5625" data-slug="cindy-designer-decks" data-for="start talking-head">
+    <li class="card" style="--ar:0.5625" data-slug="cindy-designer-decks" data-for="talking-head" hidden>
       <a href="assets/v2/reel-cindy-designer-decks.mp4"><span class="pic"><img src="assets/cards/cindy-designer-decks.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:00</span></span><img class="strip" src="assets/cards/cindy-designer-decks-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Designer-made decks</strong></a>
       <p class="kind">Instagram reel, editor trial</p><p class="note">Five AI skills in one minute, each shown with a real screen recording and a numbered card.</p>
     </li>
@@ -214,7 +264,7 @@
       <a href="assets/v2/ad-gmi-lp-bonds.mp4"><span class="pic"><img src="assets/cards/gmi-lp-bonds.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">1:12</span></span><img class="strip" src="assets/cards/gmi-lp-bonds-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>GMI LP bonds</strong></a>
       <p class="kind">Animated product explainer</p><p class="note">Three animated steps take partners from the launchpad to the bond marketplace. No stock footage.</p>
     </li>
-    <li class="card" style="--ar:0.5625" data-slug="sinulid" data-for="start ai">
+    <li class="card" style="--ar:0.5625" data-slug="sinulid" data-for="ai" hidden>
       <a href="assets/v2/drama-sinulid-ep01.mp4"><span class="pic"><img src="assets/cards/sinulid.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:19</span></span><img class="strip" src="assets/cards/sinulid-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>SINULID, episode 1</strong></a>
       <p class="kind">AI drama series, Tagalog with English subtitles</p><p class="note">A seamstress sees the red threads that tie people together. A stranger says she once cut their own. It closes on an original song.</p>
     </li>
@@ -230,7 +280,7 @@
       <a href="assets/v2/reel-clone-sweatpants-recut.mp4"><span class="pic"><img src="assets/cards/clone-sweatpants.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:00</span></span><img class="strip" src="assets/cards/clone-sweatpants-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Three clones, one sweatpants ad</strong></a>
       <p class="kind">TikTok product skit, editor trial</p><p class="note">Fifteen minutes of raw footage became one minute, with one creator playing three people in the same shot.</p>
     </li>
-    <li class="card" style="--ar:0.5625" data-slug="355-days" data-for="start talking-head">
+    <li class="card" style="--ar:0.5625" data-slug="355-days" data-for="talking-head" hidden>
       <a href="assets/v2/reel-355-days-in-space.mp4"><span class="pic"><img src="assets/cards/355-days.webp" alt="" loading="lazy" width="600" height="1067"><span class="dur">1:01</span></span><img class="strip" src="assets/cards/355-days-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>355 Days in Space</strong></a>
       <p class="kind">Interview to reel, NASA footage</p><p class="note">One minute found inside a 20-minute astronaut Q&amp;A, reframed to vertical and captioned word by word.</p>
     </li>
@@ -243,7 +293,7 @@
       <p class="kind">Podcast to Short, NASA footage</p><p class="note">The hook lands in the first second, and a five-step checklist carries the story to the end.</p>
     </li>
     <li class="card" style="--ar:1.7778" data-slug="valorant" data-for="long-form" data-full="https://drive.google.com/file/d/1-W0il1vnYTy37POcydg7nDbUcmZRA6ww/view" hidden>
-      <a href="https://drive.google.com/file/d/1-W0il1vnYTy37POcydg7nDbUcmZRA6ww/view" data-preview="assets/v2/opening-valorant.mp4"><span class="pic"><img src="assets/cards/valorant.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">4:13</span></span><img class="strip" src="assets/cards/valorant-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Stop Blaming Aim</strong></a>
+      <a href="https://drive.google.com/file/d/1-W0il1vnYTy37POcydg7nDbUcmZRA6ww/view" data-link target="_blank" rel="noopener"><span class="pic"><img src="assets/cards/valorant.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">4:13 on Drive</span></span><img class="strip" src="assets/cards/valorant-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Stop Blaming Aim</strong></a>
       <p class="kind">4-minute gaming essay</p><p class="note">Match footage, map cards and on-screen labels turn a coaching script into something you can follow.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="the-way-morality" data-for="talking-head" hidden>
@@ -283,7 +333,7 @@
       <p class="kind">Set of four, own channels</p><p class="note">English and Spanish thumbnails for two streamer-clip channels, built to read at phone size.</p>
     </li>
     <li class="card" style="--ar:1.7778" data-slug="who-taught-them-this" data-for="" data-unlisted data-full="https://drive.google.com/file/d/1JdEpQRktdkvoDQ8L8x8R0XHiiTJfcgsu/view" hidden>
-      <a href="https://drive.google.com/file/d/1JdEpQRktdkvoDQ8L8x8R0XHiiTJfcgsu/view" data-preview="assets/v2/opening-who-taught-them-this.mp4"><span class="pic"><img src="assets/cards/who-taught-them-this.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">8:31</span></span><img class="strip" src="assets/cards/who-taught-them-this-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Who Taught Them This</strong></a>
+      <a href="https://drive.google.com/file/d/1JdEpQRktdkvoDQ8L8x8R0XHiiTJfcgsu/view" data-link target="_blank" rel="noopener"><span class="pic"><img src="assets/cards/who-taught-them-this.webp" alt="" loading="lazy" width="1000" height="563"><span class="dur">8:31 on Drive</span></span><img class="strip" src="assets/cards/who-taught-them-this-strip.webp" alt="" loading="lazy" width="1000" height="32"><strong>Who Taught Them This</strong></a>
       <p class="kind">8-minute YouTube commentary, unreleased cut</p><p class="note">Posts, articles and quote cards follow the narrator point by point.</p>
     </li>
     <li class="card" style="--ar:0.5625" data-slug="walang-pader" data-for="" data-unlisted data-full="https://drive.google.com/file/d/1SBuf7NpZS-MzRAeED39eK4WRSdX58XkF/view" hidden>

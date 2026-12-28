@@ -66,17 +66,17 @@ Promise.all([document.fonts.load('800 100px Anybody'), document.fonts.load('600 
 /* ---- player ----  a link like ?watch=valorant opens straight on that video */
 const dlg = $('#player'), vid = $('#p-video'), img = $('#p-image'), full = $('#p-full'); let now, arriving = false;
 function open(c) {
-  now = c; const a = c.querySelector('a'), src = a.dataset.preview || a.getAttribute('href'), title = c.querySelector('strong').textContent, isVideo = src.endsWith('.mp4');
+  now = c; const a = c.querySelector('a'), out = 'link' in a.dataset, src = out ? c.querySelector('.pic img').getAttribute('src') : a.dataset.preview || a.getAttribute('href'), title = c.querySelector('strong').textContent, isVideo = src.endsWith('.mp4');
   $('#p-title').textContent = title; $('#p-kind').textContent = c.querySelector('.kind').textContent; $('#p-note').textContent = c.querySelector('.note').textContent;
   vid.hidden = !isVideo; img.hidden = isVideo; vid.pause();
   if (isVideo) { vid.style.setProperty('--ar', c.style.getPropertyValue('--ar')); vid.poster = c.querySelector('img').src; vid.src = src; vid.setAttribute('aria-label', title); } else { vid.removeAttribute('src'); img.src = src; img.alt = title; }
-  const len = c.querySelector('.dur').textContent, link = c.dataset.full;
-  full.hidden = $('#p-part').hidden = !link; if (link) { full.href = link; full.textContent = `Watch all ${len} on Google Drive`; $('#p-part').textContent = 'You are watching the opening.'; }
+  const len = c.querySelector('.dur').textContent.split(' ')[0], link = c.dataset.full;
+  full.hidden = $('#p-part').hidden = !link; if (link) { full.href = link; full.textContent = `Watch all ${len} on ${link.includes('youtu') ? 'YouTube' : 'Google Drive'}`; $('#p-part').textContent = out ? '' : 'You are watching the opening.'; }
   $('#p-ask').href = mailto(`Something like ${title}`, `Hi Gil,\n\nI watched ${title} and need something similar.\n\nWhat the video is for: \nWhen I need it: `);
   const fresh = !dlg.open; if (fresh) dlg.showModal(); setUrl('watch', c.dataset.slug, fresh && !arriving); if (isVideo) vid.play().catch(() => {});
 }
-const step = n => { const l = cards.filter(c => !c.hidden || c === now).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1); open(l[(l.indexOf(now) + n + l.length) % l.length] || l[0]); };
-grid.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || !dlg.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a.closest('.card')); });
+const step = n => { const l = cards.filter(c => c === now || !c.hidden && !c.querySelector('[data-link]')).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1); open(l[(l.indexOf(now) + n + l.length) % l.length] || l[0]); };
+grid.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || 'link' in a.dataset || !dlg.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a.closest('.card')); });
 $('#p-prev').onclick = () => step(-1); $('#p-next').onclick = () => step(1); $('#p-close').onclick = () => dlg.close();
 full.addEventListener('click', () => vid.pause());
 dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); if (history.state?.player) history.back(); else setUrl('watch', ''); });

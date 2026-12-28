@@ -23,6 +23,12 @@
         var seen = sessionStorage.getItem("gil_intro_seen") === "1";
         if (force || isReload || !seen) {
           document.documentElement.classList.add("intro-active");
+          // Safety: a slow or missing intro.js must never keep the page covered. Not started after 1.8 s = skip the intro.
+          setTimeout(function () {
+            var c = document.getElementById("intro-curtain");
+            if (!c || !c.classList.contains("is-open")) document.documentElement.classList.remove("intro-active");
+          }, 1800);
+          setTimeout(function () { document.documentElement.classList.remove("intro-active", "intro-revealed"); }, 4500);
         }
       } catch (e) {}
     })();
