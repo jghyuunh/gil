@@ -81,7 +81,7 @@ $('#p-prev').onclick = () => step(-1); $('#p-next').onclick = () => step(1); $('
 full.addEventListener('click', () => vid.pause());
 dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); if (history.state?.player) history.back(); else setUrl('watch', ''); });
 addEventListener('popstate', () => { const c = cards.find(x => x.dataset.slug === new URL(location.href).searchParams.get('watch')); if (c) { arriving = true; open(c); arriving = false; } else if (dlg.open) dlg.close(); });
-const MOVED = { tumbler: 'still-ice', 'skin-collagen': 'one-drop' }, watch = url.searchParams.get('watch'), wanted = cards.find(c => c.dataset.slug === (MOVED[watch] || watch)); if (wanted && dlg.showModal) { arriving = true; open(wanted); arriving = false; }
+const MOVED = { 'ozzi-gear': 'ozzi-musical', tumbler: 'still-ice', 'skin-collagen': 'one-drop' }, watch = url.searchParams.get('watch'), wanted = cards.find(c => c.dataset.slug === (MOVED[watch] || watch)); if (wanted && dlg.showModal) { arriving = true; open(wanted); arriving = false; }
 
 /* ---- small things ---- */
 $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(MAIL); b.textContent = 'Copied'; } catch { b.textContent = 'Could not copy'; } setTimeout(() => b.textContent = 'Copy address', 2000); });

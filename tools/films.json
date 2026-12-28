@@ -86,7 +86,7 @@
   "poster": "assets/v2/posters/ozzi-musical.jpg",
   "for": "start ugc ads ai",
   "title": "Ozzi Gear, the musical",
-  "kind": "Animated musical ad, AI video, original song",
+  "kind": "Animated musical ad, AI video, brand trial",
   "note": "Same song, new film. The whole wet sideline is jealous of one black chair."
  },
  {
@@ -441,15 +441,6 @@
   "title": "The Knoedler Forgeries",
   "kind": "History documentary scene",
   "note": "A gallery built in 3D, where sale prices climb and the false paper trail is struck out word by word."
- },
- {
-  "slug": "ozzi-gear",
-  "src": "assets/v2/ad-ozzi-gear.mp4",
-  "poster": "assets/v2/posters/ozzi-gear.jpg",
-  "for": "ads ai",
-  "title": "Ozzi Gear, What's Your Secret?",
-  "kind": "Animated song ad, brand trial",
-  "note": "An outdoor chair wins a cold sideline morning, with an original song and captions for sound-off viewing."
  },
  {
   "slug": "leica-m",
