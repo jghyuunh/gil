@@ -24,6 +24,7 @@ function pick(k, first) {
   !first && !still && document.startViewTransition ? document.startViewTransition(run) : run();
   if (!first) setUrl('for', k === 'start' ? '' : k);
   const job = PICK[k][0]; $$('[data-mail]').forEach(a => a.href = mailto(job ? `Video job: ${job}` : 'Video job', "Hi Gil,\n\nWhat the video is for: \nLength: \nWhen I need it: \nA video I like: "));
+  $$('[data-sample-mail]').forEach(a => a.href = mailto(job ? `Free 20-second sample: ${job}` : 'Free 20-second sample', "Hi Gil,\n\nI'd like a free 20-second sample cut.\n\nWhat the video is for: \nLink to raw footage, product photos or script: \nA reference video I like: "));
 }
 // a wide video is followed by two tall ones while there are any: on a phone no tall one sits beside an empty space, on a computer no wide one does
 function pair(list) {
@@ -77,6 +78,7 @@ function open(c) {
 }
 const step = n => { const l = cards.filter(c => c === now || !c.hidden && !c.querySelector('[data-link]')).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1); open(l[(l.indexOf(now) + n + l.length) % l.length] || l[0]); };
 grid.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || 'link' in a.dataset || !dlg.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a.closest('.card')); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-watch]'); if (!a || !dlg.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return; const c = cards.find(x => x.dataset.slug === a.dataset.watch); if (!c) return; e.preventDefault(); open(c); });
 $('#p-prev').onclick = () => step(-1); $('#p-next').onclick = () => step(1); $('#p-close').onclick = () => dlg.close();
 full.addEventListener('click', () => vid.pause());
 dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); if (history.state?.player) history.back(); else setUrl('watch', ''); });

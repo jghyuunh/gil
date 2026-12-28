@@ -5,7 +5,7 @@
   "poster": "assets/v2/posters/biscuit.jpg",
   "for": "start ugc ads ai",
   "title": "The People v. Biscuit",
-  "kind": "Stain remover ad, spec, AI video, original song",
+  "kind": "Stain remover ad, AI video, original song",
   "note": "A basset hound stands trial for one meatball. The choir believes him. He eats the evidence."
  },
  {
@@ -14,7 +14,7 @@
   "poster": "assets/v2/posters/plumber.jpg",
   "for": "start ugc ads ai",
   "title": "He is under a sink",
-  "kind": "AI phone assistant ad, spec, AI presenter",
+  "kind": "AI phone assistant ad, AI presenter",
   "note": "No free hands, so an assistant answers and books his jobs. Then his wife calls."
  },
  {
@@ -23,7 +23,7 @@
   "poster": "assets/v2/posters/deep-end.jpg",
   "for": "start ugc ads ai",
   "title": "Deep End",
-  "kind": "Jeans ad as a deep-sea documentary, spec, AI video, original music",
+  "kind": "Jeans ad as a deep-sea documentary, AI video, original music",
   "note": "A tiny submarine explores the pocket of a pair of women's jeans. Nobody has ever been this deep."
  },
  {
@@ -32,7 +32,7 @@
   "poster": "assets/v2/posters/hair-oil.jpg",
   "for": "start ugc ads ai",
   "title": "One morning, one brush",
-  "kind": "UGC ad, spec, AI presenter",
+  "kind": "UGC ad, AI presenter",
   "note": "A brush full of hair, a rosemary oil and a husband who smells dinner. The product shows up in the first five seconds."
  },
  {
@@ -41,7 +41,7 @@
   "poster": "assets/v2/posters/one-trip.jpg",
   "for": "start ugc ads ai",
   "title": "One Trip",
-  "kind": "Bag handle ad, spec, AI video, original chant",
+  "kind": "Bag handle ad, AI video, original chant",
   "note": "Eleven shopping bags, one door, two commentators. Called like a cup final, with extra time for the milk."
  },
  {
@@ -59,7 +59,7 @@
   "poster": "assets/v2/posters/jar-sauce.jpg",
   "for": "start ugc ads ai",
   "title": "She doesn't know it's from a jar",
-  "kind": "UGC taste test, spec, AI presenter",
+  "kind": "UGC taste test, AI presenter",
   "note": "A grandmother tries a jar sauce without being told. Her verdict comes at night, in the dark kitchen."
  },
  {
@@ -68,7 +68,7 @@
   "poster": "assets/v2/posters/lot-41.jpg",
   "for": "start ugc ads ai",
   "title": "Lot 41",
-  "kind": "Avocado keeper ad, spec, AI video, original score",
+  "kind": "Avocado keeper ad, AI video, original score",
   "note": "Millions are bid for an avocado that is ripe for eleven minutes. In the front row, a man opens a small green box."
  },
  {
@@ -77,7 +77,7 @@
   "poster": "assets/v2/posters/three-gyms.jpg",
   "for": "start ugc ads ai",
   "title": "I pay for three gyms",
-  "kind": "App ad, spec, AI video with a designed app screen",
+  "kind": "App ad, AI video with a designed app screen",
   "note": "A confession in bed at one in the morning. The app card on screen follows it, tap by tap."
  },
  {
@@ -95,7 +95,7 @@
   "poster": "assets/v2/posters/the-chirp.jpg",
   "for": "start ugc ads ai",
   "title": "The Chirp",
-  "kind": "Smoke alarm ad as a horror trailer, spec, AI video",
+  "kind": "Smoke alarm ad as a horror trailer, AI video",
   "note": "You know that sound at 3 a.m. Now it has its own horror film. The last chirp may be yours."
  },
  {
@@ -104,7 +104,7 @@
   "poster": "assets/v2/posters/tiptoe.jpg",
   "for": "ugc ads ai",
   "title": "Tiptoe",
-  "kind": "Baby sleep machine ad, spec, AI video",
+  "kind": "Baby sleep machine ad, AI video",
   "note": "A father leaves the nursery like a burglar. The third floorboard talks, and the machine hears it."
  },
  {
@@ -113,7 +113,7 @@
   "poster": "assets/v2/posters/nothing.jpg",
   "for": "ugc ads ai",
   "title": "Nothing",
-  "kind": "Bin bag ad as a perfume film, spec, AI video",
+  "kind": "Bin bag ad as a perfume film, AI video",
   "note": "Black and white, wind, silk and a very serious question. Then the camera turns around."
  },
  {
@@ -122,7 +122,7 @@
   "poster": "assets/v2/posters/still-ice.jpg",
   "for": "ugc ads ai",
   "title": "Is that ice?",
-  "kind": "Bottle ad, spec, AI video",
+  "kind": "Bottle ad, AI video",
   "note": "Two in the afternoon, fresh asphalt, 104 degrees. One man on the crew still has ice."
  },
  {
@@ -131,7 +131,7 @@
   "poster": "assets/v2/posters/lick-mat.jpg",
   "for": "ugc ads ai",
   "title": "Sir.",
-  "kind": "UGC ad, spec, AI video",
+  "kind": "UGC ad, AI video",
   "note": "A dog sits on the delivery. The product inside buys five quiet minutes."
  },
  {
@@ -140,7 +140,7 @@
   "poster": "assets/v2/posters/one-second.jpg",
   "for": "ads ai",
   "title": "One second",
-  "kind": "Watch film, spec, AI video",
+  "kind": "Watch film, AI video",
   "note": "Thirty seconds inside a single tick, and then the reason it mattered."
  },
  {
@@ -149,7 +149,7 @@
   "poster": "assets/v2/posters/honest-house-tour.jpg",
   "for": "ugc ads ai",
   "title": "Honest house tour",
-  "kind": "Real estate reel, spec, AI presenter",
+  "kind": "Real estate reel, AI presenter",
   "note": "A realtor tells the truth in every room."
  },
  {
@@ -158,7 +158,7 @@
   "poster": "assets/v2/posters/two-dials.jpg",
   "for": "ugc ads talking-head ai",
   "title": "Two dials",
-  "kind": "Podcast clip ad, spec, AI presenters",
+  "kind": "Podcast clip ad, AI presenters",
   "note": "Eleven years married, never one temperature. The blanket is the punchline, not the pitch."
  },
  {
@@ -176,7 +176,7 @@
   "poster": "assets/v2/posters/drawer-tray.jpg",
   "for": "ugc ads ai",
   "title": "She opens drawers",
-  "kind": "UGC ad, spec, AI video",
+  "kind": "UGC ad, AI video",
   "note": "A mother-in-law arrives in ten minutes. One bamboo tray has to save one drawer."
  },
  {
@@ -185,7 +185,7 @@
   "poster": "assets/v2/posters/pillow.jpg",
   "for": "ugc ads ai",
   "title": "Why the pillow?",
-  "kind": "Street interview ad, spec, AI presenters",
+  "kind": "Street interview ad, AI presenters",
   "note": "A stranger carries her pillow through town. He asks one question too many."
  },
  {
@@ -194,7 +194,7 @@
   "poster": "assets/v2/posters/one-pan.jpg",
   "for": "ads ai",
   "title": "One pan",
-  "kind": "Brand film, spec, AI video",
+  "kind": "Brand film, AI video",
   "note": "The same pan from above for sixty years. Only the hands get older."
  },
  {
@@ -203,7 +203,7 @@
   "poster": "assets/v2/posters/vitamin-strip.jpg",
   "for": "ugc ads ai",
   "title": "Don't look at Wednesday",
-  "kind": "Car confession ad, spec, AI presenter",
+  "kind": "Car confession ad, AI presenter",
   "note": "A week of vitamins on a strip, and the day he forgot is still on it."
  },
  {
@@ -212,7 +212,7 @@
   "poster": "assets/v2/posters/one-drop.jpg",
   "for": "ads explainers ai",
   "title": "One drop",
-  "kind": "Skincare film, spec, AI video",
+  "kind": "Skincare film, AI video",
   "note": "A drop of serum travels down through the skin, and the film tells you honestly where it stops."
  },
  {
@@ -221,7 +221,7 @@
   "poster": "assets/v2/posters/hair-oil-hooks.jpg",
   "for": "ugc ads ai",
   "title": "Same ad, three openings",
-  "kind": "Hook test, spec, AI presenter",
+  "kind": "Hook test, AI presenter",
   "note": "Three different first five seconds on one body, ready to test against each other."
  },
  {
@@ -230,7 +230,7 @@
   "poster": "assets/v2/posters/hair-oil-spanish.jpg",
   "for": "ugc ads ai",
   "title": "One morning, in Spanish",
-  "kind": "Localized UGC ad, spec, AI presenter",
+  "kind": "Localized UGC ad, AI presenter",
   "note": "The same woman and the same script, spoken in Spanish."
  },
  {
@@ -239,7 +239,7 @@
   "poster": "assets/v2/posters/hair-oil-german.jpg",
   "for": "ugc ads ai",
   "title": "One morning, in German",
-  "kind": "Localized UGC ad, spec, AI presenter",
+  "kind": "Localized UGC ad, AI presenter",
   "note": "The same woman and the same script, spoken in German."
  },
  {
