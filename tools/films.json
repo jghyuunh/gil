@@ -479,6 +479,87 @@
   "note": "Stick figures over real school photos, with every cut placed on a punchline. No AI images."
  },
  {
+  "slug": "thumb-new-neighbor",
+  "src": "assets/v2/thumb-new-neighbor.jpg",
+  "poster": "assets/v2/thumb-new-neighbor.jpg",
+  "for": "thumbnails",
+  "title": "New neighbor",
+  "kind": "YouTube thumbnail, space",
+  "note": "For a video on Jupiter taking the Moon’s place. A man taking his bins out makes the planet feel huge. Scene made with AI, then graded and lettered."
+ },
+ {
+  "slug": "thumb-it-was-green",
+  "src": "assets/v2/thumb-it-was-green.jpg",
+  "poster": "assets/v2/thumb-it-was-green.jpg",
+  "for": "thumbnails",
+  "title": "It was green",
+  "kind": "YouTube thumbnail, history",
+  "note": "For a video on the Sahara before it dried out. One zipper explains the whole idea before you read a word. Scene made with AI, then graded and lettered."
+ },
+ {
+  "slug": "thumb-wrong-floor",
+  "src": "assets/v2/thumb-wrong-floor.jpg",
+  "poster": "assets/v2/thumb-wrong-floor.jpg",
+  "for": "thumbnails",
+  "title": "Wrong floor",
+  "kind": "YouTube thumbnail, deep sea",
+  "note": "For a video on life at the bottom of the ocean. An office lift makes the anglerfish worse, because you know that lift. Scene made with AI, then graded and lettered."
+ },
+ {
+  "slug": "thumb-whos-driving",
+  "src": "assets/v2/thumb-whos-driving.jpg",
+  "poster": "assets/v2/thumb-whos-driving.jpg",
+  "for": "thumbnails",
+  "title": "Who’s driving?",
+  "kind": "YouTube thumbnail, psychology",
+  "note": "For a video on why you can’t stop scrolling. A tiny crew in his head runs a cable to his thumb. Scene made with AI, then graded and lettered."
+ },
+ {
+  "slug": "thumb-its-not-your-aim",
+  "src": "assets/v2/thumb-its-not-your-aim.jpg",
+  "poster": "assets/v2/thumb-its-not-your-aim.jpg",
+  "for": "thumbnails",
+  "title": "It’s not your aim",
+  "kind": "YouTube thumbnail, Valorant",
+  "note": "For Stop Blaming Aim, a Valorant coaching essay. Every shot missed, and the player is standing still. Scene made with AI, then graded and lettered."
+ },
+ {
+  "slug": "thumb-minimum-payment",
+  "src": "assets/v2/thumb-minimum-payment.jpg",
+  "poster": "assets/v2/thumb-minimum-payment.jpg",
+  "for": "thumbnails",
+  "title": "Minimum payment",
+  "kind": "YouTube thumbnail, money",
+  "note": "For a video on credit card debt. The card is the diving board and the house is the weight. Scene made with AI, then graded and lettered."
+ },
+ {
+  "slug": "thumb-deep-broth",
+  "src": "assets/v2/thumb-deep-broth.jpg",
+  "poster": "assets/v2/thumb-deep-broth.jpg",
+  "for": "thumbnails",
+  "title": "Deep broth",
+  "kind": "YouTube thumbnail, food",
+  "note": "For a video on how ramen is made. Shot like a storm at sea, so food feels like an adventure. Scene made with AI, then graded and lettered."
+ },
+ {
+  "slug": "thumb-youre-fired",
+  "src": "assets/v2/thumb-youre-fired.jpg",
+  "poster": "assets/v2/thumb-youre-fired.jpg",
+  "for": "thumbnails",
+  "title": "You’re fired!",
+  "kind": "YouTube thumbnail, US politics",
+  "note": "Loud on purpose, because this audience clicks on loud. The video passed 27K views on a new channel."
+ },
+ {
+  "slug": "thumb-please-come-back",
+  "src": "assets/v2/thumb-please-come-back.jpg",
+  "poster": "assets/v2/thumb-please-come-back.jpg",
+  "for": "thumbnails",
+  "title": "Please come back!",
+  "kind": "YouTube thumbnail, US politics",
+  "note": "The cause on one side, the cost on the other. One prop, one arrow and three words."
+ },
+ {
   "slug": "columbo-he-knows",
   "src": "assets/v2/columbo-he-knows.jpg",
   "poster": "assets/v2/columbo-he-knows.jpg",
