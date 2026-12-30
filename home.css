@@ -1,7 +1,7 @@
 /* The home page: made to be read in ten seconds. Same two colours as the block page: the room and ink. */
 @property --room{syntax:'<color>';inherits:true;initial-value:#f1c48f}
 :root{color-scheme:light;--ink:#0f1214;--room:#f1c48f;--soft:color-mix(in oklab,var(--ink) 80%,var(--room));--line:color-mix(in oklab,var(--ink) 28%,var(--room));--gut:clamp(18px,3.4vw,56px);--wide:Anybody,"Arial Black",Impact,sans-serif;--text:"Instrument Sans",Arial,sans-serif;transition:--room .5s}
-:root[data-pick=ads]{--room:#f0b3ae}:root[data-pick=talking-head]{--room:#b9d3e6}:root[data-pick=long-form]{--room:#a9d5ad}:root[data-pick=explainers]{--room:#ead27a}:root[data-pick=ai]{--room:#c9bfe8}:root[data-pick=thumbnails]{--room:#f3a978}:root[data-pick=all]{--room:#e6e0d4}
+:root[data-pick=ads]{--room:#f0b3ae}:root[data-pick=talking-head]{--room:#b9d3e6}:root[data-pick=long-form]{--room:#a9d5ad}:root[data-pick=explainers]{--room:#ead27a}:root[data-pick=ai]{--room:#c9bfe8}:root[data-pick=thumbnails],:root[data-pick=essays]{--room:#f3a978}:root[data-pick=all]{--room:#e6e0d4}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--room);scroll-padding-top:20px}
 body{margin:0;background:var(--room);color:var(--ink);font:18px/1.5 var(--text);overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}img,video,canvas{display:block;max-width:100%}

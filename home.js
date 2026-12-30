@@ -8,7 +8,7 @@ const setUrl = (k, v, push) => { const u = new URL(location.href); v ? u.searchP
 /* ---- pick a job type ----  a link like ?for=long-form opens on that type */
 const cards = $$('.card'), grid = $('#grid');
 const PICK = { start: ['', 'that show the range'], ugc: ['UGC and AI presenter ads', 'in UGC style'], ads: ['product ads', 'in product ads'], 'talking-head': ['talking heads and podcasts', 'cut from people talking'], 'long-form': ['long-form YouTube', 'of longer storytelling'],
-  explainers: ['explainers and courses', 'that explain something'], ai: ['AI video and drama', 'made with AI or 3D'], thumbnails: ['thumbnails', 'of stills and brand rules'], all: ['', 'in total'] };
+  explainers: ['explainers and courses', 'that explain something'], ai: ['AI video and drama', 'made with AI or 3D'], thumbnails: ['thumbnails', 'of stills and brand rules'], essays: ['video essay thumbnails', 'for video essays'], all: ['', 'in total'] };
 const headline = k => $('#hero-for').replaceChildren(...(PICK[k][0] || 'ads, reels and YouTube').split(/(long-form)/).map(s => s === 'long-form' ? Object.assign(document.createElement('span'), { className: 'whole', textContent: s }) : s));
 function pick(k, first) {
   const run = () => {

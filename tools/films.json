@@ -8,7 +8,15 @@
   "kind": "Stain remover ad, AI video, original song",
   "note": "A basset hound stands trial for one meatball. The choir believes him. He eats the evidence."
  },
- {"slug": "just-a-garage", "src": "assets/v2/reel-just-a-garage.mp4", "poster": "assets/v2/posters/just-a-garage.jpg", "for": "start ads", "title": "Just a Garage", "kind": "Real estate reel, editor test", "note": "The garage door opens on a pool, then one flight goes through the whole house. Built from the client's own clips and photos."},
+ {
+  "slug": "just-a-garage",
+  "src": "assets/v2/reel-just-a-garage.mp4",
+  "poster": "assets/v2/posters/just-a-garage.jpg",
+  "for": "start ads",
+  "title": "Just a Garage",
+  "kind": "Real estate reel, editor test",
+  "note": "The garage door opens on a pool, then one flight goes through the whole house. Built from the client's own clips and photos."
+ },
  {
   "slug": "plumber",
   "src": "assets/v2/ugc-plumber.mp4",
@@ -469,6 +477,51 @@
   "title": "The Popular Kids",
   "kind": "Comedy explainer, editor trial",
   "note": "Stick figures over real school photos, with every cut placed on a punchline. No AI images."
+ },
+ {
+  "slug": "columbo-he-knows",
+  "src": "assets/v2/columbo-he-knows.jpg",
+  "poster": "assets/v2/columbo-he-knows.jpg",
+  "for": "thumbnails essays",
+  "title": "He knows.",
+  "kind": "YouTube thumbnail, Columbo video essay",
+  "note": "For a video on the murderer Columbo let go. A projector beam cuts his face in half at the moment he works it out, so the frame is the story. The words sit in the light."
+ },
+ {
+  "slug": "columbo-he-isnt-leaving",
+  "src": "assets/v2/columbo-he-isnt-leaving.jpg",
+  "poster": "assets/v2/columbo-he-isnt-leaving.jpg",
+  "for": "thumbnails essays",
+  "title": "He isn’t leaving.",
+  "kind": "YouTube thumbnail, Columbo video essay",
+  "note": "For a video on “just one more thing”. Fans know what comes next, so his back is enough. The line says what the title does not."
+ },
+ {
+  "slug": "columbo-find-the-weapon",
+  "src": "assets/v2/columbo-find-the-weapon.jpg",
+  "poster": "assets/v2/columbo-find-the-weapon.jpg",
+  "for": "thumbnails essays",
+  "title": "Find the weapon.",
+  "kind": "YouTube thumbnail, Columbo video essay",
+  "note": "For a video on the raincoat. Both heads are cropped so the clothes do the talking. The eye goes to the gun first, then to the coat."
+ },
+ {
+  "slug": "columbo-ab-tests",
+  "src": "assets/v2/columbo-ab-tests.jpg",
+  "poster": "assets/v2/columbo-ab-tests.jpg",
+  "for": "thumbnails essays",
+  "title": "Columbo A/B pairs",
+  "kind": "Three thumbnails, three test versions",
+  "note": "Each pair changes one main thing: the words, the company, or the faces. Real frames from the show, nothing generated. Stills: Columbo, Universal."
+ },
+ {
+  "slug": "columbo-feed-size",
+  "src": "assets/v2/columbo-feed-size.jpg",
+  "poster": "assets/v2/columbo-feed-size.jpg",
+  "for": "thumbnails essays",
+  "title": "Columbo set at feed size",
+  "kind": "Checked where people see it",
+  "note": "Home feed and small sidebar, light and dark mode. The type stays clear of the time stamp in every size."
  },
  {
   "slug": "brand-sheet",
